@@ -62,7 +62,7 @@
     padding: 16px 25px;
     display: inline-block;
     border-radius: 100px;
-    background: #2196F3;
+    background: #000000;
     color: #ffffff;
     border: none;
     text-transform: uppercase;
@@ -90,8 +90,8 @@
 #save_policies_setting_form input.wps_rma_max_number_days, 
 #save_policies_setting_form .wps_rma_tax_handling,
 #save_policies_setting_form .select2.select2-container.select2-container--default {
-    max-width: 180px;
-    min-width: 180px;
+    max-width: 180px !important;
+    min-width: 180px !important;
 }
 /*Refund tab form css*/
 .wps-wrael-gen-section-form .wps-form-group .wps-form-group__control .wps-form-select .mdl-textfield__label,
@@ -294,7 +294,7 @@
     .wps-section h4 input.shipClass{
         background: transparent;
         color: #ffffff;
-        background: #2196F3;
+        background: #000000;
         transition: .3s ease;
     }
     .wps_rma_shipping_setting .submit a:hover {
@@ -354,7 +354,7 @@
     padding: 16px 25px;
     display: inline-block;
     border-radius: 60px;
-    background: #2196F3;
+    background: #000000;
     color: #ffffff;
     border: none;
     text-transform: uppercase;
@@ -502,7 +502,7 @@
 
 .wps-section h4 input.shipClass {
     background: transparent;
-    background: #2196f3;
+    background: #000000;
     color: #fff;
     transition: .3s ease
 }
@@ -526,7 +526,7 @@
 
 .wps-rma-admin__button,
 .wps-rma-admin__button.button {
-    background: #2196f3;
+    background: #000000;
     border: none;
     border-radius: 60px;
     color: #fff;
@@ -782,7 +782,7 @@
   
   .wps-section h4 input.shipClass {
     background: transparent;
-    background: #2196f3;
+    background: #000000;
     color: #fff;
     transition: 0.3s ease;
   }
@@ -806,7 +806,7 @@
   
   .wps-rma-admin__button,
   .wps-rma-admin__button.button {
-    background: #2196f3;
+    background: #000000;
     border: none;
     border-radius: 60px;
     color: #fff;

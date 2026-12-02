@@ -54,76 +54,44 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 				// User is NOT allowed to request refund.
 				$show_button = 'yes';
 			}
+			$wps_rma_disable_refund_user_count = get_option( 'wps_rma_disable_refund_user_count' );
+			if ( 'on' == $wps_rma_disable_refund_user_count ) {
+
+				$current_user = wp_get_current_user();
+				$user_id = $current_user->ID;
+	
+				$refund_request_count = get_user_meta( $user_id, 'wps_rma_user_refund_request_count', true );
+	
+				$max_refund_request_count = get_option( 'wps_rma_refund_limit', 0 );
+	
+				if ( $refund_request_count >= $max_refund_request_count && $max_refund_request_count > 0 ){
+	
+					$show_button = esc_html__( 'You have reached the maximum number of refund requests allowed.', 'woo-refund-and-exchange-lite' );
+				} else {
+					$show_button = 'yes';
+				}
+			}
+
+			$wps_rma_disable_refund_specific_user = get_option( 'wps_rma_disable_refund_specific_user' );
+			if( 'on' == $wps_rma_disable_refund_specific_user ){
+
+				$current_user = wp_get_current_user();
+				$user_email = $current_user->user_email;
+
+				$refund_disable_specific_users = get_option( 'wps_rma_refund_disable_specific_users', array() );
+				if ( $refund_disable_specific_users ){
+
+					if( in_array( $user_email, $refund_disable_specific_users ) ){
+	
+						$show_button = esc_html__( 'You are restricted from making refund requests.', 'woo-refund-and-exchange-lite' );
+					} else {
+						$show_button = 'yes';
+					}
+				}
+			}
+
 		}
 		// user role feature for refund.
-
-		// user role feature for exchange.
-		if ( 'exchange' == $func ) {
-
-			$wps_rma_allow_exchange_user_role = get_option( 'wps_rma_disable_' . $func . '_user_role' );
-
-			$wps_rma_exchange_allowed_user_roles = get_option( 'wps_rma_' . $func . '_disable_user_roles' );
-
-			$current_user = wp_get_current_user();
-			$current_user_roles = (array) $current_user->roles;
-
-			$is_user_allowed_exchange = false;
-
-			if ( 'on' === $wps_rma_allow_exchange_user_role ) {
-				if ( ! empty( $wps_rma_exchange_allowed_user_roles ) && is_array( $wps_rma_exchange_allowed_user_roles ) ) {
-					// Check if user's role is in the allowed roles.
-					foreach ( $current_user_roles as $role ) {
-						if ( in_array( $role, $wps_rma_exchange_allowed_user_roles, true ) ) {
-							$is_user_allowed_exchange = true;
-							break;
-						}
-					}
-				}
-			}
-
-			if ( $is_user_allowed_exchange ) {
-				// User is allowed to request refund.
-				$show_button = esc_html__( 'You Are not allow to do exchange request', 'woo-refund-and-exchange-lite' );
-			} else {
-				// User is NOT allowed to request refund.
-				$show_button = 'yes';
-			}
-		}
-		// user role feature for exchange.
-
-		// user role feature for cancel.
-		if ( 'cancel' == $func ) {
-
-			$wps_rma_allow_cancel_user_role = get_option( 'wps_rma_disable_' . $func . '_user_role' );
-
-			$wps_rma_cancel_allowed_user_roles = get_option( 'wps_rma_' . $func . '_disable_user_roles' );
-
-			$current_user = wp_get_current_user();
-			$current_user_roles = (array) $current_user->roles;
-
-			$is_user_allowed_cancel = false;
-
-			if ( 'on' === $wps_rma_allow_cancel_user_role ) {
-				if ( ! empty( $wps_rma_cancel_allowed_user_roles ) && is_array( $wps_rma_cancel_allowed_user_roles ) ) {
-					// Check if user's role is in the allowed roles.
-					foreach ( $current_user_roles as $role ) {
-						if ( in_array( $role, $wps_rma_cancel_allowed_user_roles, true ) ) {
-							$is_user_allowed_cancel = true;
-							break;
-						}
-					}
-				}
-			}
-
-			if ( $is_user_allowed_cancel ) {
-				// User is allowed to request refund.
-				$show_button = esc_html__( 'You Are not allow to do cancel request', 'woo-refund-and-exchange-lite' );
-			} else {
-				// User is NOT allowed to request refund.
-				$show_button = 'yes';
-			}
-		}
-		// user role feature for cancel.
 
 		if ( 'on' === $check ) {
 			$get_setting = get_option( 'policies_setting_option', array() );
@@ -244,6 +212,34 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 			}
 		}
 		return apply_filters( 'wps_rma_policies_functionality_extend', $show_button, $func, $order, $get_specific_setting );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_order_message_role_allowed' ) ) {
+	/**
+	 * Check whether the current user's role is permitted to use the order message feature.
+	 *
+	 * @return string 'yes' if allowed, otherwise a rejection message.
+	 */
+	function wps_rma_order_message_role_allowed() {
+		$show_button = 'yes';
+
+		$wps_rma_disable_order_message_user_role  = get_option( 'wps_rma_disable_order_message_user_role' );
+		$wps_rma_order_message_disable_user_roles = get_option( 'wps_rma_order_message_disable_user_roles' );
+
+		if ( 'on' === $wps_rma_disable_order_message_user_role && ! empty( $wps_rma_order_message_disable_user_roles ) && is_array( $wps_rma_order_message_disable_user_roles ) ) {
+			$current_user        = wp_get_current_user();
+			$current_user_roles  = (array) $current_user->roles;
+
+			foreach ( $current_user_roles as $role ) {
+				if ( in_array( $role, $wps_rma_order_message_disable_user_roles, true ) ) {
+					$show_button = esc_html__( 'You are not allowed to use the order message feature.', 'woo-refund-and-exchange-lite' );
+					break;
+				}
+			}
+		}
+
+		return apply_filters( 'wps_rma_order_message_role_allowed', $show_button );
 	}
 }
 
@@ -472,10 +468,8 @@ if ( ! function_exists( 'wps_rma_return_req_approve_callback' ) ) {
 								$prod_price = $item->get_subtotal();
 							}
 							if ( 'wps_rma_inlcude_tax' === $wps_rma_check_tax ) {
-								$item_tax                                    = $item->get_subtotal_tax() / $requested_product['qty'];
-								$line_items_refund[ $item_id ]['refund_tax'] = array( 1 => $item_tax );
-							} elseif ( 'wps_rma_exclude_tax' === $wps_rma_check_tax ) {
-								$prod_price -= $item->get_subtotal_tax() / $requested_product['qty'];
+								// Refund the tax against the order's own tax rate IDs, for the returned quantity only.
+								$line_items_refund[ $item_id ]['refund_tax'] = wps_rma_get_item_refund_taxes( $item, $requested_product['qty'], 'on' === $coupon_discount );
 							}
 							$line_items_refund[ $item_id ]['qty']          = $requested_product['qty'];
 							$line_items_refund[ $item_id ]['refund_total'] = wc_format_decimal( $prod_price * $requested_product['qty'] / $item->get_quantity() );
@@ -500,9 +494,7 @@ if ( ! function_exists( 'wps_rma_return_req_approve_callback' ) ) {
 					foreach ( $shipping_methods as $index => $shipping_method ) {
 
 						$new_refund_item = array(
-							'refund_tax' => array(
-								1 => $shipping_method->get_total_tax(),
-							),
+							'refund_tax' => array_filter( $shipping_method->get_taxes()['total'], 'strlen' ),
 							'qty' => 1,
 							'refund_total' => $shipping_method->get_total(),
 
@@ -769,6 +761,75 @@ if ( ! function_exists( 'wps_rma_generate_random_filename' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wps_rma_allowed_attachment_extensions' ) ) {
+	/**
+	 * File extensions accepted for refund and exchange request attachments.
+	 *
+	 * These match the MIME types the request form JS accepts (image/png, image/jpeg,
+	 * video/mp4, video/webm, video/ogg, video/quicktime, video/x-msvideo).
+	 *
+	 * @return array
+	 */
+	function wps_rma_allowed_attachment_extensions() {
+		$extensions = array( 'png', 'jpg', 'jpeg', 'mp4', 'webm', 'ogg', 'ogv', 'mov', 'avi' );
+		return apply_filters( 'wps_rma_allowed_attachment_extensions', $extensions );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_is_valid_attachment_file' ) ) {
+	/**
+	 * Check that an uploaded file's real content matches an allowed type.
+	 *
+	 * @param string $tmp_path Path of the uploaded temporary file.
+	 * @param string $name     Original file name sent by the browser.
+	 * @return bool
+	 */
+	function wps_rma_is_valid_attachment_file( $tmp_path, $name ) {
+		if ( empty( $tmp_path ) || ! is_uploaded_file( $tmp_path ) ) {
+			return false;
+		}
+		$check = wp_check_filetype_and_ext( $tmp_path, $name );
+		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
+			return false;
+		}
+		return in_array( strtolower( $check['ext'] ), wps_rma_allowed_attachment_extensions(), true );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_set_attachment_file_permissions' ) ) {
+	/**
+	 * Make a stored attachment readable by the web server.
+	 *
+	 * Uploaded temp files are created with 0600, and a rename keeps that mode, so the
+	 * file is served as 403 unless the mode is reset after the move.
+	 *
+	 * @param string $path Absolute path of the stored attachment.
+	 * @return bool
+	 */
+	function wps_rma_set_attachment_file_permissions( $path ) {
+		global $wp_filesystem;
+
+		if ( empty( $path ) || ! file_exists( $path ) ) {
+			return false;
+		}
+		$mode = defined( 'FS_CHMOD_FILE' ) ? FS_CHMOD_FILE : ( ( fileperms( ABSPATH . 'index.php' ) & 0777 ) | 0644 );
+
+		if ( @chmod( $path, $mode ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod
+			return true;
+		}
+		if ( $wp_filesystem && $wp_filesystem->chmod( $path, $mode ) ) {
+			return true;
+		}
+		if ( function_exists( 'wc_get_logger' ) ) {
+			wc_get_logger()->error(
+				sprintf( 'Could not set permissions %s on attachment %s; it may return 403 Forbidden.', decoct( $mode ), $path ),
+				array( 'source' => 'woo-refund-and-exchange-lite' )
+			);
+		}
+		return false;
+	}
+}
+
 if ( ! function_exists( 'wps_rma_is_wallet_plugin_activated' ) ) {
 	/**
 	 * Use to know if the Wallet System for WooCommerce plugin is installed and activated
@@ -802,5 +863,28 @@ if ( ! function_exists( 'wps_rma_is_terrawallet_plugin_activated' ) ) {
 	 */
 	function wps_rma_is_terrawallet_plugin_activated() {
 		return function_exists( 'woo_wallet' );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_get_item_refund_taxes' ) ) {
+	/**
+	 * Per-rate tax of an order item for the refunded quantity, keyed by tax rate ID.
+	 *
+	 * @param WC_Order_Item_Product $item       Order item.
+	 * @param int                   $refund_qty Quantity being refunded.
+	 * @param bool                  $use_total  Use the after-coupon tax instead of the subtotal tax.
+	 * @return array
+	 */
+	function wps_rma_get_item_refund_taxes( $item, $refund_qty, $use_total = false ) {
+		$taxes      = $item->get_taxes();
+		$rate_taxes = $use_total ? $taxes['total'] : $taxes['subtotal'];
+		$item_qty   = max( 1, (int) $item->get_quantity() );
+		$refund_tax = array();
+		foreach ( (array) $rate_taxes as $rate_id => $tax ) {
+			if ( '' !== $tax ) {
+				$refund_tax[ $rate_id ] = wc_format_decimal( (float) $tax * $refund_qty / $item_qty );
+			}
+		}
+		return $refund_tax;
 	}
 }

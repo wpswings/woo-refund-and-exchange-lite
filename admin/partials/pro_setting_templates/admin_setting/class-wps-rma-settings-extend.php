@@ -280,10 +280,56 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'value' => get_option( 'wps_rma_return_template_css' ),
 					'class' => 'mwr-radio-class',
 					'options' => array(
-						'' => esc_html__( 'Default', 'woo-refund-and-exchange-lite' ),
-						'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' )
+					'' => esc_html__( 'Default', 'woo-refund-and-exchange-lite' ),
+					'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' ),
+					'template2' => esc_html__( 'Aurora Luxe', 'woo-refund-and-exchange-lite' ),
 					),
 				);
+
+			$refund_app_setting_extend[] = array(
+				'title'       => esc_html__( 'Background Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_refund_background_color',
+				'value'       => get_option( 'wps_rma_refund_background_color' ),
+				'class'       => 'wrael-text-class',
+				'placeholder' => esc_html__( '#fffdf7', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$refund_app_setting_extend[] = array(
+				'title'       => esc_html__( 'Surface Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_refund_surface_color',
+				'value'       => get_option( 'wps_rma_refund_surface_color' ),
+				'class'       => 'wrael-text-class',
+				'placeholder' => esc_html__( '#ffffff', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$refund_app_setting_extend[] = array(
+				'title'       => esc_html__( 'Accent Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_refund_accent_color',
+				'value'       => get_option( 'wps_rma_refund_accent_color' ),
+				'class'       => 'wrael-text-class',
+				'placeholder' => esc_html__( '#ff9800', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$refund_app_setting_extend[] = array(
+				'title'       => esc_html__( 'Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_refund_text_color',
+				'value'       => get_option( 'wps_rma_refund_text_color' ),
+				'class'       => 'wrael-text-class',
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$refund_app_setting_extend[] = array(
+				'title'       => esc_html__( 'Button Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_refund_button_text_color',
+				'value'       => get_option( 'wps_rma_refund_button_text_color' ),
+				'class'       => 'wrael-text-class',
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
+			);
 			}
 			return $refund_app_setting_extend;
 		}
@@ -301,13 +347,13 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 			);
 
 			$woocommerce_roles = array(
-			'customer'      => esc_html__( 'Customer', 'woo-refund-and-exchange-lite' ),
-			'shop_manager'  => esc_html__( 'Shop Manager', 'woo-refund-and-exchange-lite' ),
-			'subscriber'    => esc_html__( 'Subscriber', 'woo-refund-and-exchange-lite' ),
-			'contributor'   => esc_html__( 'Contributor', 'woo-refund-and-exchange-lite' ),
-			'author'        => esc_html__( 'Author', 'woo-refund-and-exchange-lite' ),
-			'editor'        => esc_html__( 'Editor', 'woo-refund-and-exchange-lite' ),
-			'administrator' => esc_html__( 'Administrator', 'woo-refund-and-exchange-lite' )
+				'customer'      => esc_html__( 'Customer', 'woo-refund-and-exchange-lite' ),
+				'shop_manager'  => esc_html__( 'Shop Manager', 'woo-refund-and-exchange-lite' ),
+				'subscriber'    => esc_html__( 'Subscriber', 'woo-refund-and-exchange-lite' ),
+				'contributor'   => esc_html__( 'Contributor', 'woo-refund-and-exchange-lite' ),
+				'author'        => esc_html__( 'Author', 'woo-refund-and-exchange-lite' ),
+				'editor'        => esc_html__( 'Editor', 'woo-refund-and-exchange-lite' ),
+				'administrator' => esc_html__( 'Administrator', 'woo-refund-and-exchange-lite' ),
 			);
 
 			$woocommerce_roles = apply_filters( 'wps_rma_add_extra_user_role', $woocommerce_roles );
@@ -317,6 +363,34 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 			foreach ( $pages as $page ) {
 				$get_pages[ $page->ID ] = $page->post_title;
 			}
+
+			$woocommerce_user_emails = array();
+
+			/**
+			 * Get all users (you can limit roles if needed)
+			 */
+			$users = get_users(
+				array(
+					'fields' => array( 'ID', 'user_email', 'display_name' ),
+				)
+			);
+
+			if ( ! empty( $users ) ) {
+				foreach ( $users as $user ) {
+					// Key = email, Value = readable label.
+					$woocommerce_user_emails[ $user->user_email ] =
+						$user->display_name . ' (' . $user->user_email . ')';
+				}
+			}
+
+			/**
+			 * Allow developers to add/remove users
+			 */
+			$woocommerce_user_emails = apply_filters(
+				'wps_rma_add_specific_users_email',
+				$woocommerce_user_emails
+			);
+
 			$wps_rma_settings_exchange = array(
 				array(
 					'title'       => esc_html__( 'Select Pages To Hide Exchange Button', 'woo-refund-and-exchange-lite' ),
@@ -372,6 +446,18 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'min'         => '0',
 					'max'         => '15',
 					'placeholder' => 'Enter the attachment limit',
+				),
+				array(
+					'title'       => esc_html__( 'Mandatory Attachment', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'radio-switch',
+					'id'          => 'wps_rma_exchange_attachment_mandatory',
+					'value'       => get_option( 'wps_rma_exchange_attachment_mandatory' ),
+					'description' => esc_html__( 'When enabled, the customer must attach a file to submit the exchange request. Only applies when Enable Attachment is on.', 'woo-refund-and-exchange-lite' ),
+					'class'       => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options'     => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
 				),
 				array(
 					'title'   => esc_html__( 'Enable to Exchange on Sales Item', 'woo-refund-and-exchange-lite' ),
@@ -451,7 +537,7 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					),
 				),
 
-					array(
+				array(
 					'title'   => esc_html__( 'Enable/Disable Exchange Functionality for Specific User Roles', 'woo-refund-and-exchange-lite' ),
 					'type'    => 'radio-switch',
 					'id'      => 'wps_rma_disable_exchange_user_role',
@@ -463,8 +549,6 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					),
 				),
 
-				
-
 				array(
 					'title'       => esc_html__( 'Select User Roles to Restrict Exchange Access', 'woo-refund-and-exchange-lite' ),
 					'type'        => 'multiselect',
@@ -475,6 +559,66 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'placeholder' => '',
 					'options'     => $woocommerce_roles,
 				),
+
+				array(
+					'title'   => esc_html__( 'Enable/Disable Exchange Functionality based on User Count', 'woo-refund-and-exchange-lite' ),
+					'type'    => 'radio-switch',
+					'id'      => 'wps_rma_disable_exchange_user_count',
+					'value'   => get_option( 'wps_rma_disable_exchange_user_count' ),
+					'class'   => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options' => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
+				),
+				array(
+					'title'       => esc_html__( 'Exchange Limit for User Count', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'number',
+					'description' => esc_html__( 'Need to enter a value for Exchange Limit for User Count.', 'woo-refund-and-exchange-lite' ),
+					'id'          => 'wps_rma_exchange_user_count_limit',
+					'value'       => get_option( 'wps_rma_exchange_user_count_limit' ),
+					'class'       => 'wrael-number-class ' . $this->rma_pro_activate,
+					'min'         => '0',
+					'max'         => '15',
+					'placeholder' => 'Enter the user count limit',
+				),
+
+				array(
+					'title'   => esc_html__( 'Enable/Disable Exchange Functionality for For Particular User To Prevent Fraud', 'woo-refund-and-exchange-lite' ),
+					'type'    => 'radio-switch',
+					'id'      => 'wps_rma_disable_exchange_specific_user',
+					'value'   => get_option( 'wps_rma_disable_exchange_specific_user' ),
+					'class'   => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options' => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
+				),
+
+				array(
+					'title'       => esc_html__( 'Enable To Notify Customer When Blocked/Unblocked From Exchange', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'radio-switch',
+					'id'          => 'wps_rma_exchange_block_user_notify_mail',
+					'value'       => get_option( 'wps_rma_exchange_block_user_notify_mail' ),
+					'description' => esc_html__( 'If enabled, an email will be sent to the customer whenever their email is added to or removed from the restricted list below.', 'woo-refund-and-exchange-lite' ),
+					'class'       => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options'     => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
+				),
+
+				array(
+					'title'       => esc_html__( 'Enter Particular User Email to Restrict From Exchange Functionality', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'multiselect',
+					'description' => esc_html__( 'If no user email is selected, the exchange feature will be available for all user and multiple email can be enter', 'woo-refund-and-exchange-lite' ),
+					'id'          => 'wps_rma_exchange_disable_specific_users',
+					'value'       => get_option( 'wps_rma_exchange_disable_specific_users' ),
+					'class'       => 'wrael-multiselect-class wps-defaut-multiselect ' . $this->rma_pro_activate,
+					'placeholder' => '',
+					'options'     => $woocommerce_user_emails,
+				),
+
 			);
 			$wps_rma_settings_exchange =
 			// To extend the refund setting.
@@ -612,12 +756,83 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 				'class' => 'mwr-radio-class ' . $this->rma_pro_activate,
 				'options' => array(
 					'' => esc_html__( 'Default', 'woo-refund-and-exchange-lite' ),
-					'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' )
+					'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' ),
+					'template2' => esc_html__( 'Aurora Luxe', 'woo-refund-and-exchange-lite' ),
 				),
+			);
+
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Background Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_exchange_background_color',
+				'value'       => get_option( 'wps_rma_exchange_background_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#fffdf7', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Surface Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_exchange_surface_color',
+				'value'       => get_option( 'wps_rma_exchange_surface_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#ffffff', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Accent Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_exchange_accent_color',
+				'value'       => get_option( 'wps_rma_exchange_accent_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#ff9800', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_exchange_text_color',
+				'value'       => get_option( 'wps_rma_exchange_text_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Button Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'color',
+				'id'          => 'wps_rma_exchange_button_text_color',
+				'value'       => get_option( 'wps_rma_exchange_button_text_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
 			);
 			$wps_rma_settings_exchange   =
 			// To extend Refund Apperance setting.
 			apply_filters( 'wps_rma_exchange_appearance_setting_extend', $wps_rma_settings_exchange );
+
+			$wps_rma_settings_exchange[] = array(
+				'type' => 'breaker',
+				'id'   => 'Resolution Deadline Settings',
+				'name' => 'Resolution Deadline Settings',
+			);
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Exchange Resolution Hours', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'number',
+				'id'          => 'wps_rma_exchange_sla_hours',
+				'value'       => get_option( 'wps_rma_exchange_sla_hours', 72 ),
+				'class'       => 'wrael-number-class ' . $this->rma_pro_activate,
+				'description' => esc_html__( 'Hours allowed to resolve an exchange request before the resolution deadline. Set 0 to disable.', 'woo-refund-and-exchange-lite' ),
+				'placeholder' => '72',
+			);
+			$wps_rma_settings_exchange[] = array(
+				'title'       => esc_html__( 'Exchange Reminder Hours', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'number',
+				'id'          => 'wps_rma_exchange_sla_reminder_hours',
+				'value'       => get_option( 'wps_rma_exchange_sla_reminder_hours', 6 ),
+				'class'       => 'wrael-number-class ' . $this->rma_pro_activate,
+				'description' => esc_html__( 'Send admin email alert this many hours before the exchange resolution deadline.', 'woo-refund-and-exchange-lite' ),
+				'placeholder' => '6',
+			);
+
 			$wps_rma_settings_exchange[] = array(
 				'type'        => 'button',
 				'id'          => 'wps_rma_save_exchange_setting',
@@ -645,16 +860,43 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 			}
 
 			$woocommerce_roles = array(
-			'customer'      => esc_html__( 'Customer', 'woo-refund-and-exchange-lite' ),
-			'shop_manager'  => esc_html__( 'Shop Manager', 'woo-refund-and-exchange-lite' ),
-			'subscriber'    => esc_html__( 'Subscriber', 'woo-refund-and-exchange-lite' ),
-			'contributor'   => esc_html__( 'Contributor', 'woo-refund-and-exchange-lite' ),
-			'author'        => esc_html__( 'Author', 'woo-refund-and-exchange-lite' ),
-			'editor'        => esc_html__( 'Editor', 'woo-refund-and-exchange-lite' ),
-			'administrator' => esc_html__( 'Administrator', 'woo-refund-and-exchange-lite' )
+				'customer'      => esc_html__( 'Customer', 'woo-refund-and-exchange-lite' ),
+				'shop_manager'  => esc_html__( 'Shop Manager', 'woo-refund-and-exchange-lite' ),
+				'subscriber'    => esc_html__( 'Subscriber', 'woo-refund-and-exchange-lite' ),
+				'contributor'   => esc_html__( 'Contributor', 'woo-refund-and-exchange-lite' ),
+				'author'        => esc_html__( 'Author', 'woo-refund-and-exchange-lite' ),
+				'editor'        => esc_html__( 'Editor', 'woo-refund-and-exchange-lite' ),
+				'administrator' => esc_html__( 'Administrator', 'woo-refund-and-exchange-lite' ),
 			);
 
 			$woocommerce_roles = apply_filters( 'wps_rma_add_extra_user_role', $woocommerce_roles );
+
+			$woocommerce_user_emails = array();
+
+			/**
+			 * Get all users (you can limit roles if needed)
+			 */
+			$users = get_users(
+				array(
+					'fields' => array( 'ID', 'user_email', 'display_name' ),
+				)
+			);
+
+			if ( ! empty( $users ) ) {
+				foreach ( $users as $user ) {
+					// Key = email, Value = readable label.
+					$woocommerce_user_emails[ $user->user_email ] =
+						$user->display_name . ' (' . $user->user_email . ')';
+				}
+			}
+
+			/**
+			 * Allow developers to add/remove users
+			 */
+			$woocommerce_user_emails = apply_filters(
+				'wps_rma_add_specific_users_email',
+				$woocommerce_user_emails
+			);
 
 			$wps_rma_settings_cancel = array(
 				array(
@@ -699,6 +941,53 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'placeholder' => '',
 					'options'     => $woocommerce_roles,
 				),
+
+				array(
+					'title'   => esc_html__( 'Enable/Disable Cancel Functionality based on User Count', 'woo-refund-and-exchange-lite' ),
+					'type'    => 'radio-switch',
+					'id'      => 'wps_rma_disable_cancel_user_count',
+					'value'   => get_option( 'wps_rma_disable_cancel_user_count' ),
+					'class'   => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options' => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
+				),
+				array(
+					'title'       => esc_html__( 'Cancel Limit for User Count', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'number',
+					'description' => esc_html__( 'Need to enter a value for Cancel Limit for User Count.', 'woo-refund-and-exchange-lite' ),
+					'id'          => 'wps_rma_cancel_limit',
+					'value'       => get_option( 'wps_rma_cancel_limit' ),
+					'class'       => 'wrael-number-class ' . $this->rma_pro_activate,
+					'min'         => '0',
+					'max'         => '15',
+					'placeholder' => 'Enter the cancel limit',
+				),
+
+				array(
+					'title'   => esc_html__( 'Enable/Disable Cancel Functionality For Particular User To Prevent Fraud', 'woo-refund-and-exchange-lite' ),
+					'type'    => 'radio-switch',
+					'id'      => 'wps_rma_disable_cancel_specific_user',
+					'value'   => get_option( 'wps_rma_disable_cancel_specific_user' ),
+					'class'   => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
+					'options' => array(
+						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
+						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
+					),
+				),
+
+				array(
+					'title'       => esc_html__( 'Enter Particular User Email to Restrict From Cancel Functionality', 'woo-refund-and-exchange-lite' ),
+					'type'        => 'multiselect',
+					'description' => esc_html__( 'If no user email is selected, the cancel feature will be available for all user and multiple email can be enter', 'woo-refund-and-exchange-lite' ),
+					'id'          => 'wps_rma_cancel_disable_specific_users',
+					'value'       => get_option( 'wps_rma_cancel_disable_specific_users' ),
+					'class'       => 'wrael-multiselect-class wps-defaut-multiselect ' . $this->rma_pro_activate,
+					'placeholder' => '',
+					'options'     => $woocommerce_user_emails,
+				),
+
 				array(
 					'type' => 'breaker',
 					'id'   => 'Appearance',
@@ -758,8 +1047,54 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 				'class' => 'mwr-radio-class ' . $this->rma_pro_activate,
 				'options' => array(
 					'' => esc_html__( 'Default', 'woo-refund-and-exchange-lite' ),
-					'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' )
+					'template1' => esc_html__( 'Clean Slate', 'woo-refund-and-exchange-lite' ),
+					'template2' => esc_html__( 'Aurora Luxe', 'woo-refund-and-exchange-lite' ),
 				),
+			);
+
+			$wps_rma_settings_cancel[] = array(
+				'title'       => esc_html__( 'Background Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'text',
+				'id'          => 'wps_rma_cancel_background_color',
+				'value'       => get_option( 'wps_rma_cancel_background_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#fffdf7', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_cancel[] = array(
+				'title'       => esc_html__( 'Surface Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'text',
+				'id'          => 'wps_rma_cancel_surface_color',
+				'value'       => get_option( 'wps_rma_cancel_surface_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#ffffff', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_cancel[] = array(
+				'title'       => esc_html__( 'Accent Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'text',
+				'id'          => 'wps_rma_cancel_accent_color',
+				'value'       => get_option( 'wps_rma_cancel_accent_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#ff9800', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_cancel[] = array(
+				'title'       => esc_html__( 'Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'text',
+				'id'          => 'wps_rma_cancel_text_color',
+				'value'       => get_option( 'wps_rma_cancel_text_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
+			);
+
+			$wps_rma_settings_cancel[] = array(
+				'title'       => esc_html__( 'Button Text Color', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'text',
+				'id'          => 'wps_rma_cancel_button_text_color',
+				'value'       => get_option( 'wps_rma_cancel_button_text_color' ),
+				'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
+				'placeholder' => esc_html__( '#18120b', 'woo-refund-and-exchange-lite' ),
 			);
 			$wps_rma_settings_cancel[] = array(
 				'type'        => 'button',
@@ -980,7 +1315,7 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 		 *
 		 * @param array $wps_rma_settings_whatsapp_notification .
 		 */
-		public function wps_rma_whatsapp_notification_settings_array_set( $wps_rma_settings_whatsapp_notification ){
+		public function wps_rma_whatsapp_notification_settings_array_set( $wps_rma_settings_whatsapp_notification ) {
 			$wps_rma_settings_sms_notification = array(
 				array(
 					'type' => 'breaker',
@@ -993,12 +1328,12 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'id'          => 'wps_rma_enable_whatsapp_notification',
 					'value'       => get_option( 'wps_rma_enable_whatsapp_notification' ),
 					'show_link'   => true,
-					'class'       => 'wrael-radio-switch-class ' . $this->rma_pro_activate ,
+					'class'       => 'wrael-radio-switch-class ' . $this->rma_pro_activate,
 					'options'     => array(
 						'yes' => esc_html__( 'YES', 'woo-refund-and-exchange-lite' ),
 						'no'  => esc_html__( 'NO', 'woo-refund-and-exchange-lite' ),
 					),
-					
+
 				),
 				array(
 					'title'       => esc_html__( 'Enter Phone number ID', 'woo-refund-and-exchange-lite' ),
@@ -1007,7 +1342,7 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'value'       => get_option( 'wps_rma_whatsapp_number_id' ),
 					'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
 					'placeholder' => esc_html__( 'Enter Phone number ID here.', 'woo-refund-and-exchange-lite' ),
-		
+
 				),
 
 				array(
@@ -1017,7 +1352,7 @@ if ( ! class_exists( 'Wps_Rma_Settings_Extend' ) ) {
 					'value'       => get_option( 'wps_rma_whatsapp_access_token' ),
 					'class'       => 'wrael-text-class ' . $this->rma_pro_activate,
 					'placeholder' => esc_html__( 'Enable Access Token here.', 'woo-refund-and-exchange-lite' ),
-					'description' => esc_html__( ' you can go through this','woo-refund-and-exchange-lite') .'<a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started" target="_blank">'. esc_html( ' docs ', 'woo-refund-and-exchange-lite') .'</a> you need to register from <a href="https://developers.facebook.com/docs/development/register" target="_blank">'. esc_html(' here ','woo-refund-and-exchange-lite').'</a>',
+					'description' => esc_html__( ' you can go through this', 'woo-refund-and-exchange-lite' ) . '<a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started" target="_blank">' . esc_html( ' docs ', 'woo-refund-and-exchange-lite' ) . '</a> you need to register from <a href="https://developers.facebook.com/docs/development/register" target="_blank">' . esc_html( ' here ', 'woo-refund-and-exchange-lite' ) . '</a>',
 				),
 
 				array(

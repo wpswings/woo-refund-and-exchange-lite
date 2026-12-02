@@ -238,6 +238,77 @@ select {
 .wps-form-group .wps-form-group__control .mdc-switch__native-control {
   width: 68px;
   height: 48px;
+}.wps-form-group .wps-form-group__control .mdc-switch {
+  align-items: center;
+  display: inline-flex;
+  gap: 12px;
+  min-height: 32px;
+  min-width: 58px;
+  position: relative;
+}
+.wps-form-group .wps-form-group__control .mdc-switch:after {
+  color: #98a2b3;
+  content: "off";
+  font-family: "NunitoSans-SemiBold";
+  font-size: 14px;
+  line-height: 1;
+  text-transform: lowercase;
+}
+.wps-form-group .wps-form-group__control .mdc-switch:has(.mdc-switch__native-control:checked):after {
+  color: #f59e0b;
+  content: "on";
+}
+.wps-form-group .wps-form-group__control .mdc-switch .mdc-switch__track {
+  background: #ffffff;
+  border: 2px solid #d0d5dd;
+  border-radius: 999px;
+  box-sizing: border-box;
+  height: 32px;
+  opacity: 1;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  width: 58px;
+}
+.wps-form-group .wps-form-group__control .mdc-switch .mdc-switch__thumb-underlay {
+  height: 24px;
+  left: 4px;
+  margin: 0;
+  position: absolute;
+  top: 4px;
+  transform: translateX(0);
+  transition: transform 0.2s ease;
+  width: 24px;
+}
+.wps-form-group .wps-form-group__control .mdc-switch .mdc-switch__thumb {
+  background: #98a2b3;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+  height: 24px;
+  width: 24px;
+}
+.wps-form-group .wps-form-group__control .mdc-switch .mdc-switch__native-control {
+  cursor: pointer;
+  height: 32px;
+  left: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  width: 58px;
+  z-index: 2;
+}
+.wps-form-group .wps-form-group__control .mdc-switch:has(.mdc-switch__native-control:checked) .mdc-switch__track {
+  background: #fff7ed;
+  border-color: #f59e0b;
+}
+.wps-form-group .wps-form-group__control .mdc-switch:has(.mdc-switch__native-control:checked) .mdc-switch__thumb {
+  background: #f59e0b;
+}
+.wps-form-group .wps-form-group__control .mdc-switch:has(.mdc-switch__native-control:checked) .mdc-switch__thumb-underlay {
+  transform: translateX(26px);
+}
+.wps-form-group .wps-form-group__control .mdc-switch:focus-within .mdc-switch__track {
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
 .wps-form-group .wps-password-hidden {
   outline: none;
@@ -674,7 +745,7 @@ select {
   padding: 16px 25px;
   display: inline-block;
   border-radius: 100px;
-  background: #2196F3;
+  background: #000000;
   color: #ffffff;
   border: none;
   text-transform: uppercase;
@@ -695,7 +766,7 @@ select {
 }
 
 .admin-bar #save_policies_setting_form .wps_rma_policy_condition {
-  min-width: 180px;
+  min-width: 110px;
 }
 
 .admin-bar #save_policies_setting_form input.rma_policy_delete {
@@ -920,7 +991,7 @@ select {
 .wps-section h4 input.shipClass {
   background: transparent;
   color: #ffffff;
-  background: #2196F3;
+  background: #000000;
   transition: 0.3s ease;
 }
 
@@ -949,7 +1020,7 @@ select {
   padding: 16px 25px;
   display: inline-block;
   border-radius: 60px;
-  background: #2196F3;
+  background: #000000;
   color: #ffffff;
   border: none;
   text-transform: uppercase;
@@ -1097,7 +1168,7 @@ select {
 
 .wps-section h4 input.shipClass {
   background: transparent;
-  background: #2196f3;
+  background: #000000;
   color: #fff;
   transition: 0.3s ease;
 }
@@ -1121,7 +1192,7 @@ select {
 
 .wps-rma-admin__button,
 .wps-rma-admin__button.button {
-  background: #2196f3;
+  background: #000000;
   border: none;
   border-radius: 60px;
   color: #fff;
@@ -1272,7 +1343,7 @@ select {
 
 .wps-section h4 input.shipClass {
   background: transparent;
-  background: #2196f3;
+  background: #000000;
   color: #fff;
   transition: 0.3s ease;
 }
@@ -1296,7 +1367,7 @@ select {
 
 .wps-rma-admin__button,
 .wps-rma-admin__button.button {
-  background: #2196f3;
+  background: #000000;
   border: none;
   border-radius: 60px;
   color: #fff;
@@ -1882,4 +1953,25 @@ a.wps-rma__popup-for-pro-link:hover {
 }
 .wps-isnot-activated{
   pointer-events: none;   /* makes it unclickable */ 
+}
+.wps-link,
+.wps-link:hover,
+.wps-link.active {
+  color: #000000 !important;
+}
+
+.wps-link:after {
+  border-bottom-color: #f59e0b;
+}
+.wps-navbar__items .wps_rma_pro_class {
+  display: inline-flex;
+  align-items: center;
+  padding-right: 42px !important;
+}
+
+.wps-navbar__items .wps_rma_pro_class:before {
+  right: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+  margin-right: 0;
 }

@@ -75,7 +75,7 @@ class Woo_Refund_And_Exchange_Lite_Common {
 				$myaccount_page     = get_option( 'woocommerce_myaccount_page_id' );
 				$myaccount_page_url = get_permalink( $myaccount_page );
 			}
-			wp_register_script( $this->plugin_name . 'common', WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL . 'common/js/woo-refund-and-exchange-lite-common.min.js', array( 'jquery' ), $this->version, false );
+			wp_register_script( $this->plugin_name . 'common', WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL . 'common/js/woo-refund-and-exchange-lite-common.js', array( 'jquery' ), $this->version, false );
 			wp_localize_script(
 				$this->plugin_name . 'common',
 				'wrael_common_param',
@@ -84,12 +84,15 @@ class Woo_Refund_And_Exchange_Lite_Common {
 					'wps_rma_nonce'             => wp_create_nonce( 'wps_rma_ajax_security' ),
 					'return_subject_msg'        => esc_html__( 'Please Enter Refund Subject.', 'woo-refund-and-exchange-lite' ),
 					'return_reason_msg'         => esc_html__( 'Please Enter Refund Reason.', 'woo-refund-and-exchange-lite' ),
+					'return_subject_reason_msg' => esc_html__( 'Please Enter Refund Subject and Refund Reason.', 'woo-refund-and-exchange-lite' ),
 					'return_select_product'     => esc_html__( 'Please Select Product to refund.', 'woo-refund-and-exchange-lite' ),
 					'check_pro_active'          => esc_html( $pro_active ),
 					'message_sent'              => esc_html__( 'The message has been sent successfully', 'woo-refund-and-exchange-lite' ),
 					'message_empty'             => esc_html__( 'Please Enter a Message.', 'woo-refund-and-exchange-lite' ),
 					'myaccount_url'             => esc_attr( $myaccount_page_url ),
 					'refund_form_attachment'    => get_option( 'wps_rma_refund_attachment' ),
+					'refund_form_attachment_mandatory' => get_option( 'wps_rma_refund_attachment_mandatory' ),
+					'return_attachment_msg'     => esc_html__( 'Please attach a file to submit your refund request.', 'woo-refund-and-exchange-lite' ),
 					'order_msg_attachment'      => get_option( 'wps_rma_general_enable_om_attachment' ),
 					'file_not_supported'        => esc_html__( 'Attached File type is not supported', 'woo-refund-and-exchange-lite' ),
 					'qty_error'                 => esc_html__( 'Selected product must have the quantity', 'woo-refund-and-exchange-lite' ),
@@ -102,8 +105,8 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		$wps_rma_view_order_msg_page_id = get_option( 'wps_rma_view_order_msg_page_id', true );
 
 		if ( is_page( $wps_rma_view_order_msg_page_id ) || ( function_exists( 'get_current_screen' ) && ! empty( get_current_screen() ) && ( 'woocommerce_page_wc-orders' === get_current_screen()->id || 'shop_order' === get_current_screen()->id ) ) ) {
-			$script_path       = '../../build/index.js';
-			$script_asset_path = WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'build/index-asset.php';
+			$script_path       = WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'build/index.js';
+			$script_asset_path = WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'build/index.asset.php';
 			$script_asset      = file_exists( $script_asset_path )
 			? require $script_asset_path
 			: array(
@@ -132,6 +135,7 @@ class Woo_Refund_And_Exchange_Lite_Common {
 					'ajaxurl'            => admin_url( 'admin-ajax.php' ),
 					'wps_rma_react_nonce' => wp_create_nonce( 'ajax-nonce' ),
 					'upload_attach' => get_option( 'wps_rma_general_enable_om_attachment', 'no' ),
+					'upload_attach_mandatory' => get_option( 'wps_rma_general_om_attachment_mandatory', 'no' ),
 					'wps_rma_enable_sms_notification' => get_option( 'wps_rma_enable_sms_notification' ),
 					'wps_rma_enable_sms_notification_for_customer' => get_option( 'wps_rma_enable_sms_notification_for_customer' ),
 					'reload_image' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL . 'public/images/reload-icon.png',
@@ -147,6 +151,34 @@ class Woo_Refund_And_Exchange_Lite_Common {
 					'back' => esc_attr__( 'Back', 'woo-refund-and-exchange-lite' ),
 				)
 			);
+
+			// Save button for the customer "Receive updates over SMS" field.
+			if ( ! is_admin() && 'on' === get_option( 'wps_rma_enable_sms_notification' ) && 'on' === get_option( 'wps_rma_enable_sms_notification_for_customer' ) ) {
+				$sms_contact_js = 'common/js/wps-rma-order-msg-sms-contact.js';
+				wp_enqueue_script( 'wps-rma-order-msg-sms-contact', WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL . $sms_contact_js, array( 'wps_rma_react_object' ), filemtime( WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . $sms_contact_js ), true );
+				wp_localize_script(
+					'wps-rma-order-msg-sms-contact',
+					'wps_rma_sms_contact_object',
+					array(
+						'ajaxurl'      => admin_url( 'admin-ajax.php' ),
+						'nonce'        => wp_create_nonce( 'ajax-nonce' ),
+						'save_label'   => esc_html__( 'Save Number', 'woo-refund-and-exchange-lite' ),
+						'saving_label' => esc_html__( 'Saving...', 'woo-refund-and-exchange-lite' ),
+						'error_label'  => esc_html__( 'Could not save the number. Please try again.', 'woo-refund-and-exchange-lite' ),
+					)
+				);
+				wp_register_style( 'wps-rma-order-msg-sms-contact', false, array(), WOO_REFUND_AND_EXCHANGE_LITE_VERSION );
+				wp_enqueue_style( 'wps-rma-order-msg-sms-contact' );
+				wp_add_inline_style(
+					'wps-rma-order-msg-sms-contact',
+					'.wps_rma_sms_contact_save{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}' .
+					'.wps_rma_sms_contact_save__btn{background:#00b884;color:#fff;border:0;border-radius:5px;padding:8px 18px;font-size:14px;cursor:pointer}' .
+					'.wps_rma_sms_contact_save__btn:disabled{opacity:.6;cursor:default}' .
+					'.wps_rma_sms_contact_save__status{font-size:12px}' .
+					'.wps_rma_sms_contact_save__status.is-success{color:#008a5e}' .
+					'.wps_rma_sms_contact_save__status.is-error{color:#d63638}'
+				);
+			}
 		}
 	}
 
@@ -161,13 +193,65 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		require_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'emails/class-wps-rma-refund-request-email.php';
 		require_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'emails/class-wps-rma-refund-request-accept-email.php';
 		require_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'emails/class-wps-rma-refund-request-cancel-email.php';
+		require_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'emails/class-wps-rma-sla-alert-email.php';
+		require_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'emails/class-wps-rma-refund-user-restriction-email.php';
 		// add the email class to the list of email classes that WooCommerce loads.
 
-		$email_classes['wps_rma_order_messages_email']        = new Wps_Rma_Order_Messages_Email();
-		$email_classes['wps_rma_refund_request_email']        = new Wps_Rma_Refund_Request_Email();
-		$email_classes['wps_rma_refund_request_accept_email'] = new Wps_Rma_Refund_Request_Accept_Email();
-		$email_classes['wps_rma_refund_request_cancel_email'] = new Wps_Rma_Refund_Request_Cancel_Email();
+		$email_classes['wps_rma_order_messages_email']          = new Wps_Rma_Order_Messages_Email();
+		$email_classes['wps_rma_refund_request_email']          = new Wps_Rma_Refund_Request_Email();
+		$email_classes['wps_rma_refund_request_accept_email']   = new Wps_Rma_Refund_Request_Accept_Email();
+		$email_classes['wps_rma_refund_request_cancel_email']   = new Wps_Rma_Refund_Request_Cancel_Email();
+		$email_classes['wps_rma_sla_alert_email']               = new Wps_Rma_Sla_Alert_Email();
+		$email_classes['wps_rma_refund_user_restriction_email'] = new Wps_Rma_Refund_User_Restriction_Email();
 		return $email_classes;
+	}
+
+	/**
+	 * Notify a customer by email when their email is added to, or removed
+	 * from, the refund fraud-prevention block list — only when both the
+	 * block feature and the notification setting are enabled.
+	 *
+	 * @param mixed $old_value Previous value of 'wps_rma_refund_disable_specific_users'.
+	 * @param mixed $new_value New value of 'wps_rma_refund_disable_specific_users'.
+	 */
+	public function wps_rma_refund_block_user_notify( $old_value, $new_value ) {
+		if ( 'on' !== get_option( 'wps_rma_refund_block_user_notify_mail' ) || 'on' !== get_option( 'wps_rma_disable_refund_specific_user' ) ) {
+			return;
+		}
+
+		$old_value = is_array( $old_value ) ? $old_value : array();
+		$new_value = is_array( $new_value ) ? $new_value : array();
+
+		$newly_blocked   = array_diff( $new_value, $old_value );
+		$newly_unblocked = array_diff( $old_value, $new_value );
+
+		if ( ! $newly_blocked && ! $newly_unblocked ) {
+			return;
+		}
+
+		$email_classes = WC()->mailer()->get_emails();
+		if ( ! isset( $email_classes['wps_rma_refund_user_restriction_email'] ) ) {
+			return;
+		}
+
+		foreach ( $newly_blocked as $user_email ) {
+			$email_classes['wps_rma_refund_user_restriction_email']->trigger( $user_email, 'blocked' );
+		}
+		foreach ( $newly_unblocked as $user_email ) {
+			$email_classes['wps_rma_refund_user_restriction_email']->trigger( $user_email, 'unblocked' );
+		}
+	}
+
+	/**
+	 * Handle the case where the block-list option is created for the very
+	 * first time (WordPress fires `add_option_...` instead of
+	 * `update_option_...` when the option previously did not exist).
+	 *
+	 * @param string $option Option name.
+	 * @param mixed  $value  New value.
+	 */
+	public function wps_rma_refund_block_user_notify_added( $option, $value ) {
+		$this->wps_rma_refund_block_user_notify( array(), $value );
 	}
 
 	/**
@@ -178,78 +262,75 @@ class Woo_Refund_And_Exchange_Lite_Common {
 
 		global $wp_filesystem;
 
-		if ( ! function_exists('WP_Filesystem') ) {
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 		WP_Filesystem();
 
 		if ( isset( $_FILES['wps_rma_return_request_files'] ) && isset( $_FILES['wps_rma_return_request_files']['tmp_name'] ) && isset( $_FILES['wps_rma_return_request_files']['name'] ) ) {
 			$filename = array();
-			$order_id = isset( $_POST['wps_rma_return_request_order'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_return_request_order'] ) ) : sanitize_text_field( wp_unslash( $_POST['wps_rma_return_request_order'] ) );
-			
+			$order_id  = isset( $_POST['wps_rma_return_request_order'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_return_request_order'] ) ) : '';
+			$order_key = isset( $_POST['order_key'] ) ? sanitize_text_field( wp_unslash( $_POST['order_key'] ) ) : '';
+
 			$order = wc_get_order( $order_id );
 			if ( $order ) {
 				$user_id = $order->get_user_id();
 
 				$user              = wp_get_current_user();
 				$allowed_roles     = array( 'editor', 'administrator', 'shop_manager' );
-				// Check if the user ID is not the current user or if not an admin.
-				if ( get_current_user_id() === $user_id || array_intersect( $allowed_roles, $user->roles ) ) {
+				// Guest orders (user_id 0) are authorized via the order key instead of user identity.
+				if ( ( 0 === $user_id && $order->get_order_key() && hash_equals( $order->get_order_key(), $order_key ) ) || ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( $allowed_roles, $user->roles ) ) {
 					$count    = count( $_FILES['wps_rma_return_request_files']['tmp_name'] );
 					for ( $i = 0; $i < $count; $i++ ) {
-						if ( isset( $_FILES['wps_rma_return_request_files']['tmp_name'][ $i ] ) && isset( $_FILES['wps_rma_return_request_files']['name'][$i] ) ) {
+						if ( isset( $_FILES['wps_rma_return_request_files']['tmp_name'][ $i ] ) && isset( $_FILES['wps_rma_return_request_files']['name'][ $i ] ) ) {
 							$directory = ABSPATH . 'wp-content/attachment';
 							if ( ! file_exists( $directory ) ) {
 								wp_mkdir_p( $directory, 0755, true );
 							}
-							
-							$file_format = pathinfo( sanitize_file_name( $_FILES['wps_rma_return_request_files']['name'][$i] ), PATHINFO_EXTENSION);
-		
-							$file_name = wps_rma_generate_random_filename( $file_format );
-							
-							$allowed_types = [
-								'png',
-								'jpeg',
-								'mp4',
-								'webm',
-								'ogg',
-								'quicktime',
-								'x-msvideo',
-							];
 
-							if ( in_array( $file_format, $allowed_types, true ) ) {
-								$source_path = sanitize_text_field( wp_unslash( $_FILES['wps_rma_return_request_files']['tmp_name'][ $i ] ) );
+							$file_format = strtolower( pathinfo( sanitize_file_name( $_FILES['wps_rma_return_request_files']['name'][ $i ] ), PATHINFO_EXTENSION ) );
+
+							$file_name = wps_rma_generate_random_filename( $file_format );
+
+							// File extensions matching the MIME types accepted by the request form JS.
+							$allowed_types = wps_rma_allowed_attachment_extensions();
+
+							$source_path = sanitize_text_field( wp_unslash( $_FILES['wps_rma_return_request_files']['tmp_name'][ $i ] ) );
+							if ( in_array( $file_format, $allowed_types, true ) && wps_rma_is_valid_attachment_file( $source_path, sanitize_file_name( $_FILES['wps_rma_return_request_files']['name'][ $i ] ) ) ) {
 								$target_path = $directory . '/' . sanitize_file_name( $file_name );
-								$filename[] = $file_name;
-								$wp_filesystem->move($source_path, $target_path, true);
-								$wp_filesystem->chmod($target_path, 0644); // For files permission issue.
-							}		
-						}
-					}
-		
-					$request_files = wps_rma_get_meta_data( $order_id, 'wps_rma_return_attachment', true );
-		
-					$pending = true;
-					if ( isset( $request_files ) && ! empty( $request_files ) ) {
-						foreach ( $request_files as $date => $request_file ) {
-							if ( 'pending' === $request_file['status'] ) {
-								unset( $request_files[ $date ][0] );
-								$request_files[ $date ]['files']  = $filename;
-								$request_files[ $date ]['status'] = 'pending';
-								$pending                          = false;
-								break;
+								if ( $wp_filesystem->move( $source_path, $target_path, true ) ) {
+									wps_rma_set_attachment_file_permissions( $target_path );
+									$filename[] = $file_name;
+								}
 							}
 						}
 					}
-		
-					if ( $pending ) {
-						$request_files                    = array();
-						$date                             = gmdate( 'd-m-Y' );
-						$request_files[ $date ]['files']  = $filename;
-						$request_files[ $date ]['status'] = 'pending';
+
+					if ( ! empty( $filename ) ) {
+						$request_files = wps_rma_get_meta_data( $order_id, 'wps_rma_return_attachment', true );
+
+						$pending = true;
+						if ( isset( $request_files ) && ! empty( $request_files ) ) {
+							foreach ( $request_files as $date => $request_file ) {
+								if ( 'pending' === $request_file['status'] ) {
+									unset( $request_files[ $date ][0] );
+									$request_files[ $date ]['files']  = $filename;
+									$request_files[ $date ]['status'] = 'pending';
+									$pending                          = false;
+									break;
+								}
+							}
+						}
+
+						if ( $pending ) {
+							$request_files                    = array();
+							$date                             = gmdate( 'd-m-Y' );
+							$request_files[ $date ]['files']  = $filename;
+							$request_files[ $date ]['status'] = 'pending';
+						}
+
+						wps_rma_update_meta_data( $order_id, 'wps_rma_return_attachment', $request_files );
 					}
-		
-					wps_rma_update_meta_data( $order_id, 'wps_rma_return_attachment', $request_files );
 				}
 			}
 			echo 'success';
@@ -265,22 +346,31 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		$check_ajax = check_ajax_referer( 'wps_rma_ajax_security', 'security_check' );
 		if ( $check_ajax && current_user_can( 'wps-rma-refund-request' ) ) {
 
-			$order_id = isset( $_POST['orderid'] ) ? sanitize_text_field( wp_unslash( $_POST['orderid'] ) ) : '';
+			$order_id  = isset( $_POST['orderid'] ) ? sanitize_text_field( wp_unslash( $_POST['orderid'] ) ) : '';
+			$order_key = isset( $_POST['order_key'] ) ? sanitize_text_field( wp_unslash( $_POST['order_key'] ) ) : '';
 
 			$order = wc_get_order( $order_id );
 			if ( $order ) {
 				$user_id = $order->get_user_id();
 				// Check if the user ID is not the current user or if not an admin, security purpose.
 				$user              = wp_get_current_user();
-				$allowed_roles     = array( 'editor', 'administrator', 'shop_manager' );
-				// Check if the user ID is not the current user or if not an admin.
-				if ( get_current_user_id() === $user_id || array_intersect( $allowed_roles, $user->roles ) ) {
+				$allowed_roles     = array( 'administrator', 'shop_manager' );
+				// Guest orders (user_id 0) are authorized via the order key instead of user identity.
+				if ( ( 0 === $user_id && $order->get_order_key() && hash_equals( $order->get_order_key(), $order_key ) ) || ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( $allowed_roles, $user->roles ) ) {
+					if ( 'on' === get_option( 'wps_rma_refund_attachment' ) && 'on' === get_option( 'wps_rma_refund_attachment_mandatory' ) && empty( wps_rma_get_meta_data( $order_id, 'wps_rma_return_attachment', true ) ) ) {
+						$response = array(
+							'flag' => false,
+							'msg'  => esc_html__( 'Please attach a file to submit your refund request.', 'woo-refund-and-exchange-lite' ),
+						);
+						echo wp_json_encode( $response );
+						wp_die();
+					}
 					$bank_details  = get_option( 'wps_rma_refund_manually_de', false );
 					if ( 'on' === $bank_details && ! empty( $_POST['bankdetails'] ) ) {
 						wps_rma_update_meta_data( $order_id, 'wps_rma_bank_details', sanitize_text_field( wp_unslash( $_POST['bankdetails'] ) ) );
 					}
 					$refund_method = isset( $_POST['refund_method'] ) ? sanitize_text_field( wp_unslash( $_POST['refund_method'] ) ) : '';
-					if ( wps_rma_pro_active() && wps_rma_is_wallet_enable() && ! wps_rma_is_choose_method_enable() ) {
+					if ( wps_rma_pro_active() && function_exists( 'wps_rma_is_wallet_enable' ) && wps_rma_is_wallet_enable() && function_exists( 'wps_rma_is_choose_method_enable' ) && ! wps_rma_is_choose_method_enable() ) {
 						$is_terrawallet = wps_rma_is_terra_wallet_enable() && wps_rma_is_terrawallet_plugin_activated();
 						if ( $is_terrawallet ) {
 							$refund_method = 'terrawallet';
@@ -302,17 +392,17 @@ class Woo_Refund_And_Exchange_Lite_Common {
 					if ( isset( $_POST['products'] ) ) {
 						$item_ids = $return_data['products'];
 						unset( $return_data['products'] );
-						foreach( $order->get_items() as $item_id => $item ) {
-							foreach( $item_ids as $index => $item_data ) {
+						foreach ( $order->get_items() as $item_id => $item ) {
+							foreach ( $item_ids as $index => $item_data ) {
 								if ( isset( $item_data['item_id'] ) && $item_id === (int) $item_data['item_id'] ) {
 									$coupon_discount = get_option( 'wps_rma_refund_deduct_coupon', 'no' );
 									if ( 'on' === $coupon_discount ) {
 										$item_price_inc_tax = $item->get_total() + $item->get_total_tax();
-										$item_price_exc_tax = $item->get_total() - $item->get_total_tax();
+										$item_price_exc_tax = $item->get_total();
 										$item_price = $item->get_total();
 									} else {
 										$item_price_inc_tax = $item->get_subtotal() + $item->get_subtotal_tax();
-										$item_price_exc_tax = $item->get_subtotal() - $item->get_subtotal_tax();
+										$item_price_exc_tax = $item->get_subtotal();
 										$item_price = $item->get_subtotal();
 									}
 									if ( 'wps_rma_inlcude_tax' === $wps_rma_check_tax ) {
@@ -320,8 +410,8 @@ class Woo_Refund_And_Exchange_Lite_Common {
 									} elseif ( 'wps_rma_exclude_tax' === $wps_rma_check_tax ) {
 										$item_price = $item_price_exc_tax;
 									}
-									$qty = $item_ids[$index]['qty'];
-									
+									$qty = $item_ids[ $index ]['qty'];
+
 									$return_data['products'][] = array(
 										'item_id' => $item_id,
 										'product_id' => $item->get_product_id(),
@@ -341,12 +431,22 @@ class Woo_Refund_And_Exchange_Lite_Common {
 							$shipping_price += $order->get_shipping_tax();
 						}
 					}
+					
 					$return_data['shipping_price'] = $shipping_price;
 					$return_data['refund_method'] = $refund_method;
 					do_action( 'wps_rma_return_request_data', $return_data, $order_id );
 					$response = wps_rma_save_return_request_callback( $order_id, $refund_method, $return_data );
 					if ( true == $response['flag'] ) {
 						do_action( 'wps_rma_do_shiprocket_integration', $order_id, $return_data );
+
+						// save refund request count for user.
+						$wps_rma_disable_refund_user_count = get_option( 'wps_rma_disable_refund_user_count' );
+						$wps_rma_user_refund_request_count = get_user_meta( $user_id, 'wps_rma_user_refund_request_count', true );
+						if( 'on' == $wps_rma_disable_refund_user_count ){
+							$wps_rma_user_refund_request_count = (int)$wps_rma_user_refund_request_count + 1;
+							update_user_meta( $user_id, 'wps_rma_user_refund_request_count', $wps_rma_user_refund_request_count );
+						}
+						// save refund request count for user.
 					}
 				}
 			}
@@ -563,6 +663,9 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	 */
 	public function wps_rma_standard_save_settings_filter() {
 		check_ajax_referer( 'ajax-nonce', 'nonce' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to perform this action.', 'woo-refund-and-exchange-lite' ) ), 403 );
+		}
 		unset( $_POST['action'] );
 		unset( $_POST['nonce'] );
 		$checked_refund          = isset( $_POST['checkedRefund'] ) ? 'true' === sanitize_text_field( wp_unslash( $_POST['checkedRefund'] ) ) : false;
@@ -641,15 +744,32 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	}
 	/**
 	 * Request Cancellation by the user
-	 *
 	 */
 	public function wps_rma_cancel_return_request_callback() {
 		check_ajax_referer( 'wps_rma_ajax_security', 'security_check' );
 
-		$order_id = isset( $_POST['order_id'] ) ? filter_input( INPUT_POST, 'order_id' ) : '';
-
-		$products = wps_rma_get_meta_data( $order_id, 'wps_rma_return_product', true );
-		$response = wps_rma_return_req_cancel_callback( $order_id, $products, true );
+		$order_id  = isset( $_POST['order_id'] ) ? filter_input( INPUT_POST, 'order_id' ) : '';
+		$order_key = isset( $_POST['order_key'] ) ? sanitize_text_field( wp_unslash( $_POST['order_key'] ) ) : '';
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			$user_id = $order->get_user_id();
+			// Check if the user ID is not the current user or if not an admin, security purpose.
+			$user              = wp_get_current_user();
+			$allowed_roles     = array( 'administrator', 'shop_manager' );
+			// Guest orders (user_id 0) are authorized via the order key instead of user identity.
+			if ( ( 0 === $user_id && $order->get_order_key() && hash_equals( $order->get_order_key(), $order_key ) ) || ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( $allowed_roles, $user->roles ) ) {
+				$products = wps_rma_get_meta_data( $order_id, 'wps_rma_return_product', true );
+				$response = wps_rma_return_req_cancel_callback( $order_id, $products, true );
+			} else {
+				echo wp_json_encode(
+					array(
+						'flag' => false,
+						'message' => esc_html__( 'You are not authorized to cancel this return request.', 'woo-refund-and-exchange-lite' ),
+					)
+				);
+				wp_die();
+			}
+		}
 
 		echo wp_json_encode( $response );
 		wp_die();
@@ -657,44 +777,83 @@ class Woo_Refund_And_Exchange_Lite_Common {
 
 	/**
 	 * Fetch the submitted form data for th order.
-	 *
 	 */
 	public function wps_rma_fetch_order_msgs_callback() {
 
 		check_ajax_referer( 'ajax-nonce', 'nonce' );
 
-		$order_id = isset( $_POST['order_id'] ) ? filter_input( INPUT_POST, 'order_id' ) : '';
+		$order_id  = isset( $_POST['order_id'] ) ? filter_input( INPUT_POST, 'order_id' ) : '';
+		$order_key = isset( $_POST['order_key'] ) ? sanitize_text_field( wp_unslash( $_POST['order_key'] ) ) : '';
 
-		$wps_order_messages = wps_rma_get_meta_data( $order_id, 'wps_cutomer_order_msg', true );
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			$order_msg_role_status = wps_rma_order_message_role_allowed();
+			if ( 'yes' !== $order_msg_role_status ) {
+				echo wp_json_encode(
+					array(
+						'flag'    => false,
+						'message' => $order_msg_role_status,
+					)
+				);
+				wp_die();
+			}
 
-		echo wp_json_encode( $wps_order_messages );
+			$user_id       = $order->get_user_id();
+			$user          = wp_get_current_user();
+			$allowed_roles = array( 'administrator', 'shop_manager' );
+			// Guest orders (user_id 0) are authorized via the order key instead of user identity.
+			if ( ( 0 === $user_id && $order->get_order_key() && hash_equals( $order->get_order_key(), $order_key ) ) || ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( $allowed_roles, $user->roles ) ) {
+				$wps_order_messages = wps_rma_get_meta_data( $order_id, 'wps_cutomer_order_msg', true );
 
-		wp_die();
+				echo wp_json_encode( $wps_order_messages );
+				wp_die();
+			} else {
+				echo wp_json_encode(
+					array(
+						'flag'    => false,
+						'message' => esc_html__( 'You are not authorized to view this order messages.', 'woo-refund-and-exchange-lite' ),
+					)
+				);
+				wp_die();
+			}
+		}
 	}
 
 	/**
 	 * Handling the order message form submission.
-	 *
 	 */
 	public function wps_rma_send_order_msg_callback() {
 		check_ajax_referer( 'ajax-nonce', 'nonce' );
 		global $wp_filesystem;
 
-		if ( ! function_exists('WP_Filesystem') ) {
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 		WP_Filesystem();
 
 		$order_id = isset( $_POST['order_id'] ) ? filter_input( INPUT_POST, 'order_id' ) : '';
 		$msg      = isset( $_POST['msg'] ) ? filter_input( INPUT_POST, 'msg' ) : '';
-		$msg_type = isset( $_POST['order_msg_type'] ) ? filter_input( INPUT_POST, 'order_msg_type' ) : '';
 		$order    = wc_get_order( $order_id );
-		if ( 'shop_manager' === $msg_type ) {
+		// Determine sender from actual user role, not client-supplied value.
+		$current_user       = wp_get_current_user();
+		$privileged_roles   = array( 'editor', 'administrator', 'shop_manager' );
+		if ( array_intersect( $privileged_roles, $current_user->roles ) ) {
 			$sender = 'Shop Manager';
 			$to     = $order->get_billing_email();
-		} elseif( 'customer' === $msg_type ) {
+		} else {
 			$sender = 'Customer';
 			$to     = get_option( 'woocommerce_email_from_address', get_option( 'admin_email' ) );
+		}
+
+		$order_msg_role_status = wps_rma_order_message_role_allowed();
+		if ( 'yes' !== $order_msg_role_status ) {
+			echo wp_json_encode(
+				array(
+					'status' => 403,
+					'msg'    => $order_msg_role_status,
+				)
+			);
+			wp_die();
 		}
 
 		$order = wc_get_order( $order_id );
@@ -702,15 +861,24 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		$user              = wp_get_current_user();
 		$allowed_roles     = array( 'editor', 'administrator', 'shop_manager' );
 		// Check if the user ID is not the current user or if not an admin.
-		if ( get_current_user_id() === $user_id || array_intersect( $allowed_roles, $user->roles ) ) {
+		if ( ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( $allowed_roles, $user->roles ) ) {
+			if ( 'on' === get_option( 'wps_rma_general_enable_om_attachment' ) && 'on' === get_option( 'wps_rma_general_om_attachment_mandatory' ) && empty( $_FILES['wps_order_msg_attachment']['tmp_name'][0] ) ) {
+				echo wp_json_encode(
+					array(
+						'status' => 400,
+						'msg'    => esc_html__( 'Please attach a file to send your message.', 'woo-refund-and-exchange-lite' ),
+					)
+				);
+				wp_die();
+			}
 			$wps_rma_customer_contact_order_message_get = wps_rma_get_meta_data( $order_id, 'wps_rma_customer_contact_order_message', true );
 			$wps_rma_customer_contact_order_message     = isset( $_POST['wps_rma_customer_contact_order_message'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_customer_contact_order_message'] ) ) : '';
-			if ( $wps_rma_customer_contact_order_message && empty( $wps_rma_customer_contact_order_message_get )) {
+			if ( $wps_rma_customer_contact_order_message && empty( $wps_rma_customer_contact_order_message_get ) ) {
 				wps_rma_update_meta_data( $order_id, 'wps_rma_customer_contact_order_message', $wps_rma_customer_contact_order_message );
 			}
 			$filename   = array();
 			$attachment = array();
-	
+
 			if ( isset( $_FILES['wps_order_msg_attachment']['tmp_name'] ) && ! empty( $_FILES['wps_order_msg_attachment']['tmp_name'] ) ) {
 				$count         = count( $_FILES['wps_order_msg_attachment']['tmp_name'] );
 				$file_uploaded = false;
@@ -719,28 +887,28 @@ class Woo_Refund_And_Exchange_Lite_Common {
 				}
 				if ( $file_uploaded ) {
 					for ( $i = 0; $i < $count; $i++ ) {
-						if ( isset( $_FILES['wps_order_msg_attachment']['tmp_name'][ $i ] ) && isset( $_FILES['wps_order_msg_attachment']['name'][$i] ) ) {
+						if ( isset( $_FILES['wps_order_msg_attachment']['tmp_name'][ $i ] ) && isset( $_FILES['wps_order_msg_attachment']['name'][ $i ] ) ) {
 							$directory = ABSPATH . 'wp-content/attachment';
 							if ( ! file_exists( $directory ) ) {
 								wp_mkdir_p( $directory );
 							}
-	
-							$file_format = pathinfo( sanitize_file_name( $_FILES['wps_order_msg_attachment']['name'][$i] ), PATHINFO_EXTENSION);
-										
+
+							$file_format = pathinfo( sanitize_file_name( $_FILES['wps_order_msg_attachment']['name'][ $i ] ), PATHINFO_EXTENSION );
+
 							$file_name = wps_rma_generate_random_filename( $file_format );
-	
+
 							$f_name     = isset( $_FILES['wps_order_msg_attachment']['name'][ $i ] ) ? sanitize_file_name( wp_unslash( $_FILES['wps_order_msg_attachment']['name'][ $i ] ) ) : '';
 							if ( 'png' === $file_format || 'jpeg' === $file_format || 'jpg' === $file_format ) {
 								$sourcepath = sanitize_text_field( wp_unslash( $_FILES['wps_order_msg_attachment']['tmp_name'][ $i ] ) );
 								$targetpath = $directory . '/' . sanitize_file_name( $file_name );
-	
-								$filename[ $i ] ['img'] = true;
-								$filename[ $i ]['name'] = $file_name;
-								$attachment[ $i ]       = $targetpath;
-								
-								$wp_filesystem->move($sourcepath, $targetpath, true);
-								$wp_filesystem->chmod($targetpath, 0644); // For files permission issue.
 
+								if ( $wp_filesystem->move( $sourcepath, $targetpath, true ) ) {
+									wps_rma_set_attachment_file_permissions( $targetpath );
+
+									$filename[ $i ] ['img'] = true;
+									$filename[ $i ]['name'] = $file_name;
+									$attachment[ $i ]       = $targetpath;
+								}
 							}
 						}
 					}
@@ -762,14 +930,14 @@ class Woo_Refund_And_Exchange_Lite_Common {
 			$restrict_mail =
 			// Allow/Disallow Email.
 			apply_filters( 'wps_rma_restrict_order_msg_mails', false );
-	
+
 			do_action( 'wps_rma_do_something_on_view_order_message', $order_id, $msg, $sender, $to );
-	
+
 			if ( ! $restrict_mail ) {
 				$order = wc_get_order( $order_id );
 				$lang  = $order->get_meta( 'wpml_language' );
 				do_action( 'wpml_switch_language', $lang );
-	
+
 				$customer_email = WC()->mailer()->emails['wps_rma_order_messages_email'];
 				$email_status   = $customer_email->trigger( $msg, $attachment, $to, $order_id );
 			}
@@ -777,9 +945,34 @@ class Woo_Refund_And_Exchange_Lite_Common {
 
 		$res = array(
 			'status' => 200,
-			'msg' => ''
+			'msg' => '',
 		);
 		echo wp_json_encode( $res );
 		wp_die();
+	}
+
+	/**
+	 * Save the customer SMS number from the order message page, without sending a message.
+	 */
+	public function wps_rma_save_order_msg_contact_callback() {
+		check_ajax_referer( 'ajax-nonce', 'nonce' );
+
+		$order_id = isset( $_POST['order_id'] ) ? absint( wp_unslash( $_POST['order_id'] ) ) : 0;
+		$order    = $order_id ? wc_get_order( $order_id ) : false;
+		$user_id  = $order ? $order->get_user_id() : 0;
+
+		// Same access rule as sending an order message: the order owner or a shop manager.
+		if ( ! $order || ! ( ( $user_id > 0 && get_current_user_id() === $user_id ) || array_intersect( array( 'editor', 'administrator', 'shop_manager' ), wp_get_current_user()->roles ) ) ) {
+			wp_send_json_error( array( 'msg' => esc_html__( 'You are not allowed to update this order.', 'woo-refund-and-exchange-lite' ) ), 403 );
+		}
+
+		// Digits with the country code, no '+', as the SMS senders expect.
+		$number = isset( $_POST['wps_rma_customer_contact_order_message'] ) ? preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_POST['wps_rma_customer_contact_order_message'] ) ) ) : '';
+		if ( strlen( $number ) < 7 || strlen( $number ) > 15 ) {
+			wp_send_json_error( array( 'msg' => esc_html__( 'Please enter a valid phone number with the country code.', 'woo-refund-and-exchange-lite' ) ), 400 );
+		}
+
+		wps_rma_update_meta_data( $order_id, 'wps_rma_customer_contact_order_message', $number );
+		wp_send_json_success( array( 'msg' => esc_html__( 'Phone number saved. You will receive SMS updates for this order.', 'woo-refund-and-exchange-lite' ) ) );
 	}
 }

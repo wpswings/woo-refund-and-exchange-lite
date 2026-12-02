@@ -1,8 +1,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Return Refund and Exchange for WooCommerce 4.5.5\n"
-"POT-Creation-Date: 2025-10-09 16:06+0530\n"
+"Project-Id-Version: Return Refund and Exchange for WooCommerce 4.7.0\n"
+"POT-Creation-Date: 2026-11-06 22:36+0530\n"
 "PO-Revision-Date: 2023-09-25 13:54+0530\n"
 "Last-Translator: \n"
 "Language-Team: WP Swings\n"
@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.7\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: "
@@ -19,31 +19,56 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: build\n"
 "X-Poedit-SearchPathExcluded-1: multistep-form\n"
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:172
+#: admin/class-woo-refund-and-exchange-lite-admin.php:344
 msgid "Policy already exists"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:201
+#: admin/class-woo-refund-and-exchange-lite-admin.php:345
+msgid "Unsaved changes?"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:346
+#: admin/class-woo-refund-and-exchange-lite-admin.php:633
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1117
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1281
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1322
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:839
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1102
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1184
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1305
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1433
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:188
+msgid "Save Setting"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:389
 msgid "WP Swings"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:386
+#: admin/class-woo-refund-and-exchange-lite-admin.php:574
 msgid "Enable Refund"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:392
-#: admin/class-woo-refund-and-exchange-lite-admin.php:403
-#: admin/class-woo-refund-and-exchange-lite-admin.php:415
-#: admin/class-woo-refund-and-exchange-lite-admin.php:426
-#: admin/class-woo-refund-and-exchange-lite-admin.php:571
-#: admin/class-woo-refund-and-exchange-lite-admin.php:582
-#: admin/class-woo-refund-and-exchange-lite-admin.php:605
-#: admin/class-woo-refund-and-exchange-lite-admin.php:616
-#: admin/class-woo-refund-and-exchange-lite-admin.php:628
-#: admin/class-woo-refund-and-exchange-lite-admin.php:667
-#: admin/class-woo-refund-and-exchange-lite-admin.php:688
-#: admin/class-woo-refund-and-exchange-lite-admin.php:773
-#: admin/class-woo-refund-and-exchange-lite-admin.php:829
+#: admin/class-woo-refund-and-exchange-lite-admin.php:580
+#: admin/class-woo-refund-and-exchange-lite-admin.php:591
+#: admin/class-woo-refund-and-exchange-lite-admin.php:603
+#: admin/class-woo-refund-and-exchange-lite-admin.php:614
+#: admin/class-woo-refund-and-exchange-lite-admin.php:786
+#: admin/class-woo-refund-and-exchange-lite-admin.php:798
+#: admin/class-woo-refund-and-exchange-lite-admin.php:809
+#: admin/class-woo-refund-and-exchange-lite-admin.php:832
+#: admin/class-woo-refund-and-exchange-lite-admin.php:844
+#: admin/class-woo-refund-and-exchange-lite-admin.php:855
+#: admin/class-woo-refund-and-exchange-lite-admin.php:867
+#: admin/class-woo-refund-and-exchange-lite-admin.php:889
+#: admin/class-woo-refund-and-exchange-lite-admin.php:913
+#: admin/class-woo-refund-and-exchange-lite-admin.php:926
+#: admin/class-woo-refund-and-exchange-lite-admin.php:965
+#: admin/class-woo-refund-and-exchange-lite-admin.php:986
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1155
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1167
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1178
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1300
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:53
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:65
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:76
@@ -59,48 +84,61 @@ msgstr ""
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:215
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:226
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:262
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:338
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:350
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:361
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:383
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:394
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:405
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:416
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:427
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:438
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:449
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:461
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:412
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:424
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:435
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:458
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:469
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:480
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:491
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:502
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:523
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:569
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:513
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:524
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:535
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:547
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:570
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:593
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:606
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:646
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:667
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:688
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:789
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:800
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:813
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:841
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:869
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:897
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:941
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:963
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:998
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:713
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:909
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:930
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:952
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:975
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1124
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1135
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1148
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1176
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1204
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1232
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1276
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1298
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1333
 #: admin/partials/woo-refund-and-exchange-lite-welcome.php:54
 msgid "YES"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:393
-#: admin/class-woo-refund-and-exchange-lite-admin.php:404
-#: admin/class-woo-refund-and-exchange-lite-admin.php:416
-#: admin/class-woo-refund-and-exchange-lite-admin.php:427
-#: admin/class-woo-refund-and-exchange-lite-admin.php:572
-#: admin/class-woo-refund-and-exchange-lite-admin.php:583
-#: admin/class-woo-refund-and-exchange-lite-admin.php:606
-#: admin/class-woo-refund-and-exchange-lite-admin.php:617
-#: admin/class-woo-refund-and-exchange-lite-admin.php:629
-#: admin/class-woo-refund-and-exchange-lite-admin.php:668
-#: admin/class-woo-refund-and-exchange-lite-admin.php:689
-#: admin/class-woo-refund-and-exchange-lite-admin.php:774
-#: admin/class-woo-refund-and-exchange-lite-admin.php:830
+#: admin/class-woo-refund-and-exchange-lite-admin.php:581
+#: admin/class-woo-refund-and-exchange-lite-admin.php:592
+#: admin/class-woo-refund-and-exchange-lite-admin.php:604
+#: admin/class-woo-refund-and-exchange-lite-admin.php:615
+#: admin/class-woo-refund-and-exchange-lite-admin.php:787
+#: admin/class-woo-refund-and-exchange-lite-admin.php:799
+#: admin/class-woo-refund-and-exchange-lite-admin.php:810
+#: admin/class-woo-refund-and-exchange-lite-admin.php:833
+#: admin/class-woo-refund-and-exchange-lite-admin.php:845
+#: admin/class-woo-refund-and-exchange-lite-admin.php:856
+#: admin/class-woo-refund-and-exchange-lite-admin.php:868
+#: admin/class-woo-refund-and-exchange-lite-admin.php:890
+#: admin/class-woo-refund-and-exchange-lite-admin.php:914
+#: admin/class-woo-refund-and-exchange-lite-admin.php:927
+#: admin/class-woo-refund-and-exchange-lite-admin.php:966
+#: admin/class-woo-refund-and-exchange-lite-admin.php:987
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1156
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1168
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1179
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1301
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:54
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:66
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:77
@@ -116,425 +154,832 @@ msgstr ""
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:216
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:227
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:263
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:339
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:351
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:362
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:384
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:395
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:406
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:417
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:428
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:439
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:450
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:462
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:413
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:425
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:436
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:459
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:470
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:481
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:492
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:503
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:524
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:570
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:514
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:525
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:536
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:548
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:571
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:594
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:607
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:647
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:668
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:689
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:790
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:801
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:814
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:842
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:870
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:898
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:942
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:964
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:999
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:714
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:910
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:931
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:953
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:976
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1125
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1136
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1149
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1177
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1205
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1233
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1277
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1299
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1334
 #: admin/partials/woo-refund-and-exchange-lite-welcome.php:55
 msgid "NO"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:397
+#: admin/class-woo-refund-and-exchange-lite-admin.php:585
 msgid "Enable Order Messages"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:409
+#: admin/class-woo-refund-and-exchange-lite-admin.php:597
 msgid "Enable to Show Bank Details Field For Manual Refund"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:420
+#: admin/class-woo-refund-and-exchange-lite-admin.php:608
 msgid "Enable Time Based Policy for Refund, Exchange and Cancellation"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:431
+#: admin/class-woo-refund-and-exchange-lite-admin.php:619
 msgid "Allow the Requests Between"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:437
+#: admin/class-woo-refund-and-exchange-lite-admin.php:625
 msgid "Enter a valid time period, For Example:"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:445
-#: admin/class-woo-refund-and-exchange-lite-admin.php:748
-#: admin/class-woo-refund-and-exchange-lite-admin.php:810
-#: admin/class-woo-refund-and-exchange-lite-admin.php:851
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:624
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:767
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:849
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:970
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1098
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:173
-msgid "Save Setting"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:510
+#: admin/class-woo-refund-and-exchange-lite-admin.php:698
 msgid "Id of some field is missing"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:513
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1093
+#: admin/class-woo-refund-and-exchange-lite-admin.php:701
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1750
 msgid "Settings saved !"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:531
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:298
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:637
+#: admin/class-woo-refund-and-exchange-lite-admin.php:719
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:344
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:852
 msgid "Order Page"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:532
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:299
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:638
+#: admin/class-woo-refund-and-exchange-lite-admin.php:720
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:345
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:853
 msgid "Order View Page"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:533
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:300
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:639
+#: admin/class-woo-refund-and-exchange-lite-admin.php:721
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:346
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:854
 msgid "Thank You Page"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:537
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:304
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:648
-#: common/class-woo-refund-and-exchange-lite-common.php:141
+#: admin/class-woo-refund-and-exchange-lite-admin.php:725
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1136
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:350
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:863
+#: common/class-woo-refund-and-exchange-lite-common.php:145
 msgid "Customer"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:538
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:305
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:649
-#: common/class-woo-refund-and-exchange-lite-common.php:140
+#: admin/class-woo-refund-and-exchange-lite-admin.php:726
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1137
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:351
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:864
+#: common/class-woo-refund-and-exchange-lite-common.php:144
 msgid "Shop Manager"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:539
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:306
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:650
+#: admin/class-woo-refund-and-exchange-lite-admin.php:727
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1138
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:352
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:865
 msgid "Subscriber"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:540
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:307
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:651
+#: admin/class-woo-refund-and-exchange-lite-admin.php:728
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1139
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:353
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:866
 msgid "Contributor"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:541
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:308
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:652
+#: admin/class-woo-refund-and-exchange-lite-admin.php:729
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1140
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:354
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:867
 msgid "Author"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:542
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:309
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:653
+#: admin/class-woo-refund-and-exchange-lite-admin.php:730
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1141
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:355
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:868
 msgid "Editor"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:543
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:310
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:654
+#: admin/class-woo-refund-and-exchange-lite-admin.php:731
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1142
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:356
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:869
 msgid "Administrator"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:549
 #: admin/class-woo-refund-and-exchange-lite-admin.php:737
-#: admin/class-woo-refund-and-exchange-lite-admin.php:761
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1035
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1130
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1226
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:283
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:316
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:614
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:642
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:760
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:362
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:758
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:857
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1049
 msgid "Default"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:555
+#: admin/class-woo-refund-and-exchange-lite-admin.php:770
 msgid "Select Pages To Hide Refund Button"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:565
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:344
+#: admin/class-woo-refund-and-exchange-lite-admin.php:780
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:418
 msgid "Enable To Show Manage Stock Button"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:576
-#: admin/class-woo-refund-and-exchange-lite-admin.php:767
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:355
+#: admin/class-woo-refund-and-exchange-lite-admin.php:791
+msgid "Enable Refund Without Return (customer keeps item)"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:793
+msgid ""
+"When enabled, admins can approve a return request as refund-only and let the "
+"customer keep the item. Such requests are never restocked."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:803
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1149
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:429
 msgid "Enable Attachment"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:587
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:366
+#: admin/class-woo-refund-and-exchange-lite-admin.php:814
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:440
 msgid "Attachment Limit"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:589
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:368
+#: admin/class-woo-refund-and-exchange-lite-admin.php:816
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:442
 msgid "By default, It will take 5. If not given any."
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:598
+#: admin/class-woo-refund-and-exchange-lite-admin.php:825
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1160
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:451
+msgid "Mandatory Attachment"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:829
+msgid ""
+"When enabled, the customer must attach a file to submit the refund request. "
+"Only applies when Enable Attachment is on."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:837
 msgid "Enable To Refund Shipping Charge"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:602
+#: admin/class-woo-refund-and-exchange-lite-admin.php:841
 msgid ""
 "This feature will only work with a full refund order, not a partial refund."
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:610
+#: admin/class-woo-refund-and-exchange-lite-admin.php:849
 msgid "Enable To Allow the Refund Request Cancellation by User"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:622
+#: admin/class-woo-refund-and-exchange-lite-admin.php:861
 msgid "Enable/Disable Refund Functionality for Specific User Roles"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:634
+#: admin/class-woo-refund-and-exchange-lite-admin.php:873
 msgid "Select User Roles to Restrict Refund Access"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:636
+#: admin/class-woo-refund-and-exchange-lite-admin.php:875
 msgid ""
 "If no user role is selected, the refund feature will be available for all "
 "user roles"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:653
+#: admin/class-woo-refund-and-exchange-lite-admin.php:883
+msgid "Enable/Disable Refund Functionality based on User Count"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:895
+msgid "Refund Limit for User Count"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:897
+msgid "Need to enter a value for Refund Limit for User Count."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:907
+msgid ""
+"Enable/Disable Refund Functionality For Particular User To Prevent Fraud"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:919
+msgid "Enable To Notify Customer When Blocked/Unblocked From Refund"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:923
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:603
+msgid ""
+"If enabled, an email will be sent to the customer whenever their email is "
+"added to or removed from the restricted list below."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:932
+msgid "Enter Particular User Email to Restrict From Refund Functionality"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:934
+msgid ""
+"If no user email is selected, the refund feature will be available for all "
+"user and multiple email can be enter"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:951
 msgid "Refund Button Text"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:658
+#: admin/class-woo-refund-and-exchange-lite-admin.php:956
 msgid "Write the Refund Button Text"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:661
+#: admin/class-woo-refund-and-exchange-lite-admin.php:959
 msgid "Enable Refund Reason Description"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:672
+#: admin/class-woo-refund-and-exchange-lite-admin.php:970
 msgid "Predefined Refund Reason"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:679
+#: admin/class-woo-refund-and-exchange-lite-admin.php:977
 msgid "Write Multiple Refund Reason Separated by Comma"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:682
+#: admin/class-woo-refund-and-exchange-lite-admin.php:980
 msgid "Enable Refund Rules"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:693
+#: admin/class-woo-refund-and-exchange-lite-admin.php:991
 msgid "Refund Rules Editor"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:701
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:537
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:744
+#: admin/class-woo-refund-and-exchange-lite-admin.php:999
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:681
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1033
 msgid "Select The Page To Redirect"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:711
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1009
 msgid "Refund Form Wrapper Class"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:716
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1014
 msgid "Enter Refund Form Wrapper Class"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:719
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1017
 msgid "Refund Form Custom CSS"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:726
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1024
 msgid "Write the Refund Form CSS"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:731
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1029
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1220
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:277
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:608
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:754
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:752
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1043
 msgid "Choose Template"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:738
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1036
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:284
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:615
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:761
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:759
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1050
 msgid "Clean Slate"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:787
-msgid "Order Message Button Text"
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1037
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1227
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:285
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:760
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1051
+#: includes/class-woo-refund-and-exchange-lite.php:693
+msgid "Aurora Luxe"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:792
-msgid "Enter Order Message Button Text"
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1042
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1232
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:290
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:765
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1056
+msgid "Background Color"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:796
-msgid "Select the Page to Redirect"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:823
-msgid "Enable API"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:834
-msgid "Secret Key"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:840
-msgid "Please Generate the Secret Key"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:845
-msgid "Generate Key"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:873
-#: admin/class-woo-refund-and-exchange-lite-admin.php:880
-msgid "Refund Requested Products"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:891
-#: admin/class-woo-refund-and-exchange-lite-admin.php:898
-msgid "Order Message History"
-msgstr ""
-
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1049
-msgid "Product Stock is updated Successfully."
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1047
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1237
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:295
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:770
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1061
+msgid "#fffdf7"
 msgstr ""
 
 #: admin/class-woo-refund-and-exchange-lite-admin.php:1051
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1241
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:299
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:774
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1065
+msgid "Surface Color"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1056
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1246
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:304
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:779
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
+msgid "#ffffff"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1060
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1250
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:308
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:783
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1074
+msgid "Accent Color"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1065
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1255
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:313
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:788
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1079
+msgid "#ff9800"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1069
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1259
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:317
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:792
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1083
+msgid "Text Color"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1074
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1083
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1264
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1273
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:322
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:331
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:797
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:806
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1088
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1097
+msgid "#18120b"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1078
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1268
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:326
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:801
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1092
+msgid "Button Text Color"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1096
+msgid "Return Resolution Hours"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1101
+msgid ""
+"Hours allowed to resolve a return request before the resolution deadline. "
+"Set 0 to disable."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1105
+msgid "Return Reminder Hours"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1110
+msgid ""
+"Send admin email alert this many hours before the return resolution deadline."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1164
+msgid ""
+"When enabled, a file attachment is required to send an order message. Only "
+"applies when Enable Attachment is on."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1172
+msgid "Enable/Disable Order Message Functionality for Specific User Roles"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1183
+msgid "Select User Roles to Restrict Order Message Access"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1185
+msgid ""
+"If no user role is selected, the order message feature will be available for "
+"all user roles"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1202
+msgid "Order Message Button Text"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1207
+msgid "Enter Order Message Button Text"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1211
+msgid "Select the Page to Redirect"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1294
+msgid "Enable API"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1305
+msgid "Secret Key"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1311
+msgid "Please Generate the Secret Key"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1316
+msgid "Generate Key"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1344
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1351
+msgid "Refund Requested Products"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1362
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1369
+msgid "Order Message History"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1439
+msgid "Refund without return — customer keeps the item (not restocked)."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1494
+msgid "Approve"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1495
+msgid "Reject"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1527
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1638
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1762
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2068
+#: common/class-woo-refund-and-exchange-lite-common.php:667
+#: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:556
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1537
+msgid "No return requests were selected."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1586
+#, php-format
+msgid "%d request approved."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1588
+#, php-format
+msgid "%d request rejected."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1592
+#, php-format
+msgid "%d request skipped (not pending)."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1706
+msgid "Product Stock is updated Successfully."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1708
 #, php-format
 msgid "%s Product Stock is updated Successfully."
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1054
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1711
 msgid ""
 "Product Stock is not updated as manage stock setting of product is disable."
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1056
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1713
 #, php-format
 msgid ""
 "%s Product Stock is not updated as manage stock setting of product is "
 "disable."
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1116
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1776
 msgid "RMA Configuration"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1118
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1778
 msgid "Refund-Exchange Lite"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1159
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1819
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:46
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:56
-#: public/class-woo-refund-and-exchange-lite-public.php:225
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:298
+#: public/class-woo-refund-and-exchange-lite-public.php:238
 msgid "Exchange"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1165
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1825
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:47
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:57
 msgid "Cancel"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1184
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1844
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:124
 msgid "Wallet"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1190
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1850
 msgid "Global Shipping"
 msgstr ""
 
-#: admin/class-woo-refund-and-exchange-lite-admin.php:1196
+#: admin/class-woo-refund-and-exchange-lite-admin.php:1856
 msgid "Integration"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:31
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2108
+msgid "Export Refund Orders"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2122
+msgid "Unauthorized"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2149
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:73
+#: emails/templates/wps-rma-sla-alert-email-template.php:118
+msgid "Order ID"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2150
+msgid "Order Date"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2151
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:76
+msgid "Order Status"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2152
+msgid "Customer Name"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2153
+msgid "Customer Email"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2154
+msgid "Billing Phone"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2155
+msgid "Order Total"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2156
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:77
+msgid "Request Date"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2157
+msgid "Refund Reason"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2158
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:174
+msgid "Refund Method"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2159
+msgid "Products (Name | Qty | Price)"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2160
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:128
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:239
+#: public/class-woo-refund-and-exchange-lite-public.php:329
+msgid "Refund Amount"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2393
+msgid "RMA Deadline Overview"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2420
+#, php-format
+msgid "%d On Track"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2427
+#, php-format
+msgid "%d Warning"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2434
+#, php-format
+msgid "%d Overdue"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2442
+msgid "No pending RMA requests."
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2449
+#, php-format
+msgid "%d pending request(s) by deadline status:"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2475
+msgid "View"
+msgstr ""
+
+#: admin/class-woo-refund-and-exchange-lite-admin.php:2484
+msgid "View all RMA Requests &rarr;"
+msgstr ""
+
+#: admin/class-wps-rma-analytics.php:232
+msgid "(No reason provided)"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:57
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:74
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:84
+msgid "On Track"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:58
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:75
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:90
+msgid "Warning"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:59
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:76
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:96
+msgid "Overdue"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:60
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:77
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:102
+msgid "Approved"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:61
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:111
+msgid "Accepted"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:74
+#: emails/templates/wps-rma-sla-alert-email-template.php:126
+msgid "Request Type"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:75
+msgid "Request Status"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:78
+msgid "Deadline Status"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:79
+msgid "Action"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:209
+#, php-format
+msgid "%dh left"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:232
+#: emails/templates/wps-rma-sla-alert-email-template.php:148
+msgid "View Order"
+msgstr ""
+
+#: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php:535
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:112
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:153
+msgid "Cancelled"
+msgstr ""
+
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:32
+msgid "No return needed."
+msgstr ""
+
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:33
+#: public/class-woo-refund-and-exchange-lite-public.php:156
+msgid ""
+"Your refund has been approved and you may keep the item. There is no need to "
+"send it back."
+msgstr ""
+
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:39
 msgid "Your Refund Request is Approved"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:41
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:50
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:239
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:45
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:146
-#: public/class-woo-refund-and-exchange-lite-public.php:247
-#: public/partials/wps-rma-refund-request-form.php:87
+#: public/class-woo-refund-and-exchange-lite-public.php:260
+#: public/partials/wps-rma-refund-request-form.php:154
 msgid "Product"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:42
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:51
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:47
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:46
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:147
-#: public/partials/wps-rma-refund-request-form.php:88
+#: public/partials/wps-rma-refund-request-form.php:155
 msgid "Quantity"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:43
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:52
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:46
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:47
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:148
-#: public/partials/wps-rma-refund-request-form.php:162
+#: public/partials/wps-rma-refund-request-form.php:229
 msgid "Price"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:79
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:88
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:83
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:183
-#: public/class-woo-refund-and-exchange-lite-public.php:311
+#: public/class-woo-refund-and-exchange-lite-public.php:324
 msgid "(Shipping Charges Added)"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:84
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:93
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:88
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:187
 msgid "Refund Total"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:91
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:100
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:92
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:195
 msgid "Customer details"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:94
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:103
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:95
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:198
 #: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:360
 msgid "Email"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:97
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:106
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:98
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:201
 msgid "Tel"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:103
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:112
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:104
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:207
 msgid "Shipping Address"
 msgstr ""
 
-#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:107
+#: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php:116
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:108
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:211
 msgid "Billing Address"
@@ -559,11 +1004,11 @@ msgstr ""
 msgid "Exclude Products"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:206
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:208
 msgid "This Fees amount is deducted from Refund amount"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:222
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php:224
 #: admin/partials/woo-refund-and-exchange-lite-welcome.php:61
 msgid "Save"
 msgstr ""
@@ -663,454 +1108,539 @@ msgid "Refund Note On Product Page"
 msgstr ""
 
 #: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:272
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:579
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:723
 msgid "Enter the Product Notes"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:322
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:396
 msgid "Select Pages To Hide Exchange Button"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:332
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:406
 msgid "Enable Exchange Request With Same Product Or Its Variations"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:341
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:415
 msgid "This setting does not work if the order contains a bundled product."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:377
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:455
+msgid ""
+"When enabled, the customer must attach a file to submit the exchange "
+"request. Only applies when Enable Attachment is on."
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:463
 msgid "Enable to Exchange on Sales Item"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:388
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:474
 msgid "Deduct Coupon Amount During Exchange"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:399
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:485
 msgid "Enable To Block Customer Exchange Request Mail"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:410
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:496
 msgid "Enable To Auto Restock When Exchange Request Accepted"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:421
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:507
 msgid "Show Add-To-Cart Button"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:432
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:518
 msgid "Enable To Allow the Exchange Request Cancellation by User"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:443
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:529
 msgid "Enable Auto Exchange Approval for Exchange Requests"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:455
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:541
 msgid "Enable/Disable Exchange Functionality for Specific User Roles"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:469
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:553
 msgid "Select User Roles to Restrict Exchange Access"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:471
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:555
 msgid ""
 "If no user role is selected, the Exchange feature will be available for all "
 "user roles"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:488
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:564
+msgid "Enable/Disable Exchange Functionality based on User Count"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:575
+msgid "Exchange Limit for User Count"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:577
+msgid "Need to enter a value for Exchange Limit for User Count."
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:587
+msgid ""
+"Enable/Disable Exchange Functionality for For Particular User To Prevent "
+"Fraud"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:599
+msgid "Enable To Notify Customer When Blocked/Unblocked From Exchange"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:612
+msgid "Enter Particular User Email to Restrict From Exchange Functionality"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:614
+msgid ""
+"If no user email is selected, the exchange feature will be available for all "
+"user and multiple email can be enter"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:632
 msgid "Exchange Button Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:493
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:637
 msgid "Enter Exchange Button Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:496
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:640
 msgid "Enable Exchange Reason Description"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:507
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:651
 msgid "Predefined Exchange Reason"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:514
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:658
 msgid "Enter the multiple reason separated by comma"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:517
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:661
 msgid "Enable Exchange Rules"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:528
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:672
 msgid "Exchange Rules Editor"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:533
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:677
 msgid "Write the Refund Rules( HTML + CSS )"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:547
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:691
 msgid "Reason Of Exchange Placeholder"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:552
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:696
 msgid "Enter Reason of Exchange Placeholder Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:555
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:699
 msgid "Exchange Request Form Shipping Fee Description"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:558
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:702
 msgid ""
 "This Extra Shipping Fee Will be Deducted from Total Amount When the Exchange "
 "Request is approved"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:560
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:704
 msgid "Change Shipping Fee Description on Exchange Request Form"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:563
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:707
 msgid "Enable Exchange Note On Product Page"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:574
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:718
 msgid "Exchange Note On Product Page"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:582
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:726
 msgid "Exchange With Same Product Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:585
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:729
 msgid ""
 "Click on the product(s) to exchange with selected product(s) or its "
 "variation(s)."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:587
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:731
 msgid ""
 "Add text to display on Exchange form to Exchanging with the same product(s) "
 "and it's variation(s)."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:590
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:734
 msgid "Exchange Form Wrapper Class"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:595
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:739
 msgid "Enter Exchange Form Wrapper Class"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:598
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:742
 msgid "Exchange Form Custom CSS"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:605
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:749
 msgid "Write the Exchange form CSS"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:661
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:818
+msgid "Exchange Resolution Hours"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:823
+msgid ""
+"Hours allowed to resolve an exchange request before the resolution deadline. "
+"Set 0 to disable."
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:827
+msgid "Exchange Reminder Hours"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:832
+msgid ""
+"Send admin email alert this many hours before the exchange resolution "
+"deadline."
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:903
 msgid "Enable Cancel Order's Product"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:672
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:914
 msgid "Select Pages To Hide Cancel Button"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:682
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:924
 msgid "Enable/Disable Cancel Functionality For Specific User Roles"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:693
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:935
 msgid "Select User Roles to Restrict Cancel Access"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:695
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:937
 msgid ""
 "If no user role is selected, the cancel feature will be available for all "
 "user roles."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:708
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:946
+msgid "Enable/Disable Cancel Functionality based on User Count"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:957
+msgid "Cancel Limit for User Count"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:959
+msgid "Need to enter a value for Cancel Limit for User Count."
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:969
+msgid ""
+"Enable/Disable Cancel Functionality For Particular User To Prevent Fraud"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:981
+msgid "Enter Particular User Email to Restrict From Cancel Functionality"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:983
+msgid ""
+"If no user email is selected, the cancel feature will be available for all "
+"user and multiple email can be enter"
+msgstr ""
+
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:997
 msgid "Cancel Order Button Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:713
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:721
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1002
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1010
 msgid "Enter Cancel Button Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:716
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1005
 msgid "Cancel Product Button Text"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:724
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1013
 msgid "Cancel Form Wrapper Class"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:729
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1018
 msgid "Enter Cancel Form Wrapper Class"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:732
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1021
 msgid "Cancel Form Custom CSS"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:739
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1028
 msgid "Write the Cancel form CSS"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:781
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1116
 msgid "Enable Wallet System For WooCommerce Plugin"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:785
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1120
 msgid "This will disable the integrated wallet, Download it from"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:794
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1129
 msgid "Enable Refund Method Options For Users"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:803
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1138
 msgid ""
 "This will provide options to select the available refund methods in the "
 "refund and exchange request forms"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:806
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1141
 msgid "Cancel Order Amount to Wallet"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:810
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1145
 msgid "This feature is not applicable for COD orders"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:818
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1153
 msgid "Wallet Coupon Prefix"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:823
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1158
 msgid "Please Enter the Wallet Coupon Prefix"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:826
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1161
 msgid "Wallet Shortcode"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:835
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1170
 msgid "Enable Refund Method Selection Via TerraWallet"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:844
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1179
 msgid ""
 "This will allow users to choose a refund method through TerraWallet, "
 "Download it from"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:863
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1198
 msgid "Enable To Block Mail"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:890
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1225
 msgid "Enable To Use SMS Notification For Refund , Exchange And Order Messages"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:902
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1237
 msgid "Account SID"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:907
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1242
 msgid "Enter a valid Twilio Account SID"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:908
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1243
 msgid "To view Twilio API credentials visit "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:908
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1243
 msgid "Twilio Website"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:911
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1246
 msgid "Account Auth Token"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:916
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1251
 msgid "Enter valid Auth Token"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:919
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1254
 msgid "Account Twilio Number"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:924
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1259
 msgid "Enter a valid Twilio number to send messages from."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:925
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1260
 msgid "To Buy a Twilio Number "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:925
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1260
 msgid "Click Here"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:934
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1269
 msgid ""
 "Enable To Recieve SMS Notification For Refund, Exchange And Order Messages "
 "From Customer"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:946
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1281
 msgid "Enter Phone Number To Receive SMS As A Site Owner"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:951
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1286
 msgid "Enter a number to recieve sms notification."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:952
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1287
 msgid "Phone number with country code using +. Ex : +1XXXXXXX987"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:956
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1291
 msgid ""
 "Enable To Send SMS Notification For Refund ,Exchange And Order Messages For "
 "Customer"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:991
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1326
 msgid "Enable To Use WhatsApp Notification For Refund And Exchange "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1004
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1339
 msgid "Enter Phone number ID"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1009
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1344
 msgid "Enter Phone number ID here."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1014
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1349
 msgid "Enter Access Token"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1019
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1354
 msgid "Enable Access Token here."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1020
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1355
 msgid " you can go through this"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1020
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1355
 msgid " docs "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1020
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1355
 msgid " here "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1030
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1365
 msgid "Enter Content To Send In Sms With Refund Request Process"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid "Use Placeholders  "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid "{customer-name}"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid " for customer name and "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid " {order-id} "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid " for order id and ,"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid " {siteurl} "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1034
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1044
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1054
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1070
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1080
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1090
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1369
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1379
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1389
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1405
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1415
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1425
 msgid " for site url."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1036
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1046
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1056
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1072
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1082
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1092
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1371
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1381
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1391
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1407
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1417
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1427
 msgid "Enter content to send in sms"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1040
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1375
 msgid "Enter Content To Send In Sms With Refund Approve Process"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1050
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1385
 msgid "Enter Content to Send In Sms With Refund Cancel Process"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1066
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1401
 msgid "Enter Content To Send In Sms With Exchange Request Process"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1076
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1411
 msgid "Enter Content To Send In Sms With Exchange Approve Process"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1086
+#: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php:1421
 msgid "Enter Content To Send In Sms With Exchange Cancel Process"
 msgstr ""
 
@@ -1151,241 +1681,768 @@ msgid "Select Product Categories"
 msgstr ""
 
 #: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-global-shipping.php:149
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:129
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:452
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:680
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:132
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:455
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:683
 msgid "Save Settings"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:26
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:29
 msgid "Return Ship Setting"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:31
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:34
 msgid "Enable Shiping Label"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:61
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:64
 msgid "Enable ShipEngine Shiping Label"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:91
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:94
 msgid "Enable ShipStation Shiping Label"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:125
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:128
 #, php-format
 msgid "To Configure Returnship Related Email %s."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:139
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:142
 msgid "ShipEngine Configuration"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:162
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:230
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:165
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:233
 msgid "Log Out"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:183
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:186
 msgid " Enter Your API Key"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:191
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:268
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:519
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:194
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:271
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:522
 msgid "Validate Account"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:207
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:210
 msgid "Shipstation Configuration"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:253
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:256
 msgid " Enter Your API Key "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:260
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:263
 msgid " Enter Your Secret Key "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:283
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:286
 msgid "Ship Integration Details"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:290
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:293
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:45
 msgid "Name"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:301
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:304
 msgid "Company Name"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:312
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:315
 msgid "Address"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:323
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:608
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:326
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:611
 msgid "City"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:334
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:337
 msgid "Postcode/ZIP"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:345
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:630
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:348
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:633
 msgid "Country"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:379
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:641
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:382
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:644
 msgid "State"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:406
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:652
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:409
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:655
 msgid "Phone"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:417
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:420
 msgid "Weight Unit"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:424
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:427
 msgid "Ounce"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:425
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:428
 msgid "Pound"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:426
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:429
 msgid "Gram"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:427
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:430
 msgid "Kilogram"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:433
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:436
 msgid "Dimensions Unit"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:441
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:444
 msgid "Inch"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:442
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:445
 msgid "Centimeter"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:469
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:472
 msgid "ShipRocket Configuration"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:489
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:492
 msgid " Enter Your API User Email"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:500
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:503
 msgid " Enter Your API User Password "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:514
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:517
 #, php-format
 msgid "To Get Api Details For Shiprocket %s."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:524
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:527
 msgid " Enter Your Shiprocket Channel Id "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:534
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:537
 msgid " Enter Your Shiprocket Channel Name "
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:546
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:549
 #, php-format
 msgid "To Get Channel Details Form Shiprocket %s."
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:557
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:560
 msgid "Ship Rocket Warehouse Address"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:564
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:567
 msgid "Admin First Name"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:575
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:578
 msgid "Admin Last Name"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:586
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:589
 msgid "Address 1"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:597
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:600
 msgid "Address 2"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:619
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:622
 msgid "Postcode"
 msgstr ""
 
-#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:663
+#: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php:666
 msgid "E-Mail"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:43
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:34
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:19
 msgid "Nonce Not verified"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:62
-msgid "RETURN REFUND AND EXCHANGE FOR WOOCOMMERCE"
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:56
+msgid "Configuration"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:57
+msgid "Dashboard"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:58
+msgid ""
+"Review and configure your return, refund, exchange, policy, and "
+"communication settings from one dashboard."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:59
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:75
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:82
+msgid "Read Documentation"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:65
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:19
+#: includes/class-woo-refund-and-exchange-lite.php:480
+msgid "Overview"
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:66
-#: woocommerce-refund-and-exchange-lite.php:226
-msgid "GO PRO"
+msgid "Return, refund, and exchange control center"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:67
+msgid ""
+"Build a clearer post-purchase experience with refund requests, exchanges, "
+"order messaging, and policy management from one interface."
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:68
+msgid "Explore More Plugins"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:72
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:285
+msgid "Request Log"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:73
+#: includes/class-woo-refund-and-exchange-lite.php:485
+msgid "RMA Request"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:74
+msgid ""
+"Filter and review all return, exchange, and cancellation requests. Search by "
+"order ID or narrow results by type and date range."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:79
+#: includes/class-woo-refund-and-exchange-lite.php:490
+msgid "Analytics"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:80
+msgid "Refund & Exchange Analytics"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:81
+msgid ""
+"Track return request volume, refund values, top returned products, and root-"
+"cause reason breakdown across your store."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:86
+#: woocommerce-refund-and-exchange-lite.php:228
+msgid "Settings"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:87
+msgid ""
+"Control the base plugin behavior, refund enablement, order messaging, and "
+"request availability windows."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:91
+msgid "Refund Flow"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:92
+msgid ""
+"Configure refund request fields, attachment behavior, appearance, and "
+"related notification touchpoints."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:96
+msgid "Rules Engine"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:97
+msgid ""
+"Create policy-driven eligibility rules based on timelines, statuses, taxes, "
+"and pro feature extensions."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:101
+msgid "Conversations"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:102
+msgid ""
+"Manage message-related options for merchant and customer communication tied "
+"to return workflows."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:106
+msgid "Developers"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:107
+msgid ""
+"Review the available admin and public hooks before extending refund, "
+"exchange, and policy behavior."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:108
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:72
+msgid "Contact Support"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:112
+msgid "API"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:113
+msgid ""
+"Generate credentials and review request formats for refund-related "
+"programmatic integrations."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:116
+msgid "Exchange Flow"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:117
+msgid ""
+"Configure exchange request logic, pricing rules, and related exchange email "
+"flows."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:120
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:299
+msgid "Cancellation"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:121
+msgid ""
+"Set up order cancellation options, policies, and customer-side request "
+"behavior."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:125
+msgid ""
+"Control wallet credit behavior, wallet-related refund logic, and customer "
+"balance flows."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:129
+msgid "Operations"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:130
+msgid ""
+"Configure shipping, return-label, and carrier integration settings that "
+"support advanced RMA operations."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:134
+msgid "Notifications"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:135
+msgid ""
+"Enable and fine-tune customer notification channels that extend the return "
+"and exchange lifecycle."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:138
+msgid "License"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:139
+msgid "License Activation"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:140
+msgid ""
+"Validate your purchase code to unlock the pro capability set and ongoing "
+"updates."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:141
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:183
 #: woocommerce-refund-and-exchange-lite.php:204
 msgid "Documentation"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:70
-#: woocommerce-refund-and-exchange-lite.php:205
-msgid "Video"
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:144
+msgid "System Status"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:72
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:145
+msgid ""
+"Inspect WordPress and server environment details relevant to plugin "
+"compatibility and support."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:158
+msgid "SEO Services"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:159
+msgid "Improve rankings & organic traffic"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:163
+msgid "Google Ads Setup And G4 Setup"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:164
+msgid "Run profitable ad campaigns"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:168
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:63
+msgid "Speed Optimization"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:169
+msgid "Faster store, happier customers"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:173
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:64
+msgid "WooCommerce Development Services"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:174
+msgid "Custom Solution For your store needs"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:180
+msgid "Need help with this plugin?"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:182
+msgid "Watch Video"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:184
 #: woocommerce-refund-and-exchange-lite.php:206
 msgid "Support"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:104
-msgid "Want More ?? Go Pro !!"
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:189
+msgid "Grow Your Store With WP Swings"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:105
-msgid "The Pro Version will unlock all of the feature"
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:192
+msgid "Expert solutions to boost your store's performance."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:105
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:205
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:162
+msgid "Talk to an Expert"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:206
+msgid "Services by WP Swings"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:209
+msgid "Still facing problems?"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:210
 msgid ""
-"This will easily process returns, refunds, exchange, and cancellation "
-"requests with outstanding auto re-stocking, global shipping, wallet "
-"integration, and email notifications feature making it the perfect return "
-"management system"
+"We are ready to resolve workflow, styling, and integration issues across "
+"your store setup."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:107
-msgid "Go pro now"
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:211
+msgid "Contact Us"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:214
+msgid "Explore more plugins"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:215
+msgid ""
+"Discover additional commerce and automation plugins from the same product "
+"family."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:216
+msgid "View More Plugins"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:249
+msgid "New Layout"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:251
+msgid "Aurora Luxe is now available across your RMA flows"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:252
+msgid ""
+"You can now enable the Aurora Luxe template for Refund, Exchange, Cancel, "
+"and Order Message, and fine-tune the visual style with the new customization "
+"fields."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:254
+msgid "Dismiss"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:261
+msgid "Pro Active"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:262
+msgid "RMA Return Refund & Exchange for WooCommerce Pro"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:264
+msgid "Free Active"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:265
+msgid "Return Refund and Exchange for WooCommerce"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:297
+msgid "More"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:321
+msgid "Setup Assistant"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:333
+msgid "Guided Setup"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:334
+msgid "Set up your return workflow in a few focused steps"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php:335
+msgid ""
+"This setup flow keeps the existing configuration logic intact while bringing "
+"the experience in line with the redesigned dashboard."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:88
+msgid "Filters"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:89
+msgid ""
+"Narrow analytics to a specific date range, request status, or return reason."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:99
+msgid "to"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:106
+msgid "All Statuses"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:109
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:143
+msgid "Pending"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:110
+msgid "Complete"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:122
+msgid "All Reasons"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:129
+msgid "Apply"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:130
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:320
+msgid "Clear"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:138
+msgid "Total Requests"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:148
+msgid "Completed"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:158
+msgid "Total Return Value"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:170
+msgid "Requests Over Time"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:171
+msgid "Volume of return requests submitted over the selected period."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:190
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:220
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:259
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:298
+msgid "No data for the selected filters."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:197
+msgid "Status Breakdown"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:198
+msgid "Distribution of request statuses."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:232
+msgid "Top Returned Products"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:233
+msgid "Products with the most return requests."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:240
+msgid "SKU"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:241
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:274
+msgid "Requests"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:242
+msgid "Qty"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:243
+msgid "Value"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:250
+msgid "—"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:266
+msgid "Return Rate by Reason"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:267
+msgid "Root-cause breakdown of return request reasons."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:273
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:135
+#: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:488
+msgid "Reason"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:275
+msgid "%"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:308
+msgid "Advanced Analytics"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:309
+msgid "The following analytics sections are available with the Pro plugin."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:315
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:322
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:329
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:336
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:343
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:350
+msgid "Pro"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:316
+msgid "Refund Method Breakdown"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:317
+msgid ""
+"See how refunds are distributed across bank transfer, wallet, store credit, "
+"and other methods."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:318
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:325
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:332
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:339
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:346
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:353
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:323
+msgid "Return Rate by Category"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:324
+msgid ""
+"Identify which product categories generate the most return requests, with "
+"total qty and value per category."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:330
+msgid "Exchange Analytics"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:331
+msgid ""
+"Track exchange request volume, top exchanged products, and revenue retained "
+"via exchange instead of refund."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:337
+msgid "Cancellation Analytics"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:338
+msgid ""
+"View cancellation request counts, cancellation rate vs total RMA requests, "
+"and top cancellation reasons."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:344
+msgid "SLA Performance Summary"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:345
+msgid ""
+"Monitor what percentage of requests are on track, in warning, or overdue, "
+"and track average resolution time."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:351
+msgid "CSV Export"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-analytics.php:352
+msgid ""
+"Export the full filtered analytics dataset — order IDs, dates, statuses, "
+"products, values, reasons — as a CSV file."
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-api.php:143
@@ -1574,193 +2631,187 @@ msgstr ""
 msgid "To Configure Order Message Email %s."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:22
-msgid "What Is Woo Refund And Exchange Lite?"
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:18
+msgid "RMA"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:20
+msgid "Return, refund, and exchange experience built for WooCommerce teams"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:21
+msgid ""
+"Return Refund and Exchange for WooCommerce centralizes refund requests, "
+"customer communication, exchange flows, and policy enforcement so your "
+"support team can move faster with fewer manual steps."
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-overview.php:25
+msgid "Top features of this plugin"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:31
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:33
+msgid "Connect via messages"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:34
 msgid ""
-"Return Refund and Exchange for WooCommerce is a one-stop solution for "
-"complete refund management plugin for your WooCommerce store. This FREE "
-"plugin allows the admin to show a \"Refund\" button on the desired page of "
-"your store, that the customers can use to send you a refund request for "
-"their purchased product with which they are unsatisfied."
+"Let merchants and customers communicate directly inside the order workflow "
+"before or after a refund request."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:30
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:38
+msgid "Attachments"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:40
+msgid "Attachment control"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:41
 msgid ""
-"Further, this plugin has a message feature that allows merchants and "
-"customers to connect with direct messages to solve refund related issues. "
-"Admin can set refund button text, allows customers to send reasons for "
-"refund request, set predefined reason, allow attachments along with refund "
-"request, set limits to number of attachments, set condition on products if "
-"and how long it is eligible for refund, etc."
+"Accept evidence files with configurable limits so your team gets the context "
+"needed to resolve requests faster."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:35
-msgid ""
-"The whole process goes under a dedicated email based notification system "
-"which would keep both the parties on the same note. With WPML, the plugin "
-"can be translated into different languages, to engage multilingual buyers "
-"across the globe. "
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:39
-msgid "The Free Plugin Benefits"
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:44
-msgid "admin/image/Connect-via-Messages.png"
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:45
+msgid "Policy conditions"
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-overview.php:47
-msgid " Connect via Messages "
+msgid "Policy-based eligibility"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:50
-msgid "Allow customers to send you messages in the refund panel."
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:48
+msgid ""
+"Apply timelines, order status checks, and tax rules so refund eligibility "
+"follows clear business logic."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:52
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:54
+msgid "Email notifications"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:55
+msgid ""
+"Keep merchants and customers aligned through request, approval, "
+"cancellation, and message-based email updates."
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-overview.php:59
-msgid "admin/image/Allow-And-Set-Attachments-Limit.png"
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:61
+msgid "Manage product returns"
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-overview.php:62
-msgid " Allow And Set Attachments Limit "
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:65
 msgid ""
-"Admin can allow and set a limit to the number of attachments on the refund "
-"request form."
+"Track amounts, quantities, and follow-up activity across return-related "
+"workflows from one place."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:74
-msgid "admin/image/Set-Return-Refund-Conditions.png"
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:68
+msgid "Facing issues?"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:77
-msgid " Set Return Refund Conditions "
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:80
-msgid "Admin can set conditions for the refund process."
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:89
-msgid "admin/image/Send-Email-Notification.png"
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:92
-msgid "Send Email Notification"
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:95
-msgid "Set emails to notify each performing step during the refund process."
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:104
-msgid "admin/image/Manage-Product-Returns.png"
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:107
-msgid " Manage Product Returns "
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-overview.php:110
+#: admin/partials/woo-refund-and-exchange-lite-overview.php:69
 msgid ""
-"Provide a complete refund system with the manage stock and the refund amount"
+"We are ready to help you align refund operations, customer messaging, and "
+"advanced return workflows."
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:37
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:107
-#: includes/class-woo-refund-and-exchange-lite.php:464
-#: public/class-woo-refund-and-exchange-lite-public.php:133
-#: public/class-woo-refund-and-exchange-lite-public.php:194
-#: public/class-woo-refund-and-exchange-lite-public.php:221
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:44
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:119
+#: emails/class-wps-rma-refund-user-restriction-email.php:96
+#: emails/class-wps-rma-refund-user-restriction-email.php:119
+#: includes/class-woo-refund-and-exchange-lite.php:500
+#: public/class-woo-refund-and-exchange-lite-public.php:129
+#: public/class-woo-refund-and-exchange-lite-public.php:207
+#: public/class-woo-refund-and-exchange-lite-public.php:234
 msgid "Refund"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:45
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:116
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:52
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:128
 msgid "InCase: If"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:52
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:123
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:59
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:135
 msgid "Choose Option"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:53
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:124
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:60
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:136
 msgid "Maximum Days"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:54
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:125
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:61
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:137
 msgid "Order Stauses"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:55
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:126
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:62
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:138
 msgid "Tax Handling"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:62
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:69
 msgid "Is"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:64
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:135
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:71
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:147
 msgid "Less than"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:65
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:136
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:72
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:148
 msgid "Greater than"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:66
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:137
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:73
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:149
 msgid "Less than equal to"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:67
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:138
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:74
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:150
 msgid "Greater than equal to"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:70
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:141
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:77
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:153
 msgid "Equal to"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:71
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:142
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:78
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:154
 msgid "Not Equal to"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:73
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:144
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:80
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:156
 msgid "Enter the max number of days for refund"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:84
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:161
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:91
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:169
 msgid "Include Tax"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:85
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:162
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:92
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:170
 msgid "Exclude Tax"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:133
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:145
 msgid "is"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-policies.php:172
-#: public/partials/wps-rma-refund-request-form.php:343
+#: admin/partials/woo-refund-and-exchange-lite-policies.php:187
+#: public/partials/wps-rma-refund-request-form.php:410
 msgid "Add More"
 msgstr ""
 
@@ -1789,8 +2840,8 @@ msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:48
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:107
-#: public/class-woo-refund-and-exchange-lite-public.php:248
-#: public/partials/wps-rma-refund-request-form.php:89
+#: public/class-woo-refund-and-exchange-lite-public.php:261
+#: public/partials/wps-rma-refund-request-form.php:156
 msgid "Total"
 msgstr ""
 
@@ -1806,23 +2857,14 @@ msgstr ""
 msgid "(Shipping Charges)"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:128
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:224
-#: public/class-woo-refund-and-exchange-lite-public.php:316
-msgid "Refund Amount"
-msgstr ""
-
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:132
 #: emails/class-wps-rma-order-messages-email.php:175
 #: emails/class-wps-rma-refund-request-accept-email.php:177
 #: emails/class-wps-rma-refund-request-cancel-email.php:173
 #: emails/class-wps-rma-refund-request-email.php:185
+#: emails/class-wps-rma-refund-user-restriction-email.php:161
+#: emails/class-wps-rma-sla-alert-email.php:187
 msgid "Subject"
-msgstr ""
-
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:135
-#: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:488
-msgid "Reason"
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:143
@@ -1842,10 +2884,6 @@ msgstr ""
 msgid "No attachment from customer"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:174
-msgid "Refund Method"
-msgstr ""
-
 #: admin/partials/woo-refund-and-exchange-lite-return-meta.php:177
 msgid "Manual Method"
 msgstr ""
@@ -1858,41 +2896,104 @@ msgstr ""
 msgid "Terra Wallet"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:198
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:201
+msgid "Refund only — let the customer keep the item (no return required)"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:208
 msgid "Accept Request"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:199
-#: public/class-woo-refund-and-exchange-lite-public.php:338
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:209
+#: public/class-woo-refund-and-exchange-lite-public.php:352
 msgid "Cancel Request"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:206
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:216
 msgid "admin/image/loader.gif"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:216
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:226
 msgid "Following product refund request is approved on"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:235
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:234
+msgid "Refunded without return — item kept"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:250
 msgid "When Product Back in stock then for stock management click on "
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:235
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:250
 msgid "Manage Stock"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:242
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:257
 msgid "Following product refund request is cancelled on"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:261
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:276
 msgid "No request from customer"
 msgstr ""
 
-#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:262
+#: admin/partials/woo-refund-and-exchange-lite-return-meta.php:277
 msgid "Initiate Refund Request"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:73
+msgid "All Deadline Status"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:85
+msgid "Request is active and within the configured resolution deadline window."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:91
+msgid "Request is within the reminder window — action required soon."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:97
+msgid "Request has passed its resolution deadline without resolution."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:103
+msgid "Request has been marked Complete — resolution deadline met."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:286
+msgid ""
+"Filter request records by type, date range or deadline status, then search "
+"directly by order ID."
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:296
+msgid "All"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:297
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:303
+msgid "Return"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:317
+msgid "To"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:319
+msgid "Filter"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:327
+msgid "Search Orders By ID"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:343
+msgid "Deadline Status Legend"
+msgstr ""
+
+#: admin/partials/woo-refund-and-exchange-lite-rma-request.php:385
+msgid "\"To\" date cannot be earlier than \"From\" date."
 msgstr ""
 
 #: admin/partials/woo-refund-and-exchange-lite-welcome.php:48
@@ -1908,79 +3009,124 @@ msgid "Please Enter Refund Reason."
 msgstr ""
 
 #: common/class-woo-refund-and-exchange-lite-common.php:87
+msgid "Please Enter Refund Subject and Refund Reason."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:88
 msgid "Please Select Product to refund."
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:89
+#: common/class-woo-refund-and-exchange-lite-common.php:90
 msgid "The message has been sent successfully"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:90
+#: common/class-woo-refund-and-exchange-lite-common.php:91
 msgid "Please Enter a Message."
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:94
-msgid "Attached File type is not supported"
-msgstr ""
-
 #: common/class-woo-refund-and-exchange-lite-common.php:95
-msgid "Selected product must have the quantity"
-msgstr ""
-
-#: common/class-woo-refund-and-exchange-lite-common.php:96
-msgid "Are you sure you want to cancel this return request?"
+#: common/class-woo-refund-and-exchange-lite-common.php:363
+msgid "Please attach a file to submit your refund request."
 msgstr ""
 
 #: common/class-woo-refund-and-exchange-lite-common.php:97
+msgid "Attached File type is not supported"
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:98
+msgid "Selected product must have the quantity"
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:99
+msgid "Are you sure you want to cancel this return request?"
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:100
 msgid "Please Enter Correct Quantity."
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:142
+#: common/class-woo-refund-and-exchange-lite-common.php:146
 msgid "Write a message you want to send"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:143
-#: public/partials/wps-rma-refund-request-form.php:344
+#: common/class-woo-refund-and-exchange-lite-common.php:147
+#: public/partials/wps-rma-refund-request-form.php:411
 msgid "Only PNG, JPG, JPEG, MP4, and WEBM files are supported"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:144
+#: common/class-woo-refund-and-exchange-lite-common.php:148
 msgid "Receive updates over SMS"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:145
+#: common/class-woo-refund-and-exchange-lite-common.php:149
 msgid "Phone number with country code. Ex: 1XXXXXXX987 (\"+\" not allowed)"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:147
+#: common/class-woo-refund-and-exchange-lite-common.php:151
 msgid "Back"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:371
+#: common/class-woo-refund-and-exchange-lite-common.php:165
+msgid "Save Number"
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:166
+msgid "Saving..."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:167
+msgid "Could not save the number. Please try again."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:471
 #, php-format
 msgid "Refund Requested <span class=\"count\">(%s)</span>"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:382
+#: common/class-woo-refund-and-exchange-lite-common.php:482
 #, php-format
 msgid "Refund Approved <span class=\"count\">(%s)</span>"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:393
+#: common/class-woo-refund-and-exchange-lite-common.php:493
 #, php-format
 msgid "Refund Cancelled <span class=\"count\">(%s)</span>"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:411
+#: common/class-woo-refund-and-exchange-lite-common.php:511
 msgid "Refund Requested"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:412
+#: common/class-woo-refund-and-exchange-lite-common.php:512
 msgid "Refund Approved"
 msgstr ""
 
-#: common/class-woo-refund-and-exchange-lite-common.php:413
+#: common/class-woo-refund-and-exchange-lite-common.php:513
 msgid "Refund Cancelled"
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:767
+msgid "You are not authorized to cancel this return request."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:814
+msgid "You are not authorized to view this order messages."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:869
+msgid "Please attach a file to send your message."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:966
+msgid "You are not allowed to update this order."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:972
+msgid "Please enter a valid phone number with the country code."
+msgstr ""
+
+#: common/class-woo-refund-and-exchange-lite-common.php:976
+msgid "Phone number saved. You will receive SMS updates for this order."
 msgstr ""
 
 #: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php:29
@@ -1998,6 +3144,7 @@ msgid "Your {site_title} order {order_id} message from {message_date}"
 msgstr ""
 
 #: emails/class-wps-rma-order-messages-email.php:134
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:227
 msgid "Thank you"
 msgstr ""
 
@@ -2013,6 +3160,8 @@ msgstr ""
 #: emails/class-wps-rma-refund-request-accept-email.php:185
 #: emails/class-wps-rma-refund-request-cancel-email.php:181
 #: emails/class-wps-rma-refund-request-email.php:193
+#: emails/class-wps-rma-refund-user-restriction-email.php:169
+#: emails/class-wps-rma-sla-alert-email.php:195
 msgid "Heading"
 msgstr ""
 
@@ -2020,6 +3169,8 @@ msgstr ""
 #: emails/class-wps-rma-refund-request-accept-email.php:208
 #: emails/class-wps-rma-refund-request-cancel-email.php:204
 #: emails/class-wps-rma-refund-request-email.php:216
+#: emails/class-wps-rma-refund-user-restriction-email.php:183
+#: emails/class-wps-rma-sla-alert-email.php:209
 msgid "Plain text"
 msgstr ""
 
@@ -2027,6 +3178,8 @@ msgstr ""
 #: emails/class-wps-rma-refund-request-accept-email.php:209
 #: emails/class-wps-rma-refund-request-cancel-email.php:205
 #: emails/class-wps-rma-refund-request-email.php:217
+#: emails/class-wps-rma-refund-user-restriction-email.php:184
+#: emails/class-wps-rma-sla-alert-email.php:210
 msgid "HTML"
 msgstr ""
 
@@ -2034,6 +3187,8 @@ msgstr ""
 #: emails/class-wps-rma-refund-request-accept-email.php:210
 #: emails/class-wps-rma-refund-request-cancel-email.php:206
 #: emails/class-wps-rma-refund-request-email.php:218
+#: emails/class-wps-rma-refund-user-restriction-email.php:185
+#: emails/class-wps-rma-sla-alert-email.php:211
 msgid "Multipart"
 msgstr ""
 
@@ -2079,6 +3234,144 @@ msgstr ""
 msgid "Refund Request Email"
 msgstr ""
 
+#: emails/class-wps-rma-refund-user-restriction-email.php:66
+msgid "Refund Request Access Restored"
+msgstr ""
+
+#: emails/class-wps-rma-refund-user-restriction-email.php:67
+#: emails/class-wps-rma-refund-user-restriction-email.php:146
+msgid "Refund Request Access Restricted"
+msgstr ""
+
+#: emails/class-wps-rma-refund-user-restriction-email.php:69
+msgid "Restored"
+msgstr ""
+
+#: emails/class-wps-rma-refund-user-restriction-email.php:70
+msgid "Restricted"
+msgstr ""
+
+#: emails/class-wps-rma-refund-user-restriction-email.php:137
+msgid "{site_title} - Your Refund Request Access Has Been {status}"
+msgstr ""
+
+#: emails/class-wps-rma-refund-user-restriction-email.php:164
+#: emails/class-wps-rma-refund-user-restriction-email.php:172
+msgid "Available placeholders: {site_title}, {status}"
+msgstr ""
+
+#: emails/class-wps-rma-sla-alert-email.php:163
+msgid "Deadline Alert: Order #{order_id} — {request_type} request deadline"
+msgstr ""
+
+#: emails/class-wps-rma-sla-alert-email.php:172
+msgid "RMA Resolution Deadline Alert"
+msgstr ""
+
+#: emails/class-wps-rma-sla-alert-email.php:190
+#: emails/class-wps-rma-sla-alert-email.php:198
+msgid "Available placeholders: {order_id}, {request_type}"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:20
+#, php-format
+msgid ""
+"OVERDUE: The %1$s request for Order #%2$s has passed its resolution "
+"deadline.\n"
+"\n"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:23
+#, php-format
+msgid ""
+"WARNING: The %1$s request for Order #%2$s has %3$s hours remaining before "
+"the resolution deadline.\n"
+"\n"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:27
+#, php-format
+msgid ""
+"Resolution Deadline: %s\n"
+"\n"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:31
+#, php-format
+msgid "Review the order: %s\n"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:39
+msgid "OVERDUE"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:42
+#, php-format
+msgid "%dh remaining"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:91
+#, php-format
+msgid ""
+"The <strong>%1$s</strong> request for <strong>Order %2$s</strong> has "
+"<strong style=\"color:#dc2626;\">passed its resolution deadline</strong> and "
+"requires immediate attention."
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:103
+#, php-format
+msgid ""
+"The <strong>%1$s</strong> request for <strong>Order %2$s</strong> will reach "
+"its resolution deadline in <strong style=\"color:#d97706;\">%3$d hour(s)</"
+"strong>."
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:134
+msgid "Resolution Deadline"
+msgstr ""
+
+#: emails/templates/wps-rma-sla-alert-email-template.php:162
+msgid "RMA Resolution Deadline Monitoring"
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:19
+msgid "ACCESS RESTRICTED"
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:20
+msgid "ACCESS RESTORED"
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:27
+#, php-format
+msgid ""
+"Your account has been restricted from raising %s requests by the store "
+"admin. If you believe this is a mistake, please contact our support team for "
+"assistance.\n"
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:30
+#, php-format
+msgid ""
+"Good news! The restriction on your account has been lifted, and you can now "
+"raise %s requests as usual.\n"
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:76
+#, php-format
+msgid ""
+"Your account has been restricted from raising %s requests by the store "
+"admin. If you believe this is a mistake, please contact our support team for "
+"assistance."
+msgstr ""
+
+#: emails/templates/wps-rma-user-restriction-email-template.php:84
+#, php-format
+msgid ""
+"Good news! The restriction on your account has been lifted, and you can now "
+"raise %s requests as usual."
+msgstr ""
+
 #: includes/class-woo-refund-and-exchange-lite-activator.php:83
 msgid "refund-request-form"
 msgstr ""
@@ -2092,7 +3385,7 @@ msgid "view-order-msg"
 msgstr ""
 
 #: includes/class-woo-refund-and-exchange-lite-activator.php:100
-#: public/class-woo-refund-and-exchange-lite-public.php:111
+#: public/class-woo-refund-and-exchange-lite-public.php:107
 msgid "View Order Messages"
 msgstr ""
 
@@ -2117,6 +3410,7 @@ msgid "What is your contact number?"
 msgstr ""
 
 #: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:373
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:182
 msgid "Contact Number"
 msgstr ""
 
@@ -2126,50 +3420,147 @@ msgid ""
 "we can improve the plugin"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:728
+#: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php:731
 msgid "Unexpected Error Occured"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:454
-msgid "Overview"
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:61
+msgid "SEO services"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:459
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:62
+msgid "Google Ads Setup and GA4 setup"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:158
+msgid "Close Talk to an Expert form"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:163
+msgid ""
+"Share your store goals and our team will reach out with the right next step."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:170
+msgid "First Name"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:171
+msgid "John"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:174
+msgid "Last Name"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:175
+msgid "Doe"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:178
+msgid "Work Email"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:179
+msgid "name@yourstore.com"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:183
+msgid "+1 000 000 0000"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:187
+msgid "What services do you need help with?"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:198
+msgid "Budget"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:206
+msgid "What do you need help with?"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:207
+msgid "Share your goals, blockers, or the service you need."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:213
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:215
+#: public/partials/wps-rma-refund-request-form.php:437
+msgid "Submit Request"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:214
+msgid "Sending..."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:228
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:543
+msgid "Thank you for submitting your request."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:247
+msgid "You are not allowed to submit this request."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:260
+msgid "Invalid request payload."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:271
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:282
+#: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php:546
+msgid "We could not submit your request right now. Please try again."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite.php:495
 msgid "General"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:470
+#: includes/class-woo-refund-and-exchange-lite.php:506
 msgid "RMA Policies"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:475
+#: includes/class-woo-refund-and-exchange-lite.php:511
 msgid "Order Message"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:481
+#: includes/class-woo-refund-and-exchange-lite.php:517
 msgid "Developer"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:486
+#: includes/class-woo-refund-and-exchange-lite.php:522
 msgid "API Setting"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:492
+#: includes/class-woo-refund-and-exchange-lite.php:528
 msgid "SMS Notification"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:501
+#: includes/class-woo-refund-and-exchange-lite.php:537
 msgid "WhatsApp Notification"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:526
+#: includes/class-woo-refund-and-exchange-lite.php:562
 #, php-format
 msgid ""
 "Unable to locate file at location \"%s\". Some features may not work "
 "properly in this plugin. Please contact us!"
 msgstr ""
 
-#: includes/class-woo-refund-and-exchange-lite.php:894
+#: includes/class-woo-refund-and-exchange-lite.php:688
+msgid "Choose color"
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite.php:696
+msgid "Choose a color for this Aurora Luxe setting."
+msgstr ""
+
+#: includes/class-woo-refund-and-exchange-lite.php:973
 msgid "max="
 msgstr ""
 
@@ -2182,87 +3573,91 @@ msgstr ""
 msgid "You Are not allow to do refund request"
 msgstr ""
 
+#: includes/woo-refund-and-exchange-lite-common-functions.php:69
+msgid "You have reached the maximum number of refund requests allowed."
+msgstr ""
+
 #: includes/woo-refund-and-exchange-lite-common-functions.php:86
-msgid "You Are not allow to do exchange request"
+msgid "You are restricted from making refund requests."
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:120
-msgid "You Are not allow to do cancel request"
-msgstr ""
-
-#: includes/woo-refund-and-exchange-lite-common-functions.php:178
+#: includes/woo-refund-and-exchange-lite-common-functions.php:145
 msgid " days exceed must be less than "
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:184
+#: includes/woo-refund-and-exchange-lite-common-functions.php:151
 msgid " days must be greater than "
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:190
+#: includes/woo-refund-and-exchange-lite-common-functions.php:157
 msgid " days must be less than equal to "
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:196
+#: includes/woo-refund-and-exchange-lite-common-functions.php:163
 msgid " days must be greater than equal to "
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:218
-#: includes/woo-refund-and-exchange-lite-common-functions.php:224
+#: includes/woo-refund-and-exchange-lite-common-functions.php:185
+#: includes/woo-refund-and-exchange-lite-common-functions.php:191
 msgid " request can not make on this order."
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:229
+#: includes/woo-refund-and-exchange-lite-common-functions.php:196
 msgid " request is disabled."
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:235
+#: includes/woo-refund-and-exchange-lite-common-functions.php:202
 msgid "Refund request is already made and accepted"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:243
+#: includes/woo-refund-and-exchange-lite-common-functions.php:210
 msgid "is not available right now, Please try again later"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:348
+#: includes/woo-refund-and-exchange-lite-common-functions.php:235
+msgid "You are not allowed to use the order message feature."
+msgstr ""
+
+#: includes/woo-refund-and-exchange-lite-common-functions.php:343
 msgid ""
 "Your Giftcard has been expired so you can not proceed with the exchange. "
 "Thanks"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:355
+#: includes/woo-refund-and-exchange-lite-common-functions.php:350
 msgid ""
 "Your Giftcard has been used so you can not proceed with the exchange. Thanks"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:368
+#: includes/woo-refund-and-exchange-lite-common-functions.php:363
 msgid ""
 "You are not permitted to request more than the purchased quantity. You will "
 "redirect to the My Account Page"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:409
+#: includes/woo-refund-and-exchange-lite-common-functions.php:404
 msgid "User Request to refund product"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:413
+#: includes/woo-refund-and-exchange-lite-common-functions.php:408
 msgid ""
 "Refund request placed successfully. You have received a notification mail "
 "regarding this. You will redirect to the My Account Page"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:519
+#: includes/woo-refund-and-exchange-lite-common-functions.php:510
 msgid "Added the return item info"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:550
+#: includes/woo-refund-and-exchange-lite-common-functions.php:541
 msgid "User Request of Refund Product is approved"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:607
+#: includes/woo-refund-and-exchange-lite-common-functions.php:598
 msgid "User Request of Refund is cancelled by customer"
 msgstr ""
 
-#: includes/woo-refund-and-exchange-lite-common-functions.php:609
+#: includes/woo-refund-and-exchange-lite-common-functions.php:600
 msgid "User Request of Refund is cancelled"
 msgstr ""
 
@@ -2289,208 +3684,212 @@ msgstr ""
 msgid "Skip For Now"
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:54
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:55
 msgid "Please provide a valid order ID."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:94
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:63
+msgid "You are not authorized to submit a refund request for this order."
+msgstr ""
+
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:109
 msgid "Invalid JSON format."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:179
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:209
 msgid "Refund request sent successfully."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:182
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:216
 msgid "An error occurred while submitting the refund request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:232
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:270
 msgid "Return request already accepted."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:238
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:280
 msgid "Return request sent successfully."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:241
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:287
 msgid "An error occurred while submitting the return request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:258
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:316
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:305
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:363
 msgid "Please provide the order ID to perform the process."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:265
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:323
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:312
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:370
 msgid "Please provide a valid order ID to perform the process."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:290
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:337
 msgid "Return request accepted successfully."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:293
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:340
 msgid "Some problem occurred while accepting the refund request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:295
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:342
 msgid "You have already approved the refund request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:297
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:344
 msgid "You can only accept a refund request if one has been made earlier."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:348
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:395
 msgid "Return request cancelled successfully."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:351
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:398
 msgid "Some problem occurred while cancelling the refund request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:353
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:400
 msgid "You have already cancelled the refund request."
 msgstr ""
 
-#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:355
+#: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php:402
 msgid "You can only cancel a refund request if one has been made earlier."
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:80
+#: public/class-woo-refund-and-exchange-lite-public.php:76
 msgid "Please enter refund subject."
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:81
+#: public/class-woo-refund-and-exchange-lite-public.php:77
 msgid "Please enter refund reason."
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:82
+#: public/class-woo-refund-and-exchange-lite-public.php:78
 msgid "Please select product to refund."
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:164
+#: public/class-woo-refund-and-exchange-lite-public.php:155
+msgid "Refund issued — no return needed."
+msgstr ""
+
+#: public/class-woo-refund-and-exchange-lite-public.php:170
 msgid "View Order Message"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:237
+#: public/class-woo-refund-and-exchange-lite-public.php:250
 msgid "Refund Requested Product"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:243
+#: public/class-woo-refund-and-exchange-lite-public.php:256
 msgid "Following product Refund request made on"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:331
+#: public/class-woo-refund-and-exchange-lite-public.php:344
 msgid "Update Request"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:347
+#: public/class-woo-refund-and-exchange-lite-public.php:361
 msgid "The above product Refund request is approved on"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:354
+#: public/class-woo-refund-and-exchange-lite-public.php:368
 msgid "The above product Refund request is cancelled on"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:362
+#: public/class-woo-refund-and-exchange-lite-public.php:376
 msgid "No Refund Request Found For this order"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:394
+#: public/class-woo-refund-and-exchange-lite-public.php:414
 msgid "Refund Rules"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:420
+#: public/class-woo-refund-and-exchange-lite-public.php:440
 #, php-format
 msgid "Refund are valid for %s days"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:423
+#: public/class-woo-refund-and-exchange-lite-public.php:443
 #, php-format
 msgid "Refund days are exceed, must be less than %s days"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:428
-#: public/class-woo-refund-and-exchange-lite-public.php:431
+#: public/class-woo-refund-and-exchange-lite-public.php:448
+#: public/class-woo-refund-and-exchange-lite-public.php:451
 #, php-format
 msgid "Refund are valid after %s days"
 msgstr ""
 
-#: public/class-woo-refund-and-exchange-lite-public.php:446
+#: public/class-woo-refund-and-exchange-lite-public.php:469
 #, php-format
 msgid "Refund allowed for these order statuses :- %s"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:76
+#: public/partials/wps-rma-refund-request-form.php:143
 msgid "Order's Product Refund Request Form"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:194
-#: public/partials/wps-rma-refund-request-form.php:221
+#: public/partials/wps-rma-refund-request-form.php:261
+#: public/partials/wps-rma-refund-request-form.php:286
 msgid "(incl. tax)"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:198
-#: public/partials/wps-rma-refund-request-form.php:225
+#: public/partials/wps-rma-refund-request-form.php:265
+#: public/partials/wps-rma-refund-request-form.php:290
 msgid "(excl. tax)"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:215
+#: public/partials/wps-rma-refund-request-form.php:280
 msgid "Total Refund Amount"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:231
+#: public/partials/wps-rma-refund-request-form.php:296
 msgid "Shipping Charges"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:258
+#: public/partials/wps-rma-refund-request-form.php:323
 msgid "Bank Account Details"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:262
+#: public/partials/wps-rma-refund-request-form.php:327
 msgid "Please Enter the bank details for manual refund"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:272
+#: public/partials/wps-rma-refund-request-form.php:337
 msgid "Subject of Refund Request"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:289
+#: public/partials/wps-rma-refund-request-form.php:354
 msgid "Other"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:293
+#: public/partials/wps-rma-refund-request-form.php:358
 msgid "Write your refund reason"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:304
+#: public/partials/wps-rma-refund-request-form.php:369
 msgid "Description for Refund Reason"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:313
+#: public/partials/wps-rma-refund-request-form.php:378
 msgid "Write your description for a refund"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:335
+#: public/partials/wps-rma-refund-request-form.php:402
 msgid "Attach Files"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:358
+#: public/partials/wps-rma-refund-request-form.php:429
 msgid "Recieve Refund Related update over Message : "
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:360
+#: public/partials/wps-rma-refund-request-form.php:431
 msgid "Phone number with country code. Ex : 1XXXXXXX987 ( \"+\" not allowed)"
 msgstr ""
 
-#: public/partials/wps-rma-refund-request-form.php:366
-msgid "Submit Request"
-msgstr ""
-
-#: public/partials/wps-rma-refund-request-form.php:400
+#: public/partials/wps-rma-refund-request-form.php:471
 msgid "Refund Request Can't make on this order"
 msgstr ""
 
@@ -2503,15 +3902,19 @@ msgstr ""
 msgid "Demo"
 msgstr ""
 
+#: woocommerce-refund-and-exchange-lite.php:205
+msgid "Video"
+msgstr ""
+
 #: woocommerce-refund-and-exchange-lite.php:207
 msgid "Services"
 msgstr ""
 
-#: woocommerce-refund-and-exchange-lite.php:228
-msgid "Settings"
+#: woocommerce-refund-and-exchange-lite.php:226
+msgid "GO PRO"
 msgstr ""
 
-#: woocommerce-refund-and-exchange-lite.php:318
+#: woocommerce-refund-and-exchange-lite.php:344
 msgid ""
 "Woocommerce is not activated, Please activate Woocommerce first to install "
 "WooCommerce Refund and Exchange Lite."

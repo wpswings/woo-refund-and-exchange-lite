@@ -77,7 +77,7 @@ class Woo_Refund_And_Exchange_Lite {
 			$this->version = WOO_REFUND_AND_EXCHANGE_LITE_VERSION;
 		} else {
 
-			$this->version = '4.5.5';
+			$this->version = '4.7.0';
 		}
 
 		$this->plugin_name = 'return-refund-and-exchange-for-woocommerce';
@@ -128,6 +128,7 @@ class Woo_Refund_And_Exchange_Lite {
 
 			// The class responsible for defining all actions that occur in the admin area.
 			include_once plugin_dir_path( __DIR__ ) . 'admin/class-woo-refund-and-exchange-lite-admin.php';
+			include_once plugin_dir_path( __DIR__ ) . 'includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php';
 
 			// The class responsible for on-boarding steps for plugin.
 			if ( is_dir( plugin_dir_path( __DIR__ ) . 'onboarding' ) && ! class_exists( 'Woo_Refund_And_Exchange_Lite_Onboarding_Steps' ) ) {
@@ -188,7 +189,8 @@ class Woo_Refund_And_Exchange_Lite {
 	 * @since 1.0.0
 	 */
 	private function woo_refund_and_exchange_lite_admin_hooks() {
-		$wrael_plugin_admin = new Woo_Refund_And_Exchange_Lite_Admin( $this->wrael_get_plugin_name(), $this->wrael_get_version() );
+		$wrael_plugin_admin      = new Woo_Refund_And_Exchange_Lite_Admin( $this->wrael_get_plugin_name(), $this->wrael_get_version() );
+		$wrael_talk_to_expert    = new Woo_Refund_And_Exchange_Lite_Talk_To_Expert_Form();
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $wrael_plugin_admin, 'wrael_admin_enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $wrael_plugin_admin, 'wrael_admin_enqueue_scripts' );
@@ -216,11 +218,19 @@ class Woo_Refund_And_Exchange_Lite {
 		// Add metaboxes.
 		$this->loader->add_action( 'add_meta_boxes', $wrael_plugin_admin, 'wps_wrma_add_metaboxes' );
 
+		// Bulk approve/reject on the RMA request list table.
+		$this->loader->add_filter( 'wps_rma_lite_request_bulk_option', $wrael_plugin_admin, 'wps_rma_lite_request_bulk_option' );
+		$this->loader->add_action( 'wps_rma_lite_process_bulk_request_action', $wrael_plugin_admin, 'wps_rma_lite_process_bulk_request_action', 10, 2 );
+
+		// Refund without return: never restock a kept item (priority 20 to override the pro auto-restock).
+		$this->loader->add_filter( 'wps_rma_auto_restock_item_refund', $wrael_plugin_admin, 'wps_rma_keep_item_no_restock', 20, 2 );
+
 		// Ajax hooks.
 		$this->loader->add_action( 'wp_ajax_wps_rma_return_req_approve', $wrael_plugin_admin, 'wps_rma_return_req_approve' );
 		$this->loader->add_action( 'wp_ajax_wps_rma_return_req_cancel', $wrael_plugin_admin, 'wps_rma_return_req_cancel' );
 		$this->loader->add_action( 'wp_ajax_wps_rma_manage_stock', $wrael_plugin_admin, 'wps_rma_manage_stock' );
 		$this->loader->add_action( 'wp_ajax_wps_rma_api_secret_key', $wrael_plugin_admin, 'wps_rma_api_secret_key' );
+		$this->loader->add_action( 'wp_ajax_' . Woo_Refund_And_Exchange_Lite_Talk_To_Expert_Form::AJAX_ACTION, $wrael_talk_to_expert, 'wrael_handle_ajax_submission' );
 
 		// Save policies setting.
 		$this->loader->add_action( 'wps_rma_settings_saved_notice', $wrael_plugin_admin, 'wps_rma_save_policies_setting' );
@@ -277,8 +287,19 @@ class Woo_Refund_And_Exchange_Lite {
 		}
 
 		$this->loader->add_action( 'admin_init', $wrael_plugin_admin, 'wps_rma_set_cron_for_plugin_notification' );
+		$this->loader->add_action( 'admin_init', $wrael_plugin_admin, 'wrael_maybe_dismiss_layout_notice' );
+
+		// SLA: schedule hourly cron, bind callback, register dashboard widget.
+		$this->loader->add_action( 'admin_init', $wrael_plugin_admin, 'wps_rma_register_sla_cron' );
+		$this->loader->add_action( 'wps_rma_sla_hourly_check', $wrael_plugin_admin, 'wps_rma_sla_cron_callback' );
+		$this->loader->add_action( 'wp_dashboard_setup', $wrael_plugin_admin, 'wps_rma_sla_dashboard_widget_setup' );
 		$this->loader->add_action( 'wps_wgm_check_for_notification_update', $wrael_plugin_admin, 'wps_rma_save_banner_info' );
 		$this->loader->add_action( 'wp_ajax_wps_rma_dismiss_notice_banner', $wrael_plugin_admin, 'wps_rma_dismiss_notice_banner_callback' );
+
+		// Export refund orders button and handler.
+		$this->loader->add_action( 'restrict_manage_posts', $wrael_plugin_admin, 'wps_rma_add_export_refund_button' );
+		$this->loader->add_action( 'woocommerce_order_list_table_restrict_manage_orders', $wrael_plugin_admin, 'wps_rma_add_export_refund_button' );
+		$this->loader->add_action( 'admin_init', $wrael_plugin_admin, 'wps_rma_handle_export_refund_orders' );
 	}
 
 	/**
@@ -300,6 +321,10 @@ class Woo_Refund_And_Exchange_Lite {
 
 		// Add the RMA Email.
 		$this->loader->add_filter( 'woocommerce_email_classes', $wrael_plugin_common, 'wps_rma_woocommerce_emails' );
+
+		// Notify customer when their email is blocked/unblocked from raising refund requests.
+		$this->loader->add_action( 'update_option_wps_rma_refund_disable_specific_users', $wrael_plugin_common, 'wps_rma_refund_block_user_notify', 10, 2 );
+		$this->loader->add_action( 'add_option_wps_rma_refund_disable_specific_users', $wrael_plugin_common, 'wps_rma_refund_block_user_notify_added', 10, 2 );
 
 		// Save atachment on the refund request form.
 		$this->loader->add_action( 'wp_ajax_wps_rma_return_upload_files', $wrael_plugin_common, 'wps_rma_order_return_attach_files' );
@@ -343,6 +368,7 @@ class Woo_Refund_And_Exchange_Lite {
 		$this->loader->add_action( 'wp_ajax_nopriv_wps_rma_fetch_order_msgs', $wrael_plugin_common, 'wps_rma_fetch_order_msgs_callback' );
 		$this->loader->add_action( 'wp_ajax_wps_rma_send_order_msg', $wrael_plugin_common, 'wps_rma_send_order_msg_callback' );
 		$this->loader->add_action( 'wp_ajax_nopriv_wps_rma_send_order_msg', $wrael_plugin_common, 'wps_rma_send_order_msg_callback' );
+		$this->loader->add_action( 'wp_ajax_wps_rma_save_order_msg_contact', $wrael_plugin_common, 'wps_rma_save_order_msg_contact_callback' );
 	}
 
 	/**
@@ -455,6 +481,16 @@ class Woo_Refund_And_Exchange_Lite {
 			'name'      => 'woo-refund-and-exchange-lite-overview',
 			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-overview.php',
 		);
+		$wrael_default_tabs['woo-refund-and-exchange-lite-rma-request'] = array(
+			'title'     => esc_html__( 'RMA Request', 'woo-refund-and-exchange-lite' ),
+			'name'      => 'woo-refund-and-exchange-lite-rma-request',
+			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-rma-request.php',
+		);
+		$wrael_default_tabs['woo-refund-and-exchange-lite-analytics'] = array(
+			'title'     => esc_html__( 'Analytics', 'woo-refund-and-exchange-lite' ),
+			'name'      => 'woo-refund-and-exchange-lite-analytics',
+			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-analytics.php',
+		);
 		$wrael_default_tabs['woo-refund-and-exchange-lite-general'] = array(
 			'title'     => esc_html__( 'General', 'woo-refund-and-exchange-lite' ),
 			'name'      => 'woo-refund-and-exchange-lite-general',
@@ -495,7 +531,7 @@ class Woo_Refund_And_Exchange_Lite {
 			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/pro_setting_templates/woo-refund-and-exchange-lite-sms-notification.php',
 		);
 		// sms notification settings.
-		
+
 		// whatsapp notification settings.
 		$wrael_default_tabs['woo-refund-and-exchange-lite-whatsapp-notification']           = array(
 			'title'     => esc_html__( 'WhatsApp Notification', 'woo-refund-and-exchange-lite' ),
@@ -617,6 +653,49 @@ class Woo_Refund_And_Exchange_Lite {
 									?>
 									>
 								</label>
+								<div class="mdc-text-field-helper-line">
+									<div class="mdc-text-field-helper-text--persistent wps-helper-text" id="" aria-hidden="true"><?php echo ( isset( $wrael_component['description'] ) ? wp_kses_post( $wrael_component['description'] ) : '' ); ?></div>
+								</div>
+							</div>
+						</div>
+							<?php
+							break;
+
+						case 'color':
+							$current_color = '';
+
+							if ( isset( $wrael_component['value'] ) && sanitize_hex_color( $wrael_component['value'] ) ) {
+								$current_color = $wrael_component['value'];
+							} elseif ( isset( $wrael_component['placeholder'] ) && sanitize_hex_color( $wrael_component['placeholder'] ) ) {
+								$current_color = $wrael_component['placeholder'];
+							} else {
+								$current_color = '#000000';
+							}
+							?>
+						<div class="wps-form-group wps-wrael-color">
+							<div class="wps-form-group__label">
+								<label for="<?php echo esc_attr( $wrael_component['id'] ); ?>" class="wps-form-label"><?php echo ( isset( $wrael_component['title'] ) ? esc_html( $wrael_component['title'] ) : '' ); ?></label>
+							</div>
+							<div class="wps-form-group__control">
+								<div class="wps-rma-color-field" style="--wps-rma-color-current: <?php echo esc_attr( $current_color ); ?>;">
+									<input
+									class="wps-rma-color-field__input <?php echo ( isset( $wrael_component['class'] ) ? esc_attr( $wrael_component['class'] ) : '' ); ?>"
+									name="<?php echo ( isset( $wrael_component['name'] ) ? esc_html( $wrael_component['name'] ) : esc_html( $wrael_component['id'] ) ); ?>"
+									id="<?php echo esc_attr( $wrael_component['id'] ); ?>"
+									type="color"
+									value="<?php echo esc_attr( $current_color ); ?>"
+									title="<?php echo esc_attr( $current_color ); ?>"
+									aria-label="<?php echo ( isset( $wrael_component['title'] ) ? esc_attr( $wrael_component['title'] ) : esc_attr__( 'Choose color', 'woo-refund-and-exchange-lite' ) ); ?>"
+									<?php echo ' ' . ( isset( $wrael_component['attr'] ) ? esc_attr( $wrael_component['attr'] ) : '' ); ?>
+									>
+									<div class="wps-rma-color-field__content">
+										<div class="wps-rma-color-field__meta">
+											<span class="wps-rma-color-field__eyebrow"><?php esc_html_e( 'Aurora Luxe', 'woo-refund-and-exchange-lite' ); ?></span>
+											<span class="wps-rma-color-field__value"><?php echo esc_html( strtoupper( $current_color ) ); ?></span>
+										</div>
+										<span class="wps-rma-color-field__hint"><?php esc_html_e( 'Choose a color for this Aurora Luxe setting.', 'woo-refund-and-exchange-lite' ); ?></span>
+									</div>
+								</div>
 								<div class="mdc-text-field-helper-line">
 									<div class="mdc-text-field-helper-text--persistent wps-helper-text" id="" aria-hidden="true"><?php echo ( isset( $wrael_component['description'] ) ? wp_kses_post( $wrael_component['description'] ) : '' ); ?></div>
 								</div>

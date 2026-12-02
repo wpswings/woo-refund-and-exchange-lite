@@ -1,13 +1,14 @@
 node_modules
 node_modules/*
-.github
-.github/*
 .history
 .history/*
 .vscode
 .vscode/*
 vendor
 vendor/*
+script/*
+docs/*
+pull_requests/*
 # ignore compiled files
 *.com
 *.class

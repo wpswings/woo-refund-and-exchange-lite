@@ -69,13 +69,80 @@ if ( isset( $_GET['wps_rma_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp
 			} else {
 				$template_id = 'wps_rma_return_request_container';
 			}
+			$wps_refund_visual_css = '';
+			if ( 'template2' === $template_class ) {
+				$wps_refund_visual_template = <<<'CSS'
+#%1$s.wps_rma_template2{background:%2$s!important;border-color:%4$s!important;color:%5$s!important;}
+#%1$s.wps_rma_template2::before{display:none!important;}
+#%1$s.wps_rma_template2 .wps-rma-form__header{border-bottom-color:%4$s!important;}
+#%1$s.wps_rma_template2 h1.wps-rma-form__heading,
+#%1$s.wps_rma_template2 label,
+#%1$s.wps_rma_template2 .woocommerce-column__title,
+#%1$s.wps_rma_template2 .wps_rma_customer_detail h2,
+#%1$s.wps_rma_template2 .wps-wrma_customer_detail h2,
+#%1$s.wps_rma_template2 .wps_rma_return_rules > h2,
+#%1$s.wps_rma_template2 .wps_rma_exchange_rules > h2,
+#%1$s.wps_rma_template2 .product-total,
+#%1$s.wps_rma_template2 .wps_rma_total_amount_wrap,
+#%1$s.wps_rma_template2 .wps_wrma_total_amount_wrap,
+#%1$s.wps_rma_template2 .wps_rma_product_title a,
+#%1$s.wps_rma_template2 .wps_wrma_product_title a,
+#%1$s.wps_rma_template2 .wps-rma__product-title a{color:%5$s!important;}
+#%1$s.wps_rma_template2 .wps-rma-product__table-wrapper,
+#%1$s.wps_rma_template2 .wps_rma_exchange_form_wrapper,
+#%1$s.wps_rma_template2 .ship_show,
+#%1$s.wps_rma_template2 .ship_show_info,
+#%1$s.wps_rma_template2 .wps_rma_subject_dropdown,
+#%1$s.wps_rma_template2 .wps_rma_other_subject,
+#%1$s.wps_rma_template2 .wps_rma_reason_description,
+#%1$s.wps_rma_template2 #bank_details,
+#%1$s.wps_rma_template2 .wps_wrma_exchange_note,
+#%1$s.wps_rma_template2 .wps_rma_section,
+#%1$s.wps_rma_template2 .wps_wrma_refund_method_div,
+#%1$s.wps_rma_template2 .wps-rma-col:last-of-type,
+#%1$s.wps_rma_template2 .wps-wrma-col:last-of-type,
+#%1$s.wps_rma_template2 .woocommerce-column,
+#%1$s.wps_rma_template2 .wps_rma_return_rules,
+#%1$s.wps_rma_template2 .wps_rma_exchange_rules{background:%3$s!important;border-color:%4$s!important;}
+#%1$s.wps_rma_template2 .wps-rma-product__table thead th,
+#%1$s.wps_rma_template2 .wps_wrma_product_table thead th,
+#%1$s.wps_rma_template2 .order_details thead th,
+#%1$s.wps_rma_template2 .ship_show table th,
+#%1$s.wps_rma_template2 .order_details th{background:%3$s!important;border-bottom-color:%4$s!important;color:%5$s!important;}
+#%1$s.wps_rma_template2 .wps-rma-product__table tbody tr:nth-of-type(even),
+#%1$s.wps_rma_template2 .wps_wrma_product_table tbody tr:nth-of-type(even),
+#%1$s.wps_rma_template2 .order_details tbody tr:nth-of-type(even),
+#%1$s.wps_rma_template2 .ship_show table tbody tr:nth-of-type(even){background:%3$s!important;}
+#%1$s.wps_rma_template2 input[type="text"],
+#%1$s.wps_rma_template2 input[type="number"],
+#%1$s.wps_rma_template2 input[type="tel"],
+#%1$s.wps_rma_template2 input[type="email"],
+#%1$s.wps_rma_template2 input[type="password"],
+#%1$s.wps_rma_template2 select,
+#%1$s.wps_rma_template2 textarea{background:%3$s!important;border-color:%4$s!important;color:%5$s!important;}
+#%1$s.wps_rma_template2 input[type="checkbox"]:checked{background:%4$s!important;border-color:%4$s!important;}
+#%1$s.wps_rma_template2 .button,
+#%1$s.wps_rma_template2 button,
+#%1$s.wps_rma_template2 input[type="submit"],
+#%1$s.wps_rma_template2 input[type="button"]{background:%4$s!important;color:%6$s!important;box-shadow:none!important;}
+CSS;
+				$wps_refund_visual_css = sprintf(
+					$wps_refund_visual_template,
+					esc_attr( $template_id ),
+					esc_attr( sanitize_hex_color( get_option( 'wps_rma_refund_background_color' ) ) ? get_option( 'wps_rma_refund_background_color' ) : '#fffdf7' ),
+					esc_attr( sanitize_hex_color( get_option( 'wps_rma_refund_surface_color' ) ) ? get_option( 'wps_rma_refund_surface_color' ) : '#ffffff' ),
+					esc_attr( sanitize_hex_color( get_option( 'wps_rma_refund_accent_color' ) ) ? get_option( 'wps_rma_refund_accent_color' ) : '#ff9800' ),
+					esc_attr( sanitize_hex_color( get_option( 'wps_rma_refund_text_color' ) ) ? get_option( 'wps_rma_refund_text_color' ) : '#18120b' ),
+					esc_attr( sanitize_hex_color( get_option( 'wps_rma_refund_button_text_color' ) ) ? get_option( 'wps_rma_refund_button_text_color' ) : '#18120b' )
+				);
+			}
 			?>
-			<style><?php echo wp_kses_post( $wps_return_css ); ?></style>
+			<style><?php echo wp_kses_post( $wps_refund_visual_css . $wps_return_css ); ?></style>
 			<div class="wps_rma_refund_form_wrapper wps-rma-form__wrapper <?php echo esc_html( $wps_refund_wrapper_class ); ?> wps_rma_<?php echo esc_html( $template_class ); ?>" id="<?php echo esc_html( $template_id ); ?>">
 				<div id="wps_rma_return_request_container" class="wps-rma-form__header">
 					<h1 class="wps-rma-form__heading"><?php esc_html_e( 'Order\'s Product Refund Request Form', 'woo-refund-and-exchange-lite' ); ?></h1>
 				</div>
-				<ul id="wps_rma_return_alert" ></ul>
+				<ul id="wps_rma_return_alert" class="wps-rma-form__notice" aria-live="polite"></ul>
 				<div class="wps_rma_product_table_wrapper wps-rma-product__table-wrapper">
 					<table class="wps-rma-product__table">
 						<thead >
@@ -120,11 +187,11 @@ if ( isset( $_GET['wps_rma_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp
 									$coupon_discount = get_option( 'wps_rma_refund_deduct_coupon', 'no' );
 									if ( 'on' === $coupon_discount ) {
 										$item_price_inc_tax = $item->get_total() + $item->get_total_tax();
-										$item_price_exc_tax = $item->get_total() - $item->get_total_tax();
+										$item_price_exc_tax = $item->get_total();
 										$item_price = $item->get_total();
 									} else {
 										$item_price_inc_tax = $item->get_subtotal() + $item->get_subtotal_tax();
-										$item_price_exc_tax = $item->get_subtotal() - $item->get_subtotal_tax();
+										$item_price_exc_tax = $item->get_subtotal();
 										$item_price = $item->get_subtotal();
 									}
 									if ( 'wps_rma_inlcude_tax' === $wps_rma_check_tax ) {
@@ -289,7 +356,7 @@ if ( isset( $_GET['wps_rma_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp
 								<option value=""><?php esc_html_e( 'Other', 'woo-refund-and-exchange-lite' ); ?></option>
 							</select>
 						</div>
-						<div class="wps_rma_other_subject">
+							<div class="wps_rma_other_subject" style="display:none;">
 							<input type="text" name="ced_rnx_return_request_subject" class="wps_rma_return_request_subject_text" value="<?php echo esc_attr( $rr_subject ); ?>" id="wps_rma_return_request_subject_text" value="<?php echo esc_html( $rr_reason ); ?>" maxlength="5000" placeholder="<?php esc_html_e( 'Write your refund reason', 'woo-refund-and-exchange-lite' ); ?>">
 						</div>
 						<?php
@@ -323,16 +390,18 @@ if ( isset( $_GET['wps_rma_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp
 						do_action( 'wps_rma_above_the_attachment' );
 						?>
 						<form action="" method="post" id="wps_rma_return_request_form" data-orderid="<?php echo esc_html( $order_id ); ?>" enctype="multipart/form-data">
+							<input type="hidden" name="order_key" value="<?php echo esc_attr( $order_obj->get_order_key() ); ?>">
 							<?php
-							$return_attachment = get_option( 'wps_rma_refund_attachment', false );
-							$attach_limit      = get_option( 'wps_rma_attachment_limit', '15' );
+							$return_attachment   = get_option( 'wps_rma_refund_attachment', false );
+							$attach_limit        = get_option( 'wps_rma_attachment_limit', '15' );
+							$attachment_mandatory = get_option( 'wps_rma_refund_attachment_mandatory' );
 							if ( empty( $attach_limit ) ) {
 								$attach_limit = 5;
 							}
 							if ( isset( $return_attachment ) && ! empty( $return_attachment ) ) {
 								if ( 'on' === $return_attachment ) {
 									?>
-									<label><b><?php esc_html_e( 'Attach Files', 'woo-refund-and-exchange-lite' ); ?></b></label>
+									<label><b><?php esc_html_e( 'Attach Files', 'woo-refund-and-exchange-lite' ); ?><?php echo ( 'on' === $attachment_mandatory ) ? ' <span class="wps_rma_required" style="color:red;">*</span>' : ''; ?></b></label>
 									<div class="wps_rma_attach_files">
 										<p>
 											<span id="wps_rma_return_request_files">
@@ -342,6 +411,10 @@ if ( isset( $_GET['wps_rma_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp
 											</span>
 											<div><input type="button" value="<?php esc_html_e( 'Add More', 'woo-refund-and-exchange-lite' ); ?>" class="wps_rma_return_request_morefiles" data-count="1" data-max="<?php echo esc_html( $attach_limit ); ?>"></div>
 											<i><?php esc_html_e( 'Only PNG, JPG, JPEG, MP4, and WEBM files are supported', 'woo-refund-and-exchange-lite' ); ?>.</i>
+											<?php
+											// Fires after the refund form's attachment field, for example to show a photo inspection disclosure.
+											do_action( 'wps_rma_after_refund_attachment_field', $order_id );
+											?>
 										</p>
 									</div>
 									<?php
@@ -410,4 +483,3 @@ if ( $wps_wrma_show_sidebar_on_form ) {
 }
 
 get_footer( 'shop' );
-
