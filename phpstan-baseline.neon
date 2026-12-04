@@ -1,0 +1,1429 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Call to method custom_orders_table_usage_is_enabled\(\) on an unknown class Automattic\\WooCommerce\\Internal\\DataStores\\Orders\\CustomOrdersTableController\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Class Automattic\\WooCommerce\\Internal\\DataStores\\Orders\\CustomOrdersTableController not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 20
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 27
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Function wps_exchange_req_approve_callback not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Function wps_wrma_exchange_req_cancel_callback not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and int\<1, max\> will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$result \.\)\: Unexpected token "\$result", expected type at offset 119 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$orderid of function wps_rma_return_req_approve_callback expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$orderid of function wps_rma_return_req_cancel_callback expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, \(array\|float\|int\<min, \-1\>\|int\<1, max\>\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#1 \$value of method Wps_Rma_Policies_Settings\:\:wps_rma_setting_extend_show_column3_set\(\) expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#2 \$is_customer_note of method WC_Order\:\:add_order_note\(\) expects int, false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#2 \$value of method WC_Data\:\:update_meta_data\(\) expects array\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 8
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_rma_update_meta_data expects array\|object, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_rma_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Property WP_Screen\:\:\$id \(string\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Variable \$wrael_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Variable \$wrael_genaral_settings might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/class-woo-refund-and-exchange-lite-admin.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-wps-rma-analytics.php
+
+		-
+			message: '#^Parameter \#1 \$args of method WP_List_Table\:\:set_pagination_args\(\) expects array\{total_items\?\: int, total_pages\?\: int, per_page\?\: int\}, array\{total_items\: int\<0, max\>, per_page\: 10, total_pages\: float\<0\.0, max\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php
+
+		-
+			message: '#^Static property Woo_Refund_And_Exchange_Lite_Rma_Request_Table\:\:\$terminal_statuses is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: admin/partials/class-woo-refund-and-exchange-lite-rma-request-table.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Class WC_Order_Item_Product constructor invoked with 2 parameters, 0\-1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Variable \$date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Variable \$order_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 6
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Variable \$total might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-accept-email.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-cancel-email.php
+
+		-
+			message: '#^Variable \$order_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/email_template/woo-refund-and-exchange-lite-refund-request-cancel-email.php
+
+		-
+			message: '#^Offset ''row_policy'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order_id \.\)\: Unexpected token "\[", expected type at offset 61 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_terms expects array\{taxonomy\?\: array\<string\>\|string, object_ids\?\: array\<int\>\|int, orderby\?\: string, order\?\: string, hide_empty\?\: bool\|int, include\?\: array\<int\>\|string, exclude\?\: array\<int\>\|string, exclude_tree\?\: array\<int\>\|string, \.\.\.\}, ''product_cat'' given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^Property Wps_Rma_Policies_Settings\:\:\$rma_pro_activate \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-policies-settings.php
+
+		-
+			message: '#^Function esc_html invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 23
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php
+
+		-
+			message: '#^Property Wps_Rma_Settings_Extend\:\:\$rma_pro_activate \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: admin/partials/pro_setting_templates/admin_setting/class-wps-rma-settings-extend.php
+
+		-
+			message: '#^Parameter \#1 \$args of function get_terms expects array\{taxonomy\?\: array\<string\>\|string, object_ids\?\: array\<int\>\|int, orderby\?\: string, order\?\: string, hide_empty\?\: bool\|int, include\?\: array\<int\>\|string, exclude\?\: array\<int\>\|string, exclude_tree\?\: array\<int\>\|string, \.\.\.\}, ''product_cat'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-global-shipping.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-global-shipping.php
+
+		-
+			message: '#^Variable \$wps_state in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: admin/partials/pro_setting_templates/rma-return-refund-exchange-for-woocommerce-pro-returnship-label.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-admin-dashboard.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-analytics.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: admin/partials/woo-refund-and-exchange-lite-analytics.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, float\|int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/woo-refund-and-exchange-lite-analytics.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-order-message-meta.php
+
+		-
+			message: '#^Variable \$theorder might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-order-message-meta.php
+
+		-
+			message: '#^Variable \$thepostid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/woo-refund-and-exchange-lite-order-message-meta.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: admin/partials/woo-refund-and-exchange-lite-overview.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 9
+			path: admin/partials/woo-refund-and-exchange-lite-policies.php
+
+		-
+			message: '#^Cannot call method get_currency\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Cannot call method get_items\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Cannot call method get_shipping_total\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Function esc_html invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 6
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Variable \$theorder might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Variable \$thepostid might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/woo-refund-and-exchange-lite-return-meta.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/woo-refund-and-exchange-lite-rma-request.php
+
+		-
+			message: '#^Binary operation "\+\=" between string and string results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_variation_id\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 13
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Expression in empty\(\) is not falsy\.$#'
+			identifier: empty.expr
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Function wp_mkdir_p invoked with 3 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Function wps_rma_is_terra_wallet_enable not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Common\:\:wps_rma_woocommerce_get_order_item_totals\(\) has invalid return type results\.$#'
+			identifier: class.notFound
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Common\:\:wps_rma_woocommerce_get_order_item_totals\(\) should return results but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_get_meta_data expects int, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 4
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_update_meta_data expects int, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_rma_save_return_request_callback expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#2 \$payment_method of function wps_rma_save_return_request_callback expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#3 \$return_products of function wps_rma_save_return_request_callback expects string, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 7
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_rma_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_rma_update_meta_data expects array\|object, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Variable \$response might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: common/class-woo-refund-and-exchange-lite-common.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Class WC_Order_Item_Product constructor invoked with 2 parameters, 0\-1 required\.$#'
+			identifier: arguments.count
+			count: 2
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Variable \$date might not be defined\.$#'
+			identifier: variable.undefined
+			count: 8
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Variable \$order_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 9
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Variable \$total might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: common/partials/email_template/woo-refund-and-exchange-lite-refund-request-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-order-messages-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(\\WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 94 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-order-messages-email.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_rma_order_number expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-wps-rma-order-messages-email.php
+
+		-
+			message: '#^Property Wps_Rma_Order_Messages_Email\:\:\$order_id \(string\) does not accept array\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-rma-order-messages-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-refund-request-accept-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(\\WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 94 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-refund-request-accept-email.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_rma_order_number expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-wps-rma-refund-request-accept-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-refund-request-cancel-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(\\WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 94 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-refund-request-cancel-email.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_rma_order_number expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-wps-rma-refund-request-cancel-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-refund-request-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(\\WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 94 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-refund-request-email.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_rma_order_number expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-wps-rma-refund-request-email.php
+
+		-
+			message: '#^Property Wps_Rma_Refund_Request_Email\:\:\$order_id \(string\) does not accept array\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-rma-refund-request-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-refund-user-restriction-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 88 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-refund-user-restriction-email.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-rma-sla-alert-email.php
+
+		-
+			message: '#^PHPDoc tag @extends has invalid value \(WC_Email\)\: Unexpected token "\\n ", expected ''\<'' at offset 69 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: emails/class-wps-rma-sla-alert-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-messages-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-messages-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-accept-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-accept-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-cancel-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-cancel-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$to might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-messages-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-messages-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-messages-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-refund-request-accept-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-accept-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-accept-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-refund-request-cancel-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-cancel-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-cancel-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$msg might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Variable \$to might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-refund-request-email-template.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$deadline might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$hours_remaining might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$order_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 7
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$plain_text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$request_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: emails/templates/wps-rma-sla-alert-email-template.php
+
+		-
+			message: '#^Variable \$action might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-user-restriction-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-rma-user-restriction-email-template.php
+
+		-
+			message: '#^Variable \$plain_text might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-rma-user-restriction-email-template.php
+
+		-
+			message: '#^Variable \$request_type might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: emails/templates/wps-rma-user-restriction-email-template.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Cannot unset offset ''wps\-wrael\-show…'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 10
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$submission \(false\) of method Woo_Refund_And_Exchange_Lite_Onboarding_Steps\:\:wps_rma_handle_form_submission_for_hubspot\(\) is incompatible with type array\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Function wp_json_decode not found\.$#'
+			identifier: function.notFound
+			count: 3
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Onboarding_Steps\:\:get_instance\(\) has invalid return type Onboarding\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$_instance object of onboarding\.\)\: Unexpected token "\$_instance", expected type at offset 74 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$response of function wp_remote_retrieve_response_code expects array\|WP_Error, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#2 \$post_params of method Woo_Refund_And_Exchange_Lite_Onboarding_Steps\:\:wps_rma_hic_post\(\) expects array, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#3 \$headers of method Woo_Refund_And_Exchange_Lite_Onboarding_Steps\:\:wps_rma_hic_post\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_script expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#4 \$ver of function wp_enqueue_style expects bool\|string\|null, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 5
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Static property Woo_Refund_And_Exchange_Lite_Onboarding_Steps\:\:\$wps_rma_plugin_name_label is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-woo-refund-and-exchange-lite-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php
+
+		-
+			message: '#^Property WooCommerce\:\:\$countries \(WC_Countries\) in empty\(\) is not falsy\.$#'
+			identifier: empty.property
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite-talk-to-expert-form.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-woo-refund-and-exchange-lite.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$wrael_components \(array\) of method Woo_Refund_And_Exchange_Lite\:\:wps_rma_plug_generate_html\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite\:\:wps_saved_notice_hook_name\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite\:\:wrael_get_onboard\(\) has invalid return type Woo_Refund_And_Exchange_Lite_Onboard\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite\:\:wrael_get_onboard\(\) should return Woo_Refund_And_Exchange_Lite_Onboard but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-woo-refund-and-exchange-lite.php
+
+		-
+			message: '#^Access to an undefined property WC_Coupon\:\:\$usage_count\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_taxes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Cannot assign offset ''status'' to string\.$#'
+			identifier: offsetAssign.dimType
+			count: 2
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Constant ICL_LANGUAGE_CODE not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array\(\) \$products \.\)\: Unexpected token "\(", expected variable at offset 98 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$order_id\)\: Unexpected token "\$order_id", expected type at offset 83 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 7
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#1 \$item of function wps_rma_get_item_refund_taxes expects WC_Order_Item_Product, WC_Order_Item given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, ''strlen'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#2 \$is_customer_note of method WC_Order\:\:add_order_note\(\) expects int, true given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 10
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Variable \$uprice might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/woo-refund-and-exchange-lite-common-functions.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Rest_Api\:\:wps_rma_default_permission_check\(\) should return array but returns false\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Rest_Api\:\:wps_rma_default_permission_check\(\) should return array but returns true\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Rest_Api\:\:wps_rma_refund_request_accept_callback\(\) should return array but returns WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Rest_Api\:\:wps_rma_refund_request_callback\(\) should return array but returns WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Method Woo_Refund_And_Exchange_Lite_Rest_Api\:\:wps_rma_refund_request_cancel_callback\(\) should return array but returns WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$wrael_request of static method Woo_Refund_And_Exchange_Lite_Api_Process\:\:wps_rma_refund_request_accept_process\(\) expects object, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$wrael_request of static method Woo_Refund_And_Exchange_Lite_Api_Process\:\:wps_rma_refund_request_cancel_process\(\) expects object, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$wrael_request of static method Woo_Refund_And_Exchange_Lite_Api_Process\:\:wps_rma_refund_request_process\(\) expects object, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/class-woo-refund-and-exchange-lite-rest-api.php
+
+		-
+			message: '#^Parameter \#1 \$orderid of function wps_rma_return_req_approve_callback expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php
+
+		-
+			message: '#^Parameter \#1 \$orderid of function wps_rma_return_req_cancel_callback expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php
+
+		-
+			message: '#^Parameter \#2 \$payment_method of function wps_rma_save_return_request_callback expects array, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php
+
+		-
+			message: '#^Parameter \#3 \$return_products of function wps_rma_save_return_request_callback expects string, array\<string, float\|int\|list\<array\<string, mixed\>\>\|string\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 4
+			path: package/rest-api/version1/class-woo-refund-and-exchange-lite-api-process.php
+
+		-
+			message: '#^Constant ICL_LANGUAGE_CODE not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Variable \$allowed_statuses in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Variable \$order_max_date_policy in empty\(\) always exists and is always falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/class-woo-refund-and-exchange-lite-public.php
+
+		-
+			message: '#^Binary operation "\+\=" between string and string results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_subtotal_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total_tax\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Method WC_Product\:\:get_permalink\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Parameter \#1 \$attachment_id of function wp_get_attachment_image expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_rma_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, \(float\|int\<1, max\>\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_rma_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/wps-rma-refund-request-form.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Parameter \#1 \$network_wide of static method Woo_Refund_And_Exchange_Lite_Activator\:\:woo_refund_and_exchange_lite_activate\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Parameter \#1 \$network_wide of static method Woo_Refund_And_Exchange_Lite_Deactivator\:\:woo_refund_and_exchange_lite_deactivate\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_activation_hook expects callable\(bool\)\: void, ''activate_woo_refund…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_deactivation_hook expects callable\(bool\)\: void, ''deactivate_woo…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: woocommerce-refund-and-exchange-lite.php
+
+		-
+			message: '#^Constant WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: wp-bakery-widgets/class-wps-rma-vc-widgets.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$atts \.\)\: Unexpected token "\[", expected type at offset 43 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: wp-bakery-widgets/class-wps-rma-vc-widgets.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$content \.\)\: Unexpected token "\[", expected type at offset 70 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 2
+			path: wp-bakery-widgets/class-wps-rma-vc-widgets.php
