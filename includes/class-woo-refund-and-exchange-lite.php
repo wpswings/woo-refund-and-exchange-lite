@@ -381,6 +381,9 @@ class Woo_Refund_And_Exchange_Lite {
 
 		// WPS-8378: EU Withdrawal submission handler and admin notification.
 		$this->loader->add_action( 'wps_rma_eu_withdrawal_submitted', $wrael_plugin_common, 'wps_rma_eu_withdrawal_send_emails', 10, 2 );
+
+		// WPS-8379: Guest return magic-link email.
+		$this->loader->add_action( 'wps_rma_guest_return_send_link', $wrael_plugin_common, 'wps_rma_guest_return_send_link', 10, 2 );
 	}
 
 	/**
@@ -413,7 +416,6 @@ class Woo_Refund_And_Exchange_Lite {
 
 		// WPS-8379: Guest Returns.
 		$this->loader->add_action( 'init', $wrael_plugin_public, 'wps_rma_guest_return_register_shortcode' );
-		$this->loader->add_action( 'wps_rma_guest_return_send_link', $wrael_plugin_common, 'wps_rma_guest_return_send_link', 10, 2 );
 	}
 
 	/**

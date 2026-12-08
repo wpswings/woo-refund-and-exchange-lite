@@ -119,6 +119,9 @@ $message  .= '<tr>
     </div>
 </div>';
 
+// Let add-ons (e.g. drop-off returns) append to the approval email.
+$message = apply_filters( 'wps_rma_approval_email_message', $message, $order_id );
+
 $attachment     = array();
 // send return approve mail to customer.
 $customer_email = WC()->mailer()->emails['wps_rma_refund_request_accept_email'];

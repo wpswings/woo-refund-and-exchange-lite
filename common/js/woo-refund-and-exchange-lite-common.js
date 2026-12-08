@@ -149,6 +149,7 @@ jQuery(function($){
 			security_check	: wrael_common_param.wps_rma_nonce,
 			all_product_checked : $('.wps_wrma_return_product_all').is(":checked"),
 			wps_rma_customer_contact_refund : wps_rma_customer_contact_refund,
+			wps_rma_return_method : $( this ).find( 'input[name="wps_rma_return_method"]:checked' ).val(),
 		}
 
 		var formData = new FormData(this);
