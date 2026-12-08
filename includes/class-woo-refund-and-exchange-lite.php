@@ -218,6 +218,10 @@ class Woo_Refund_And_Exchange_Lite {
 		// Add metaboxes.
 		$this->loader->add_action( 'add_meta_boxes', $wrael_plugin_admin, 'wps_wrma_add_metaboxes' );
 
+		// #204: Save EU withdrawal delivery date from meta box.
+		$this->loader->add_action( 'woocommerce_process_shop_order_meta', $wrael_plugin_admin, 'wps_rma_save_delivery_date', 10, 1 );
+		$this->loader->add_action( 'woocommerce_update_order', $wrael_plugin_admin, 'wps_rma_save_delivery_date', 10, 1 );
+
 		// Bulk approve/reject on the RMA request list table.
 		$this->loader->add_filter( 'wps_rma_lite_request_bulk_option', $wrael_plugin_admin, 'wps_rma_lite_request_bulk_option' );
 		$this->loader->add_action( 'wps_rma_lite_process_bulk_request_action', $wrael_plugin_admin, 'wps_rma_lite_process_bulk_request_action', 10, 2 );
@@ -309,6 +313,9 @@ class Woo_Refund_And_Exchange_Lite {
 
 		// WPS-8378: EU Withdrawal settings tab.
 		$this->loader->add_filter( 'wps_rma_eu_withdrawal_settings_array', $wrael_plugin_admin, 'wps_rma_eu_withdrawal_settings_array', 10 );
+
+		// WPS-8379: Guest Returns settings tab (#213).
+		$this->loader->add_filter( 'wps_rma_guest_return_settings_array', $wrael_plugin_admin, 'wps_rma_guest_return_settings_array', 10 );
 	}
 
 	/**
@@ -545,6 +552,12 @@ class Woo_Refund_And_Exchange_Lite {
 			'name'      => 'woo-refund-and-exchange-lite-eu-withdrawal',
 			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-eu-withdrawal.php',
 		);
+		// WPS-8379: Guest Returns tab (#213).
+		$wrael_default_tabs['woo-refund-and-exchange-lite-guest-return'] = array(
+			'title'     => esc_html__( 'Guest Returns', 'woo-refund-and-exchange-lite' ),
+			'name'      => 'woo-refund-and-exchange-lite-guest-return',
+			'file_path' => WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-guest-return.php',
+		);
 		$wrael_default_tabs = apply_filters( 'wps_rma_plugin_admin_settings_tabs_addon_after', $wrael_default_tabs );
 		$wrael_default_tabs['woo-refund-and-exchange-lite-developer']     = array(
 			'title'     => esc_html__( 'Developer', 'woo-refund-and-exchange-lite' ),
@@ -647,6 +660,17 @@ class Woo_Refund_And_Exchange_Lite {
 			foreach ( $wrael_components as $wrael_component ) {
 				if ( ! empty( $wrael_component['type'] ) && ! empty( $wrael_component['id'] ) ) {
 					switch ( $wrael_component['type'] ) {
+
+						case 'title':
+							?>
+						<div class="wps-form-group wps-form-group__section-title" style="border-top:1px solid #e2e8f0;padding-top:20px;margin-top:12px;">
+							<h3 style="font-size:14px;font-weight:600;color:#1e293b;margin:0 0 4px;"><?php echo isset( $wrael_component['title'] ) ? esc_html( $wrael_component['title'] ) : ''; ?></h3>
+							<?php if ( ! empty( $wrael_component['description'] ) ) : ?>
+								<p style="font-size:13px;color:#64748b;margin:0;"><?php echo esc_html( $wrael_component['description'] ); ?></p>
+							<?php endif; ?>
+						</div>
+							<?php
+							break;
 
 						case 'hidden':
 						case 'number':
@@ -1016,16 +1040,16 @@ class Woo_Refund_And_Exchange_Lite {
 
 						case 'submit':
 							?>
-						<tr valign="top">
-							<td scope="row">
-								<input type="submit" class="button button-primary" 
+						<div class="wps-form-group" style="margin-top:16px;">
+							<div class="wps-form-group__control">
+								<input type="submit"
 								name="<?php echo ( isset( $wrael_component['name'] ) ? esc_html( $wrael_component['name'] ) : esc_html( $wrael_component['id'] ) ); ?>"
 								id="<?php echo esc_attr( $wrael_component['id'] ); ?>"
-								class="<?php echo ( isset( $wrael_component['class'] ) ? esc_attr( $wrael_component['class'] ) : '' ); ?>"
+								class="<?php echo ( isset( $wrael_component['class'] ) ? esc_attr( $wrael_component['class'] ) : 'button button-primary' ); ?>"
 								value="<?php echo esc_attr( $wrael_component['button_text'] ); ?>"
 								/>
-							</td>
-						</tr>
+							</div>
+						</div>
 							<?php
 							break;
 						case 'breaker':

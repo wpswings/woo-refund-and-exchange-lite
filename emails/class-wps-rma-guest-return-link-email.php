@@ -59,23 +59,29 @@ class Wps_Rma_Guest_Return_Link_Email extends WC_Email {
 	 * @param string $return_link Tokenised URL to the return form.
 	 */
 	public function trigger( $order_id, $return_link ) {
+		$this->setup_locale();
+
 		$this->order_id              = absint( $order_id );
 		$this->return_link           = esc_url_raw( $return_link );
 		$this->placeholders['{order_number}'] = '';
 
 		$order = wc_get_order( $this->order_id );
 		if ( ! $order ) {
+			$this->restore_locale();
 			return;
 		}
 
+		$this->object    = $order;
 		$this->placeholders['{order_number}'] = $order->get_order_number();
 		$this->recipient = $order->get_billing_email();
 
 		if ( ! $this->is_enabled() || ! $this->get_recipient() ) {
+			$this->restore_locale();
 			return;
 		}
 
 		$this->send( $this->get_recipient(), $this->get_subject(), $this->get_content(), $this->get_headers(), $this->get_attachments() );
+		$this->restore_locale();
 	}
 
 	/**

@@ -571,6 +571,11 @@ class Woo_Refund_And_Exchange_Lite_Public {
 		if ( empty( get_option( 'wps_rma_eu_withdrawal_page_id' ) ) ) {
 			return false;
 		}
+		// Do not show for cancelled, failed, or refunded orders (#201).
+		$terminal_statuses = array( 'cancelled', 'failed', 'refunded' );
+		if ( in_array( $order->get_status(), $terminal_statuses, true ) ) {
+			return false;
+		}
 		if ( ! function_exists( 'wps_rma_eu_withdrawal_in_window' ) || ! wps_rma_eu_withdrawal_in_window( $order ) ) {
 			return false;
 		}
@@ -684,6 +689,10 @@ class Woo_Refund_And_Exchange_Lite_Public {
 	 * @return string
 	 */
 	public function wps_rma_eu_withdrawal_template( $template ) {
+		// #202: Do not serve the form template when the feature is disabled.
+		if ( 'on' !== get_option( 'wps_rma_eu_withdrawal_enable' ) ) {
+			return $template;
+		}
 		$page_id = get_option( 'wps_rma_eu_withdrawal_page_id' );
 		if ( ! empty( $page_id ) && is_page( $page_id ) ) {
 			$new_template = WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'public/partials/wps-rma-eu-withdrawal-form.php';

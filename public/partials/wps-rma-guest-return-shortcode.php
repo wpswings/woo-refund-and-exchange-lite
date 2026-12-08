@@ -40,7 +40,11 @@ if (
 	$wps_gr_email    = isset( $_POST['wps_rma_gr_email'] ) ? sanitize_email( wp_unslash( $_POST['wps_rma_gr_email'] ) ) : '';
 	$wps_gr_page_id  = isset( $_POST['wps_rma_gr_page_id'] ) ? absint( wp_unslash( $_POST['wps_rma_gr_page_id'] ) ) : 0;
 
-	if ( ! function_exists( 'wps_rma_guest_return_check_rate_limit' ) || ! wps_rma_guest_return_check_rate_limit() ) {
+	// #197: Unified spam check (honeypot, rate-limit, Turnstile) for guest return lookup.
+	$wps_gr_spam = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_lookup' ) : true;
+	if ( is_wp_error( $wps_gr_spam ) ) {
+		$wps_gr_error = $wps_gr_spam->get_error_message();
+	} elseif ( ! function_exists( 'wps_rma_guest_return_check_rate_limit' ) || ! wps_rma_guest_return_check_rate_limit() ) {
 		$wps_gr_error = esc_html__( 'Too many requests. Please try again in an hour.', 'woo-refund-and-exchange-lite' );
 	} elseif ( empty( $wps_gr_order_id ) || empty( $wps_gr_email ) ) {
 		$wps_gr_error = esc_html__( 'Please enter your order number and billing email.', 'woo-refund-and-exchange-lite' );
@@ -49,7 +53,8 @@ if (
 
 		if ( empty( $wps_gr_order ) ) {
 			$wps_gr_error = esc_html__( 'Order not found. Please check the order number and try again.', 'woo-refund-and-exchange-lite' );
-		} elseif ( $wps_gr_order->get_billing_email() !== $wps_gr_email ) {
+		} elseif ( strtolower( $wps_gr_order->get_billing_email() ) !== strtolower( $wps_gr_email ) ) {
+			// #199: case-insensitive email comparison.
 			$wps_gr_error = esc_html__( 'The email address does not match the billing email for this order.', 'woo-refund-and-exchange-lite' );
 		} else {
 			$wps_gr_eligible = function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes';
@@ -81,6 +86,12 @@ if (
 	isset( $_POST['wps_rma_gr_submit_nonce'] ) &&
 	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_rma_gr_submit_nonce'] ) ), 'wps_rma_guest_return_submit' )
 ) {
+	// #197: Spam protection for guest return form submission.
+	$wps_gr_spam_submit = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_submit' ) : true;
+	if ( is_wp_error( $wps_gr_spam_submit ) ) {
+		$wps_gr_error = $wps_gr_spam_submit->get_error_message();
+		$wps_gr_step  = 1;
+	} else {
 	$wps_gr_token       = isset( $_POST['wps_rma_guest_token'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_guest_token'] ) ) : '';
 	$wps_gr_post_oid    = isset( $_POST['wps_rma_gr_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_gr_order_id'] ) ) : 0;
 	$wps_gr_token_data  = function_exists( 'wps_rma_guest_return_verify_token' ) ? wps_rma_guest_return_verify_token( $wps_gr_token ) : false;
@@ -139,9 +150,18 @@ if (
 				if ( empty( $wps_gr_products ) ) {
 					$wps_gr_error = esc_html__( 'Please select at least one item to return.', 'woo-refund-and-exchange-lite' );
 					$wps_gr_step  = 3;
+				} elseif ( 'on' === get_option( 'wps_rma_refund_attachment', false ) && 'on' === get_option( 'wps_rma_refund_attachment_mandatory', false ) && empty( $_FILES['wps_rma_gr_files']['tmp_name'][0] ) ) {
+					// #215: Mandatory attachment not provided.
+					$wps_gr_error = esc_html__( 'Please attach at least one file to support your return request.', 'woo-refund-and-exchange-lite' );
+					$wps_gr_step  = 3;
 				} else {
 					$wps_gr_subject = isset( $_POST['wps_rma_gr_subject'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_gr_subject'] ) ) : '';
 					$wps_gr_reason  = isset( $_POST['wps_rma_gr_reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wps_rma_gr_reason'] ) ) : '';
+					// #205: require at least a subject/reason.
+					if ( '' === $wps_gr_subject && '' === $wps_gr_reason ) {
+						$wps_gr_error = esc_html__( 'Please provide a reason for your return request.', 'woo-refund-and-exchange-lite' );
+						$wps_gr_step  = 3;
+					} else {
 
 					$wps_gr_return_data = array(
 						'products' => $wps_gr_products,
@@ -159,6 +179,10 @@ if (
 							if ( function_exists( 'wps_rma_guest_return_consume_token' ) ) {
 								wps_rma_guest_return_consume_token( $wps_gr_token );
 							}
+							// #215: Save attachments if the admin has enabled file uploads.
+							if ( 'on' === get_option( 'wps_rma_refund_attachment', false ) && function_exists( 'wps_rma_save_guest_form_attachments' ) ) {
+								wps_rma_save_guest_form_attachments( $wps_gr_post_oid, 'wps_rma_gr_files' );
+							}
 							do_action( 'wps_rma_guest_return_submitted', $wps_gr_post_oid, $wps_gr_return_data );
 							$wps_gr_step  = 4;
 							$wps_gr_order = null;
@@ -170,10 +194,13 @@ if (
 						$wps_gr_error = esc_html__( 'An error occurred. Please try again.', 'woo-refund-and-exchange-lite' );
 						$wps_gr_step  = 1;
 					}
+					} // end reason check else (#205)
 				}
 			}
 		}
 	}
+
+	} // spam check passed (#197)
 }
 
 // -------------------------------------------------------------------------
@@ -200,7 +227,7 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 ?>
 
 <div class="wps-rma-guest-return-wrap">
-	<h2><?php esc_html_e( 'Request a Return', 'woo-refund-and-exchange-lite' ); ?></h2>
+	<?php /* #216: removed duplicate h2 heading — the page title already provides this */ ?>
 
 	<?php if ( ! empty( $wps_gr_error ) ) : ?>
 		<div class="woocommerce-error"><?php echo esc_html( $wps_gr_error ); ?></div>
@@ -224,7 +251,12 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 		<?php /* Step 3: refund form */ ?>
 		<p><?php esc_html_e( 'Please select the items you wish to return and provide a reason.', 'woo-refund-and-exchange-lite' ); ?></p>
 
-		<form method="POST">
+		<?php
+		// #215: Check if mandatory attachment is required but nothing has been uploaded yet.
+		$wps_gr_attach_enabled   = 'on' === get_option( 'wps_rma_refund_attachment', false );
+		$wps_gr_attach_mandatory = 'on' === get_option( 'wps_rma_refund_attachment_mandatory', false );
+		?>
+		<form method="POST" enctype="multipart/form-data">
 			<?php wp_nonce_field( 'wps_rma_guest_return_submit', 'wps_rma_gr_submit_nonce' ); ?>
 			<input type="hidden" name="wps_rma_guest_token" value="<?php echo esc_attr( $wps_gr_token ); ?>">
 			<input type="hidden" name="wps_rma_gr_order_id" value="<?php echo esc_attr( $wps_gr_order->get_id() ); ?>">
@@ -276,7 +308,8 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 					<strong><?php esc_html_e( 'Reason for Return', 'woo-refund-and-exchange-lite' ); ?></strong>
 					<span style="color:red;">*</span>
 				</label><br>
-				<select name="wps_rma_gr_subject" id="wps_rma_gr_subject" style="width:100%;max-width:400px;">
+				<?php /* #216: use woocommerce-select class so themes style the dropdown consistently */ ?>
+				<select name="wps_rma_gr_subject" id="wps_rma_gr_subject" class="woocommerce-select" style="width:100%;max-width:400px;">
 					<?php foreach ( $wps_gr_reasons as $wps_gr_reason_opt ) : ?>
 						<option value="<?php echo esc_attr( $wps_gr_reason_opt ); ?>"><?php echo esc_html( $wps_gr_reason_opt ); ?></option>
 					<?php endforeach; ?>
@@ -285,16 +318,33 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 			</p>
 			<?php endif; ?>
 
-			<?php if ( 'on' === get_option( 'wps_rma_refund_description', false ) ) : ?>
+			<?php if ( 'on' === get_option( 'wps_rma_refund_description', false ) || empty( $wps_gr_reasons ) ) : ?>
 			<p>
 				<label for="wps_rma_gr_reason">
 					<strong><?php esc_html_e( 'Description', 'woo-refund-and-exchange-lite' ); ?></strong>
+					<?php if ( empty( $wps_gr_reasons ) ) : ?><span style="color:red;">*</span><?php endif; ?>
 				</label><br>
-				<textarea name="wps_rma_gr_reason" id="wps_rma_gr_reason" rows="4" style="width:100%;max-width:600px;" maxlength="10000"></textarea>
+				<textarea name="wps_rma_gr_reason" id="wps_rma_gr_reason" rows="4" class="woocommerce-input-wrapper" style="width:100%;max-width:600px;" maxlength="10000"></textarea>
+			</p>
+			<?php endif; ?>
+
+			<?php
+			// #215: Attachment field — mirrors the logged-in refund form.
+			if ( $wps_gr_attach_enabled ) :
+			?>
+			<p>
+				<label>
+					<strong><?php esc_html_e( 'Attach Files', 'woo-refund-and-exchange-lite' ); ?></strong>
+					<?php if ( $wps_gr_attach_mandatory ) : ?><span style="color:red;">*</span><?php endif; ?>
+				</label><br>
+				<input type="file" name="wps_rma_gr_files[]" multiple accept=".jpg,.jpeg,.png,.mp4,.webm">
+				<br><small><?php esc_html_e( 'Supported: PNG, JPG, JPEG, MP4, WEBM', 'woo-refund-and-exchange-lite' ); ?></small>
 			</p>
 			<?php endif; ?>
 
 			<?php do_action( 'wps_rma_guest_return_form_fields', $wps_gr_order->get_id() ); ?>
+
+			<?php if ( function_exists( 'wps_rma_spam_form_fields_html' ) ) { wps_rma_spam_form_fields_html(); } ?>
 
 			<button type="submit" class="button alt">
 				<?php esc_html_e( 'Submit Return Request', 'woo-refund-and-exchange-lite' ); ?>
@@ -337,6 +387,8 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 					style="width:300px;"
 					value="<?php echo isset( $_POST['wps_rma_gr_email'] ) ? esc_attr( sanitize_email( wp_unslash( $_POST['wps_rma_gr_email'] ) ) ) : ''; // phpcs:ignore ?>">
 			</p>
+
+			<?php if ( function_exists( 'wps_rma_spam_form_fields_html' ) ) { wps_rma_spam_form_fields_html(); } ?>
 
 			<button type="submit" class="button alt">
 				<?php esc_html_e( 'Send Return Link', 'woo-refund-and-exchange-lite' ); ?>

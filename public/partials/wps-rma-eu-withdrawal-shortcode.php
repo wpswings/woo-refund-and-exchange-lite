@@ -41,7 +41,8 @@ if ( 2 === $step && isset( $_POST['wps_rma_ew_nonce'] ) && wp_verify_nonce( sani
 		$error_message = esc_html__( 'Order not found. Please check the order number and try again.', 'woo-refund-and-exchange-lite' );
 		$step = 1;
 		$order = null;
-	} elseif ( ! is_user_logged_in() && $order->get_billing_email() !== $billing_email ) {
+	} elseif ( ! is_user_logged_in() && strtolower( $order->get_billing_email() ) !== strtolower( $billing_email ) ) {
+		// #199: case-insensitive email comparison.
 		$error_message = esc_html__( 'The email address does not match the billing email for this order.', 'woo-refund-and-exchange-lite' );
 		$step = 1;
 		$order = null;
@@ -53,12 +54,16 @@ if ( 2 === $step && isset( $_POST['wps_rma_ew_nonce'] ) && wp_verify_nonce( sani
 			$step = 1;
 			$order = null;
 		}
-	} elseif ( empty( $selected_items ) ) {
+	} elseif ( empty( $selected_items ) && isset( $_POST['wps_rma_ew_items_shown'] ) ) {
+		// #198: only require items when the item table was shown in the previous render.
 		$error_message = esc_html__( 'Please select at least one item to withdraw.', 'woo-refund-and-exchange-lite' );
 		$step = 1;
 		if ( $order_id ) {
 			$order = wc_get_order( $order_id );
 		}
+	} elseif ( empty( $selected_items ) ) {
+		// Items table not yet shown — keep order loaded so items render.
+		$step = 1;
 	} elseif ( ! wps_rma_eu_withdrawal_in_window( $order ) ) {
 		$error_message = sprintf(
 			/* translators: %d: number of days */
@@ -79,6 +84,17 @@ if ( 2 === $step && isset( $_POST['wps_rma_ew_nonce'] ) && wp_verify_nonce( sani
 // -------------------------------------------------------------------------
 if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_rma_ew_confirm_nonce'] ) ), 'wps_rma_eu_withdrawal_step2' ) ) {
 
+	// #197: Spam protection for EU withdrawal confirmation.
+	if ( function_exists( 'wps_rma_check_spam_post_form' ) ) {
+		$wps_ew_spam = wps_rma_check_spam_post_form( 'eu_withdrawal' );
+		if ( is_wp_error( $wps_ew_spam ) ) {
+			$error_message = $wps_ew_spam->get_error_message();
+			$step          = 1;
+		}
+	}
+
+	if ( 1 !== $step ) :
+
 	$order_id       = isset( $_POST['wps_rma_ew_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_ew_order_id'] ) ) : 0;
 	$billing_email  = isset( $_POST['wps_rma_ew_billing_email'] ) ? sanitize_email( wp_unslash( $_POST['wps_rma_ew_billing_email'] ) ) : '';
 	$selected_items = isset( $_POST['wps_rma_ew_items'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['wps_rma_ew_items'] ) ) : array();
@@ -92,9 +108,18 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 			if ( (int) $order->get_user_id() === get_current_user_id() || array_intersect( $allowed_roles, (array) $user->roles ) ) {
 				$valid = true;
 			}
-		} elseif ( $order->get_billing_email() === $billing_email ) {
+		} elseif ( strtolower( $order->get_billing_email() ) === strtolower( $billing_email ) ) {
+			// #199: case-insensitive email comparison.
 			$valid = true;
 		}
+	}
+
+	// #200: Prevent duplicate withdrawal submissions.
+	if ( $valid && ! empty( wps_rma_get_meta_data( $order_id, 'wps_rma_eu_withdrawal_log', true ) ) ) {
+		$error_message = esc_html__( 'A withdrawal request has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
+		$step = 1;
+		$order = null;
+		$valid = false;
 	}
 
 	if ( $valid && wps_rma_eu_withdrawal_in_window( $order ) && wps_rma_eu_withdrawal_eu_check( $order ) ) {
@@ -118,6 +143,8 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 		$step = 1;
 		$order = null;
 	}
+
+	endif; // spam check passed
 }
 
 // Pre-fill order from URL for logged-in users.
@@ -174,6 +201,7 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 			<?php foreach ( $selected_items as $item_id ) : ?>
 				<input type="hidden" name="wps_rma_ew_items[]" value="<?php echo esc_attr( $item_id ); ?>">
 			<?php endforeach; ?>
+			<?php if ( function_exists( 'wps_rma_spam_form_fields_html' ) ) { wps_rma_spam_form_fields_html(); } ?>
 			<button type="submit" class="button" style="background:#c0392b;color:#fff;border-color:#c0392b;">
 				<?php esc_html_e( 'Confirm Withdrawal', 'woo-refund-and-exchange-lite' ); ?>
 			</button>
@@ -217,11 +245,16 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 				$items = $order->get_items();
 				if ( ! empty( $items ) ) :
 			?>
+				<?php /* #198: track that items were shown so the next submit can require selection */ ?>
+				<input type="hidden" name="wps_rma_ew_items_shown" value="1">
 				<p><strong><?php esc_html_e( 'Select items to withdraw:', 'woo-refund-and-exchange-lite' ); ?></strong></p>
 				<table class="shop_table" style="width:100%;margin-bottom:16px;">
 					<thead>
 						<tr>
-							<th style="width:30px;"></th>
+							<th style="width:30px;">
+								<?php /* #212: select-all — syncs with individual checkboxes */ ?>
+								<input type="checkbox" id="wps_rma_sc_ew_select_all" checked>
+							</th>
 							<th><?php esc_html_e( 'Product', 'woo-refund-and-exchange-lite' ); ?></th>
 							<th><?php esc_html_e( 'Qty', 'woo-refund-and-exchange-lite' ); ?></th>
 						</tr>
@@ -231,13 +264,29 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 							$product = $item->get_product();
 						?>
 							<tr>
-								<td><input type="checkbox" name="wps_rma_ew_items[]" value="<?php echo esc_attr( $item_id ); ?>" checked></td>
+								<td><input type="checkbox" class="wps-rma-sc-ew-item-cb" name="wps_rma_ew_items[]" value="<?php echo esc_attr( $item_id ); ?>" checked></td>
 								<td><?php echo $product ? esc_html( $product->get_name() ) : esc_html( $item->get_name() ); ?></td>
 								<td><?php echo esc_html( $item->get_quantity() ); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+				<script>
+				(function() {
+					var selectAll = document.getElementById( 'wps_rma_sc_ew_select_all' );
+					var cbs = document.querySelectorAll( '.wps-rma-sc-ew-item-cb' );
+					if ( ! selectAll || ! cbs.length ) { return; }
+					selectAll.addEventListener( 'change', function() {
+						cbs.forEach( function( cb ) { cb.checked = selectAll.checked; } );
+					} );
+					cbs.forEach( function( cb ) {
+						cb.addEventListener( 'change', function() {
+							selectAll.checked = Array.from( cbs ).every( function( c ) { return c.checked; } );
+							selectAll.indeterminate = ! selectAll.checked && Array.from( cbs ).some( function( c ) { return c.checked; } );
+						} );
+					} );
+				})();
+				</script>
 			<?php endif; endif; ?>
 
 			<button type="submit" class="button alt">

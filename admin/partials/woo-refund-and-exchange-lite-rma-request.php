@@ -21,7 +21,8 @@ if ( ! $id_nonce_verified ) {
 
 $wps_rma_is_pro = function_exists( 'wps_rma_pro_active' ) && wps_rma_pro_active();
 
-// Handle filter form submission.
+// Handle filter form submission — stored per-user so each admin has independent filters.
+$wps_rma_current_user_id = get_current_user_id();
 if ( isset( $_POST['wps_rma_date_submit'] ) ) {
 	$start_date     = isset( $_REQUEST['wps_rma_start_date'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wps_rma_start_date'] ) ) : null;
 	$end_date       = isset( $_REQUEST['wps_rma_end_date'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wps_rma_end_date'] ) ) : null;
@@ -34,7 +35,7 @@ if ( isset( $_POST['wps_rma_date_submit'] ) ) {
 		$end_date = $start_date;
 	}
 
-	update_option( 'wsp_rma_report_filter', array(
+	update_user_meta( $wps_rma_current_user_id, 'wsp_rma_report_filter', array(
 		'type'           => $filter_type,
 		'start_date'     => $start_date,
 		'end_date'       => $end_date,
@@ -42,7 +43,7 @@ if ( isset( $_POST['wps_rma_date_submit'] ) ) {
 		'request_status' => $request_status,
 	) );
 } elseif ( isset( $_POST['wps_rma_clear_filter'] ) ) {
-	update_option( 'wsp_rma_report_filter', array(
+	update_user_meta( $wps_rma_current_user_id, 'wsp_rma_report_filter', array(
 		'type'           => null,
 		'start_date'     => null,
 		'end_date'       => null,
@@ -51,7 +52,7 @@ if ( isset( $_POST['wps_rma_date_submit'] ) ) {
 	) );
 }
 
-$saved_data     = get_option( 'wsp_rma_report_filter' );
+$saved_data     = get_user_meta( $wps_rma_current_user_id, 'wsp_rma_report_filter', true );
 $filter_type    = isset( $saved_data['type'] ) ? sanitize_text_field( wp_unslash( $saved_data['type'] ) ) : null;
 $start_date     = isset( $saved_data['start_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['start_date'] ) ) : null;
 $end_date       = isset( $saved_data['end_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['end_date'] ) ) : null;
@@ -142,23 +143,22 @@ $wps_sla_legend = array(
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	margin-bottom: 12px;
 }
 
 /* Filter form (left side) */
 .wps-rma-req-filters {
 	display: flex;
-	flex-wrap: nowrap;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 6px;
 	margin: 0;
 	flex: 1;
 }
 .wps-rma-req-filters select {
-	height: 32px;
-	line-height: 30px;
-	padding: 0 6px;
+	height: 34px;
+	padding: 2px 6px;
 	font-size: 13px;
 	border: 1px solid #dde1e7;
 	border-radius: 4px;
@@ -168,9 +168,8 @@ $wps_sla_legend = array(
 	box-sizing: border-box;
 }
 .wps-rma-req-filters input[type="date"] {
-	height: 32px;
-	line-height: 30px;
-	padding: 0 6px;
+	height: 34px;
+	padding: 2px 6px;
 	font-size: 13px;
 	border: 1px solid #dde1e7;
 	border-radius: 4px;
@@ -189,8 +188,8 @@ $wps_sla_legend = array(
 	flex-shrink: 0;
 }
 .wps-rma-req-filters .button {
-	height: 32px;
-	line-height: 30px;
+	height: 34px;
+	line-height: 32px;
 	padding: 0 14px;
 	font-size: 13px;
 	white-space: nowrap;
@@ -281,7 +280,7 @@ $wps_sla_legend = array(
 
 	<div class="wps-rma-req-card__head">
 		<h2><?php esc_html_e( 'Request Log', 'woo-refund-and-exchange-lite' ); ?></h2>
-		<p><?php esc_html_e( 'Filter request records by type, date range or deadline status, then search directly by order ID.', 'woo-refund-and-exchange-lite' ); ?></p>
+		<p><?php esc_html_e( 'Filter request records by type, status, date range or deadline status. Search by order ID or customer email.', 'woo-refund-and-exchange-lite' ); ?></p>
 	</div>
 
 	<div class="wps-rma-req-controls-row">
@@ -308,7 +307,7 @@ $wps_sla_legend = array(
 				<option value="pending"  <?php selected( 'pending',  $request_status ); ?>><?php esc_html_e( 'Pending',   'woo-refund-and-exchange-lite' ); ?></option>
 				<option value="accepted" <?php selected( 'accepted', $request_status ); ?>><?php esc_html_e( 'Accepted',  'woo-refund-and-exchange-lite' ); ?></option>
 				<option value="complete" <?php selected( 'complete', $request_status ); ?>><?php esc_html_e( 'Complete',  'woo-refund-and-exchange-lite' ); ?></option>
-				<option value="cancel"   <?php selected( 'cancel',   $request_status ); ?>><?php esc_html_e( 'Cancelled', 'woo-refund-and-exchange-lite' ); ?></option>
+				<option value="cancelled" <?php selected( 'cancelled', $request_status ); ?>><?php esc_html_e( 'Cancelled', 'woo-refund-and-exchange-lite' ); ?></option>
 			</select>
 
 			<?php /* SLA status dropdown */ ?>
@@ -328,9 +327,14 @@ $wps_sla_legend = array(
 		</form>
 
 		<?php
-		// CSV export link — rendered after any pending filter save so the nonce URL carries the latest state.
+		// CSV export link — includes the current search term so the export honours active searches.
+		$wps_rma_current_search = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$wps_csv_export_args    = array( 'wps_rma_export_request_log' => '1' );
+		if ( '' !== $wps_rma_current_search ) {
+			$wps_csv_export_args['s'] = $wps_rma_current_search;
+		}
 		$wps_csv_export_url = wp_nonce_url(
-			add_query_arg( 'wps_rma_export_request_log', '1' ),
+			add_query_arg( $wps_csv_export_args ),
 			'wps_rma_export_request_log'
 		);
 		?>
@@ -374,6 +378,12 @@ $wps_sla_legend = array(
 
 	<script>
 	( function () {
+		// Add placeholder text to the search input (WP_List_Table search_box does not support placeholder).
+		var searchInput = document.querySelector( '.wps-rma-req-search-form input[type="search"]' );
+		if ( searchInput ) {
+			searchInput.placeholder = '<?php echo esc_js( __( 'Order ID or email', 'woo-refund-and-exchange-lite' ) ); ?>';
+		}
+
 		var startInput = document.getElementById( 'wps_rma_start_date' );
 		var endInput   = document.getElementById( 'wps_rma_end_date' );
 		var filterForm = document.querySelector( '.wps-rma-req-filters' );
