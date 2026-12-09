@@ -20,6 +20,13 @@ module.exports = async function globalSetup() {
     `wp option update woocommerce_task_list_hidden yes --path="${wpRoot}"`,
     `wp option update woocommerce_allow_tracking no --path="${wpRoot}"`,
     `wp option update woocommerce_onboarding_profile '{"skipped":true,"completed":true}' --path="${wpRoot}"`,
+    // Prevent WooCommerce from redirecting admin requests to its setup wizard.
+    // WooCommerce sets woocommerce_should_redirect_to_onboarding=1 on activation,
+    // then redirects to admin.php?page=wc-setup which is unregistered in WC 8+,
+    // causing HTTP 404 on the first admin visit during tests.
+    `wp option update woocommerce_should_redirect_to_onboarding no --path="${wpRoot}"`,
+    `wp option update woocommerce_task_list_complete yes --path="${wpRoot}"`,
+    `wp option update woocommerce_extended_task_list_hidden yes --path="${wpRoot}"`,
   ];
 
   for ( const cmd of cmds ) {
