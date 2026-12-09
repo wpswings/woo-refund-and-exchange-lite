@@ -40,6 +40,13 @@ module.exports = async function globalSetup() {
     `wp option update woocommerce_task_list_complete yes --path="${wpRoot}"`,
     `wp option update woocommerce_extended_task_list_hidden yes --path="${wpRoot}"`,
     `wp option update woocommerce_extended_task_list_complete yes --path="${wpRoot}"`,
+    // Suppress the WP Swings "Welcome to WP Swings" onboarding popup.
+    // The popup is an MDC dialog rendered via admin_footer that blocks all
+    // pointer events (via its scrim) until dismissed. It shows unless the
+    // option wps_rma_onboarding_data_sent is "sent" (already submitted).
+    `wp option update wps_rma_onboarding_data_sent sent --path="${wpRoot}"`,
+    // Also skip the 2-day re-show timer by setting skipped timestamp to now (seconds).
+    `wp option update wps_rma_onboarding_data_skipped ${Math.floor( Date.now() / 1000 )} --path="${wpRoot}"`,
   ];
 
   for ( const cmd of suppressCmds ) {
