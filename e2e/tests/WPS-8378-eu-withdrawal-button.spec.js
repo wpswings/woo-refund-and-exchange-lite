@@ -22,15 +22,15 @@ test.describe('WPS-8378: EU Withdrawal settings tab', () => {
     await page.goto(
       '/wp-admin/admin.php?page=woo_refund_and_exchange_lite_menu&wrael_tab=woo-refund-and-exchange-lite-eu-withdrawal'
     );
-    // Enable toggle must exist.
+    // Enable toggle must exist (MDC switch input is visually hidden via opacity:0).
     const enableToggle = page.locator('input[id="wps_rma_eu_withdrawal_enable"]');
-    await expect(enableToggle).toBeVisible();
+    await expect(enableToggle).toBeAttached();
     // Window days field must exist.
     const windowDays = page.locator('input[id="wps_rma_eu_withdrawal_window_days"]');
     await expect(windowDays).toBeVisible();
-    // EU-only toggle must exist.
+    // EU-only toggle must exist (MDC switch input is visually hidden via opacity:0).
     const euOnly = page.locator('input[id="wps_rma_eu_withdrawal_eu_only"]');
-    await expect(euOnly).toBeVisible();
+    await expect(euOnly).toBeAttached();
     // Form page selector must exist.
     const pageSelect = page.locator('select[id="wps_rma_eu_withdrawal_page_id"]');
     await expect(pageSelect).toBeVisible();

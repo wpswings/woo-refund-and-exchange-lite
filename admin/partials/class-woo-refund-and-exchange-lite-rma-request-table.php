@@ -308,7 +308,7 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		// For the free plugin, apply date-range filter in PHP (the SQL query fetches all
 		// orders by meta-key presence; date comparison on serialized meta isn't possible in SQL).
 		$is_pro     = function_exists( 'wps_rma_pro_active' ) && wps_rma_pro_active();
-		$saved_data = get_option( 'wsp_rma_report_filter' );
+		$saved_data = get_user_meta( get_current_user_id(), 'wsp_rma_report_filter', true );
 		$start_date = isset( $saved_data['start_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['start_date'] ) ) : null;
 		$end_date   = isset( $saved_data['end_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['end_date'] ) ) : null;
 
@@ -380,14 +380,25 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 
 		// --- search by order ID or customer email ---
 		$search = isset( $_REQUEST['s'] ) ? trim( sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		// Strip a leading '#' so "#123" searches for order 123.
+		if ( '' !== $search && '#' === substr( $search, 0, 1 ) ) {
+			$search = ltrim( $search, '#' );
+		}
+
 		if ( '' !== $search ) {
 			$is_pro = function_exists( 'wps_rma_pro_active' ) && wps_rma_pro_active();
 
-			// Email search: contains '@' or is not purely numeric.
-			if ( false !== strpos( $search, '@' ) || ! ctype_digit( $search ) ) {
+			// Email search: only when '@' is present and sanitize_email produces a non-empty result.
+			if ( false !== strpos( $search, '@' ) ) {
+				$sanitized_email = sanitize_email( $search );
+				if ( '' === $sanitized_email ) {
+					// Invalid/partial email (e.g. "@gmail.com") → no results.
+					return array();
+				}
 				$email_orders = wc_get_orders(
 					array(
-						'billing_email' => sanitize_email( $search ),
+						'billing_email' => $sanitized_email,
 						'limit'         => -1,
 						'return'        => 'ids',
 					)
@@ -405,18 +416,23 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 			}
 
 			// Numeric: search by order ID.
-			$order_id    = absint( $search );
-			$ret_data    = wps_rma_get_meta_data( $order_id, 'wps_rma_return_product', true );
-			$exch_data   = $is_pro ? wps_rma_get_meta_data( $order_id, 'wps_wrma_exchange_product', true ) : array();
-			$cancel_data = $is_pro ? wps_rma_get_meta_data( $order_id, 'wps_rma_cancel_req_date', true ) : '';
+			if ( ctype_digit( $search ) ) {
+				$order_id    = absint( $search );
+				$ret_data    = wps_rma_get_meta_data( $order_id, 'wps_rma_return_product', true );
+				$exch_data   = $is_pro ? wps_rma_get_meta_data( $order_id, 'wps_wrma_exchange_product', true ) : array();
+				$cancel_data = $is_pro ? wps_rma_get_meta_data( $order_id, 'wps_rma_cancel_req_date', true ) : '';
 
-			return ( ! empty( $ret_data ) || ! empty( $exch_data ) || ! empty( $cancel_data ) )
-				? array( $order_id )
-				: array();
+				return ( ! empty( $ret_data ) || ! empty( $exch_data ) || ! empty( $cancel_data ) )
+					? array( $order_id )
+					: array();
+			}
+
+			// Non-numeric, non-email (e.g. partial text like "john") → no results.
+			return array();
 		}
 
 		// --- date / type filter ---
-		$saved_data  = get_option( 'wsp_rma_report_filter' );
+		$saved_data  = get_user_meta( get_current_user_id(), 'wsp_rma_report_filter', true );
 		$filter_type = isset( $saved_data['type'] ) ? sanitize_text_field( wp_unslash( $saved_data['type'] ) ) : null;
 		$start_date  = isset( $saved_data['start_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['start_date'] ) ) : null;
 		$end_date    = isset( $saved_data['end_date'] ) ? sanitize_text_field( wp_unslash( $saved_data['end_date'] ) ) : null;
@@ -549,7 +565,7 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 				foreach ( $return_request_data as $date => $return_data ) {
 					$wps_rma_data[] = array(
 						'wps_rma_order_id'          => $id,
-						'wps_rma_request_status'    => ucfirst( $return_data['status'] ),
+						'wps_rma_request_status'    => 'cancel' === strtolower( $return_data['status'] ) ? esc_html__( 'Cancelled', 'woo-refund-and-exchange-lite' ) : ucfirst( $return_data['status'] ),
 						'wps_rma_request_type'      => 'Return',
 						'wps_rma_request_date'      => date_i18n( wc_date_format(), $date ),
 						'wps_rma_request_timestamp' => (int) $date,

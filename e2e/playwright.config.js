@@ -4,6 +4,7 @@ require('dotenv').config();
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
+  globalSetup: './global-setup.js',
   testDir: './tests',
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,

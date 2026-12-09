@@ -200,7 +200,10 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 		if ( isset( $products ) && ! empty( $products ) && ! wps_rma_pro_active() && 'yes' === $show_button ) {
 			foreach ( $products as $date => $product ) {
 				if ( 'complete' === $product['status'] ) {
-					$show_button = esc_html__( 'Refund request is already made and accepted', 'woo-refund-and-exchange-lite' );
+					$show_button = esc_html__( 'Your refund request has already been accepted.', 'woo-refund-and-exchange-lite' );
+				} elseif ( 'pending' === $product['status'] ) {
+					// #214: Clearer message when a request is already pending.
+					$show_button = esc_html__( 'You already have a pending return request for this order. Please wait for the store to review it before submitting another.', 'woo-refund-and-exchange-lite' );
 				}
 			}
 		}
@@ -1040,5 +1043,174 @@ if ( ! function_exists( 'wps_rma_guest_return_consume_token' ) ) {
 		if ( ! empty( $token ) ) {
 			delete_transient( 'wps_rma_grt_' . $token );
 		}
+	}
+}
+
+// =============================================================================
+// #197: Spam protection helpers for non-AJAX form submissions
+// (EU withdrawal form, guest return shortcode).
+// =============================================================================
+
+if ( ! function_exists( 'wps_rma_post_form_honeypot_ok' ) ) {
+	/**
+	 * Returns true when the honeypot field is absent or empty (not filled by a bot).
+	 *
+	 * @return bool
+	 */
+	function wps_rma_post_form_honeypot_ok() {
+		return ! isset( $_POST['wps_rma_hp'] ) || '' === $_POST['wps_rma_hp']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	}
+}
+
+if ( ! function_exists( 'wps_rma_post_form_verify_turnstile' ) ) {
+	/**
+	 * Verifies the Cloudflare Turnstile token when configured.
+	 * Returns true when Turnstile is not configured (opt-in).
+	 *
+	 * @return bool
+	 */
+	function wps_rma_post_form_verify_turnstile() {
+		$secret = get_option( 'wps_rma_turnstile_secret_key', '' );
+		if ( empty( $secret ) ) {
+			return true;
+		}
+		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( '' === $token ) {
+			return false;
+		}
+		$ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$response = wp_remote_post(
+			'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+			array(
+				'timeout' => 10,
+				'body'    => array(
+					'secret'   => $secret,
+					'response' => $token,
+					'remoteip' => $ip,
+				),
+			)
+		);
+		if ( is_wp_error( $response ) ) {
+			return false;
+		}
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		return ! empty( $body['success'] );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_check_spam_post_form' ) ) {
+	/**
+	 * Run spam checks for a standard (non-AJAX) form POST.
+	 * Checks: spam protection enabled, honeypot, rate-limit, Turnstile.
+	 *
+	 * @param string $rate_key Unique suffix for the rate-limit transient key.
+	 * @return true|\WP_Error True on pass; WP_Error with human-readable message on failure.
+	 */
+	function wps_rma_check_spam_post_form( $rate_key = 'form' ) {
+		if ( 'on' !== get_option( 'wps_rma_spam_protection_enable', 'on' ) ) {
+			return true;
+		}
+		if ( ! wps_rma_post_form_honeypot_ok() ) {
+			return new WP_Error( 'honeypot', esc_html__( 'Spam detected. Please try again.', 'woo-refund-and-exchange-lite' ) );
+		}
+		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+		$key   = 'wps_rma_pf_rl_' . md5( $ip . '_' . $rate_key );
+		$limit = max( 1, (int) get_option( 'wps_rma_spam_rate_limit', 10 ) );
+		$count = (int) get_transient( $key );
+		if ( $count >= $limit ) {
+			return new WP_Error( 'rate_limit', esc_html__( 'Too many requests. Please wait before submitting again.', 'woo-refund-and-exchange-lite' ) );
+		}
+		set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+		if ( ! wps_rma_post_form_verify_turnstile() ) {
+			return new WP_Error( 'turnstile', esc_html__( 'Security challenge failed. Please complete the CAPTCHA.', 'woo-refund-and-exchange-lite' ) );
+		}
+		return true;
+	}
+}
+
+if ( ! function_exists( 'wps_rma_spam_form_fields_html' ) ) {
+	/**
+	 * Output the honeypot and optional Turnstile widget for a standard HTML form.
+	 * Call inside any <form> that needs spam protection.
+	 */
+	function wps_rma_spam_form_fields_html() {
+		if ( 'on' !== get_option( 'wps_rma_spam_protection_enable', 'on' ) ) {
+			return;
+		}
+		?>
+		<div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+			<label for="wps_rma_hp"><?php esc_html_e( 'Leave this field empty', 'woo-refund-and-exchange-lite' ); ?></label>
+			<input type="text" id="wps_rma_hp" name="wps_rma_hp" value="" tabindex="-1" autocomplete="off">
+		</div>
+		<?php
+		$ts_site_key = get_option( 'wps_rma_turnstile_site_key', '' );
+		if ( ! empty( $ts_site_key ) ) {
+			echo '<div class="cf-turnstile wps-rma-turnstile" data-sitekey="' . esc_attr( $ts_site_key ) . '"></div>';
+		}
+	}
+}
+
+if ( ! function_exists( 'wps_rma_save_guest_form_attachments' ) ) {
+	/**
+	 * Process uploaded files from a guest form and save them to order attachment meta.
+	 *
+	 * @param int    $order_id   WooCommerce order ID.
+	 * @param string $field_name The file input name attribute.
+	 * @return bool True if at least one file was saved.
+	 */
+	function wps_rma_save_guest_form_attachments( $order_id, $field_name = 'wps_rma_gr_files' ) {
+		if ( empty( $_FILES[ $field_name ]['tmp_name'] ) ) {
+			return false;
+		}
+
+		global $wp_filesystem;
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+		}
+		WP_Filesystem();
+
+		$directory = ABSPATH . 'wp-content/attachment';
+		if ( ! file_exists( $directory ) ) {
+			wp_mkdir_p( $directory, 0755, true );
+		}
+
+		$allowed_types = function_exists( 'wps_rma_allowed_attachment_extensions' ) ? wps_rma_allowed_attachment_extensions() : array( 'jpg', 'jpeg', 'png', 'mp4', 'webm' );
+		$saved_files   = array();
+		$count         = count( (array) $_FILES[ $field_name ]['tmp_name'] );
+
+		for ( $i = 0; $i < $count; $i++ ) {
+			$tmp  = isset( $_FILES[ $field_name ]['tmp_name'][ $i ] ) ? sanitize_text_field( wp_unslash( $_FILES[ $field_name ]['tmp_name'][ $i ] ) ) : '';
+			$name = isset( $_FILES[ $field_name ]['name'][ $i ] ) ? sanitize_file_name( $_FILES[ $field_name ]['name'][ $i ] ) : '';
+			if ( empty( $tmp ) || empty( $name ) ) {
+				continue;
+			}
+			$ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
+			if ( ! in_array( $ext, $allowed_types, true ) ) {
+				continue;
+			}
+			if ( function_exists( 'wps_rma_is_valid_attachment_file' ) && ! wps_rma_is_valid_attachment_file( $tmp, $name ) ) {
+				continue;
+			}
+			$file_name   = function_exists( 'wps_rma_generate_random_filename' ) ? wps_rma_generate_random_filename( $ext ) : wp_generate_password( 12, false ) . '.' . $ext;
+			$target_path = $directory . '/' . sanitize_file_name( $file_name );
+			if ( $wp_filesystem->move( $tmp, $target_path, true ) ) {
+				if ( function_exists( 'wps_rma_set_attachment_file_permissions' ) ) {
+					wps_rma_set_attachment_file_permissions( $target_path );
+				}
+				$saved_files[] = $file_name;
+			}
+		}
+
+		if ( empty( $saved_files ) ) {
+			return false;
+		}
+
+		$existing                   = wps_rma_get_meta_data( $order_id, 'wps_rma_return_attachment', true );
+		$date                       = gmdate( 'd-m-Y' );
+		$updated                    = is_array( $existing ) ? $existing : array();
+		$updated[ $date ]['files']  = $saved_files;
+		$updated[ $date ]['status'] = 'pending';
+		wps_rma_update_meta_data( $order_id, 'wps_rma_return_attachment', $updated );
+		return true;
 	}
 }

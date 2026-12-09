@@ -154,8 +154,22 @@ jQuery(function($){
 					type: 'POST',
 					data: data,
 					dataType :'json',	
-					success: function(response) 
+					success: function(response)
 					{
+						$('.wps_rma_return_notification').hide();
+						$('html, body').animate({
+							scrollTop: $('#wps_rma_return_request_container').offset().top
+						}, 800);
+
+						// Show error without redirecting (e.g. spam / rate-limit block).
+						if ( response && response.flag === false ) {
+							$('#wps_rma_return_alert').removeClass('woocommerce-message');
+							$('#wps_rma_return_alert').addClass('woocommerce-error');
+							$('#wps_rma_return_alert').show();
+							$('#wps_rma_return_alert').html( response.msg || '' );
+							return;
+						}
+
 						// Start redirect page countdown on refund request form
 						var timeleft = 10;
 						var downloadTimer = setInterval(function(){
@@ -165,15 +179,10 @@ jQuery(function($){
 							timeleft -= 1;
 						}, 1000);
 
-						// Start redirect page countdown on refund request form
 						$('#wps_rma_return_alert').removeClass('woocommerce-error');
 						$('#wps_rma_return_alert').addClass('woocommerce-message');
 						$('#wps_rma_return_alert' ).show();
 						$('#wps_rma_return_alert').html( response.msg + ' in ' + '<b><span id="countdownTimer"></span>' + ' seconds</b>' );
-						$('.wps_rma_return_notification').hide();
-						$('html, body').animate({
-							scrollTop: $('#wps_rma_return_request_container').offset().top
-						}, 800);
 
 						if(typeof response.auto_accept != 'undefined') {
 							if(response.auto_accept == true) {

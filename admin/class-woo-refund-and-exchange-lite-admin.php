@@ -643,7 +643,7 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 	 */
 	public function wrael_admin_save_tab_settings() {
 		global $wrael_wps_rma_obj;
-		if ( ( isset( $_POST['wps_rma_save_general_setting'] ) || isset( $_POST['wps_rma_save_refund_setting'] ) || isset( $_POST['wps_rma_save_text_setting'] ) || isset( $_POST['wps_rma_save_api_setting'] ) || isset( $_POST['wps_rma_save_eu_withdrawal_setting'] ) )
+		if ( ( isset( $_POST['wps_rma_save_general_setting'] ) || isset( $_POST['wps_rma_save_refund_setting'] ) || isset( $_POST['wps_rma_save_text_setting'] ) || isset( $_POST['wps_rma_save_api_setting'] ) || isset( $_POST['wps_rma_save_eu_withdrawal_setting'] ) || isset( $_POST['wps_rma_save_guest_return_setting'] ) )
 			&& ( ! empty( $_POST['wps_tabs_nonce'] )
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_tabs_nonce'] ) ), 'admin_save_data' ) )
 		) {
@@ -706,7 +706,14 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 					$wrael_wps_rma_obj->wps_rma_plug_admin_notice( $wps_rma_error_text, 'success' );
 				}
 			}
-			if ( isset( $_POST['wps_rma_return_from_time'] ) && isset( $_POST['wps_rma_return_to_time'] ) ) {
+			// #210: Ensure withdrawal window is at least 1 day — never silently becomes 0.
+		if ( isset( $_POST['wps_rma_save_eu_withdrawal_setting'] ) ) {
+			$window = (int) get_option( 'wps_rma_eu_withdrawal_window_days', 14 );
+			if ( $window < 1 ) {
+				update_option( 'wps_rma_eu_withdrawal_window_days', '14' );
+			}
+		}
+		if ( isset( $_POST['wps_rma_return_from_time'] ) && isset( $_POST['wps_rma_return_to_time'] ) ) {
 				update_option( 'wps_rma_time_duration_from', sanitize_text_field( wp_unslash( $_POST['wps_rma_return_from_time'] ) ) );
 				update_option( 'wps_rma_time_duration_to', sanitize_text_field( wp_unslash( $_POST['wps_rma_return_to_time'] ) ) );
 			}
@@ -1377,6 +1384,26 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 				'high'
 			);
 		}
+
+		// #204: Show delivery date meta box when EU withdrawal is enabled with delivery_date basis.
+		if ( 'on' === get_option( 'wps_rma_eu_withdrawal_enable' ) && 'delivery_date' === get_option( 'wps_rma_eu_withdrawal_date_basis', 'order_date' ) ) {
+			add_meta_box(
+				'wps_rma_delivery_date',
+				esc_html__( 'EU Withdrawal: Delivery Date', 'woo-refund-and-exchange-lite' ),
+				array( $this, 'wps_rma_delivery_date_metabox' ),
+				'shop_order',
+				'side',
+				'default'
+			);
+			add_meta_box(
+				'wps_rma_delivery_date',
+				esc_html__( 'EU Withdrawal: Delivery Date', 'woo-refund-and-exchange-lite' ),
+				array( $this, 'wps_rma_delivery_date_metabox_hpos' ),
+				$screen,
+				'side',
+				'default'
+			);
+		}
 	}
 	/**
 	 * This function is metabox template for order msg history.
@@ -1415,6 +1442,75 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 	public function wps_rma_order_return_hpos( $order ) {
 		global $post, $thepostid, $theorder;
 		include_once WOO_REFUND_AND_EXCHANGE_LITE_DIR_PATH . 'admin/partials/woo-refund-and-exchange-lite-return-meta.php';
+	}
+
+	/**
+	 * Render the EU Withdrawal delivery date meta box (legacy post editor).
+	 *
+	 * @param WP_Post $post The order post object.
+	 */
+	public function wps_rma_delivery_date_metabox( $post ) {
+		$order_id = $post->ID;
+		$this->wps_rma_render_delivery_date_metabox( $order_id );
+	}
+
+	/**
+	 * Render the EU Withdrawal delivery date meta box (HPOS order editor).
+	 *
+	 * @param WC_Order $order The order object.
+	 */
+	public function wps_rma_delivery_date_metabox_hpos( $order ) {
+		$order_id = $order->get_id();
+		$this->wps_rma_render_delivery_date_metabox( $order_id );
+	}
+
+	/**
+	 * Output the delivery date meta box HTML.
+	 *
+	 * @param int $order_id Order ID.
+	 */
+	private function wps_rma_render_delivery_date_metabox( $order_id ) {
+		$ts    = (int) wps_rma_get_meta_data( $order_id, 'wps_rma_delivery_date', true );
+		$value = $ts > 0 ? date( 'Y-m-d', $ts ) : '';
+		wp_nonce_field( 'wps_rma_delivery_date_save_' . $order_id, 'wps_rma_delivery_date_nonce' );
+		?>
+		<p>
+			<label for="wps_rma_delivery_date_field">
+				<?php esc_html_e( 'Delivery Date', 'woo-refund-and-exchange-lite' ); ?>
+			</label><br>
+			<input type="date" id="wps_rma_delivery_date_field" name="wps_rma_delivery_date_field"
+				value="<?php echo esc_attr( $value ); ?>" style="width:100%;">
+		</p>
+		<p style="color:#666;font-size:11px;">
+			<?php esc_html_e( 'Sets the start of the EU withdrawal window when "Delivery date" basis is selected.', 'woo-refund-and-exchange-lite' ); ?>
+		</p>
+		<?php
+	}
+
+	/**
+	 * Save the delivery date from the meta box.
+	 *
+	 * @param int $order_id Order ID (post save) or used directly (HPOS save).
+	 */
+	public function wps_rma_save_delivery_date( $order_id ) {
+		if ( ! isset( $_POST['wps_rma_delivery_date_nonce'] ) ) {
+			return;
+		}
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_rma_delivery_date_nonce'] ) ), 'wps_rma_delivery_date_save_' . $order_id ) ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_shop_orders' ) ) {
+			return;
+		}
+		if ( isset( $_POST['wps_rma_delivery_date_field'] ) && '' !== $_POST['wps_rma_delivery_date_field'] ) {
+			$date_str = sanitize_text_field( wp_unslash( $_POST['wps_rma_delivery_date_field'] ) );
+			$ts       = strtotime( $date_str );
+			if ( $ts > 0 ) {
+				wps_rma_update_meta_data( $order_id, 'wps_rma_delivery_date', $ts );
+			}
+		} else {
+			wps_rma_update_meta_data( $order_id, 'wps_rma_delivery_date', '' );
+		}
 	}
 
 	/**
@@ -2260,7 +2356,8 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 			'value'       => get_option( 'wps_rma_spam_rate_limit', '10' ),
 			'class'       => 'wrael-text-class',
 			'placeholder' => '10',
-			'description' => esc_html__( 'Block an IP address after this many form submissions in one hour. Default: 10.', 'woo-refund-and-exchange-lite' ),
+			'min'         => '1',
+			'description' => esc_html__( 'Block an IP address after this many form submissions in one hour. Minimum: 1. Default: 10.', 'woo-refund-and-exchange-lite' ),
 		);
 		$settings[] = array(
 			'title'       => esc_html__( 'Cloudflare Turnstile Site Key', 'woo-refund-and-exchange-lite' ),
@@ -2273,7 +2370,7 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 		);
 		$settings[] = array(
 			'title'       => esc_html__( 'Cloudflare Turnstile Secret Key', 'woo-refund-and-exchange-lite' ),
-			'type'        => 'text',
+			'type'        => 'password',
 			'id'          => 'wps_rma_turnstile_secret_key',
 			'value'       => get_option( 'wps_rma_turnstile_secret_key', '' ),
 			'class'       => 'wrael-text-class',
@@ -2824,10 +2921,46 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 				'description' => esc_html__( 'Email address that receives admin notifications for new withdrawal requests.', 'woo-refund-and-exchange-lite' ),
 			),
 			array(
-				'type'  => 'submit',
-				'id'    => 'wps_rma_save_eu_withdrawal_setting',
-				'class' => 'wps-btn wps-btn__filled wps-btn__xl',
-				'value' => esc_html__( 'Save Settings', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'submit',
+				'id'          => 'wps_rma_save_eu_withdrawal_setting',
+				'class'       => 'wps-btn wps-btn__filled wps-btn__xl',
+				'button_text' => esc_html__( 'Save Settings', 'woo-refund-and-exchange-lite' ),
+			),
+		);
+	}
+
+	// -------------------------------------------------------------------------
+	// WPS-8379: Guest Return settings
+	// -------------------------------------------------------------------------
+
+	/**
+	 * Build the Guest Return settings array for the settings tab.
+	 *
+	 * @param array $settings Existing settings (passed via filter, unused).
+	 * @return array
+	 */
+	public function wps_rma_guest_return_settings_array( $settings ) {
+		$pages        = get_pages();
+		$page_options = array( '' => esc_html__( 'Select a page', 'woo-refund-and-exchange-lite' ) );
+		foreach ( $pages as $page ) {
+			$page_options[ $page->ID ] = $page->post_title;
+		}
+
+		return array(
+			array(
+				'title'       => esc_html__( 'Guest Return Form Page', 'woo-refund-and-exchange-lite' ),
+				'type'        => 'select',
+				'id'          => 'wps_rma_guest_return_page_id',
+				'value'       => get_option( 'wps_rma_guest_return_page_id', '' ),
+				'class'       => 'mwr-select-class',
+				'options'     => $page_options,
+				'description' => esc_html__( 'The page where the [wps_rma_guest_return_form] shortcode is placed. Used to build the return link in emails.', 'woo-refund-and-exchange-lite' ),
+			),
+			array(
+				'type'        => 'submit',
+				'id'          => 'wps_rma_save_guest_return_setting',
+				'class'       => 'wps-btn wps-btn__filled wps-btn__xl',
+				'button_text' => esc_html__( 'Save Settings', 'woo-refund-and-exchange-lite' ),
 			),
 		);
 	}
