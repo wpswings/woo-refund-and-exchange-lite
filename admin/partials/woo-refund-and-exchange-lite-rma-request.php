@@ -156,6 +156,16 @@ $wps_sla_legend = array(
 	margin: 0;
 	flex: 1;
 }
+/* #218: the plugin admin CSS sets `select { padding: 10px 30px 10px 15px !important; }`,
+   which leaves ~14px of text space in a 34px control and clips "All Statuses".
+   Override it with a more specific !important rule and an explicit line-height. */
+.wps-rma-req-card .wps-rma-req-filters select {
+	height: 34px !important;
+	min-height: 34px !important;
+	line-height: 32px !important;
+	padding: 0 28px 0 10px !important;
+	vertical-align: middle;
+}
 .wps-rma-req-filters select {
 	height: 34px;
 	padding: 2px 6px;

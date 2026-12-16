@@ -100,7 +100,9 @@ class Woo_Refund_And_Exchange_Lite_Public {
 		if ( empty( $site_key ) ) {
 			return;
 		}
-		if ( function_exists( 'wps_rma_css_and_js_load_page' ) && wps_rma_css_and_js_load_page() ) {
+		// #235: Also load on the EU Withdrawal and Guest Return pages.
+		$form_page_ids = array_filter( array( get_option( 'wps_rma_eu_withdrawal_page_id' ), get_option( 'wps_rma_guest_return_page_id' ) ) );
+		if ( ( function_exists( 'wps_rma_css_and_js_load_page' ) && wps_rma_css_and_js_load_page() ) || ( ! empty( $form_page_ids ) && is_page( $form_page_ids ) ) ) {
 			wp_enqueue_script(
 				'wps-rma-turnstile',
 				'https://challenges.cloudflare.com/turnstile/v0/api.js',
@@ -413,10 +415,10 @@ class Woo_Refund_And_Exchange_Lite_Public {
 				$get_specific_setting = array();
 				$get_setting          = get_option( 'policies_setting_option', array() );
 				$order_statuses_policy = array_filter( isset( $get_setting['wps_rma_setting'] ) ? $get_setting['wps_rma_setting'] : array(), function ($item) {
-					return 'refund' === $item['row_functionality'] && in_array($item['row_policy'], ['wps_rma_order_status']);
+					return 'refund' === ( isset( $item['row_functionality'] ) ? $item['row_functionality'] : 'refund' ) && isset( $item['row_policy'] ) && in_array($item['row_policy'], ['wps_rma_order_status']); // #231.
 				});
 				$order_max_date_policy = array_filter( isset( $get_setting['wps_rma_setting'] ) ? $get_setting['wps_rma_setting'] : array(), function ($item) {
-					return  'refund' === $item['row_functionality'] && in_array($item['row_policy'], ['wps_rma_maximum_days']);
+					return  'refund' === ( isset( $item['row_functionality'] ) ? $item['row_functionality'] : 'refund' ) && isset( $item['row_policy'] ) && in_array($item['row_policy'], ['wps_rma_maximum_days']); // #231.
 				});
 				$order_statuses_policy = array_values($order_statuses_policy);
 				$order_max_date_policy = array_values($order_max_date_policy);

@@ -5,7 +5,7 @@ Tags: refund, exchange, wallet, RMA, woocommerce cancel order
 Requires at least: 6.7
 Tested up to: 7.1
 WC requires at least: 6.5
-WC tested up to: 11.2.2
+WC tested up to: 11.3.1
 Stable tag: 4.7.0
 Requires PHP: 7.4
 License: GPLv3 or later 

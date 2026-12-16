@@ -647,7 +647,8 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 			&& ( ! empty( $_POST['wps_tabs_nonce'] )
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_tabs_nonce'] ) ), 'admin_save_data' ) )
 		) {
-			$wps_rma_gen_flag = false;
+			$wps_rma_gen_flag       = false;
+			$wrael_genaral_settings = array();
 			if ( isset( $_POST['wps_rma_save_general_setting'] ) ) {
 				$wrael_genaral_settings =
 				// The general tab settings.
@@ -668,6 +669,13 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 				$wrael_genaral_settings =
 				// The EU Withdrawal tab settings.
 				apply_filters( 'wps_rma_eu_withdrawal_settings_array', array() );
+			} elseif ( isset( $_POST['wps_rma_save_guest_return_setting'] ) ) {
+				$wrael_genaral_settings =
+				// The Guest Returns tab settings (#232).
+				apply_filters( 'wps_rma_guest_return_settings_array', array() );
+			}
+			if ( ! is_array( $wrael_genaral_settings ) ) {
+				$wrael_genaral_settings = array();
 			}
 			$wrael_button_index = array_search( 'submit', array_column( $wrael_genaral_settings, 'type' ), true );
 			if ( isset( $wrael_button_index ) && ( null == $wrael_button_index || '' == $wrael_button_index ) ) {
@@ -1387,18 +1395,11 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 
 		// #204: Show delivery date meta box when EU withdrawal is enabled with delivery_date basis.
 		if ( 'on' === get_option( 'wps_rma_eu_withdrawal_enable' ) && 'delivery_date' === get_option( 'wps_rma_eu_withdrawal_date_basis', 'order_date' ) ) {
+			// #233: Register once for the active order screen (HPOS or posts); the callback handles both.
 			add_meta_box(
 				'wps_rma_delivery_date',
 				esc_html__( 'EU Withdrawal: Delivery Date', 'woo-refund-and-exchange-lite' ),
 				array( $this, 'wps_rma_delivery_date_metabox' ),
-				'shop_order',
-				'side',
-				'default'
-			);
-			add_meta_box(
-				'wps_rma_delivery_date',
-				esc_html__( 'EU Withdrawal: Delivery Date', 'woo-refund-and-exchange-lite' ),
-				array( $this, 'wps_rma_delivery_date_metabox_hpos' ),
 				$screen,
 				'side',
 				'default'
@@ -1445,12 +1446,15 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 	}
 
 	/**
-	 * Render the EU Withdrawal delivery date meta box (legacy post editor).
+	 * Render the EU Withdrawal delivery date meta box (posts or HPOS order editor).
 	 *
-	 * @param WP_Post $post The order post object.
+	 * @param WP_Post|WC_Order $post_or_order The order post object (posts storage) or order object (HPOS).
 	 */
-	public function wps_rma_delivery_date_metabox( $post ) {
-		$order_id = $post->ID;
+	public function wps_rma_delivery_date_metabox( $post_or_order ) {
+		$order_id = $post_or_order instanceof WC_Order ? $post_or_order->get_id() : ( $post_or_order instanceof WP_Post ? $post_or_order->ID : 0 );
+		if ( ! $order_id ) {
+			return;
+		}
 		$this->wps_rma_render_delivery_date_metabox( $order_id );
 	}
 
@@ -1493,6 +1497,11 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 	 * @param int $order_id Order ID (post save) or used directly (HPOS save).
 	 */
 	public function wps_rma_save_delivery_date( $order_id ) {
+		// #234: Save once per request; saving the order must not re-enter this handler.
+		static $saved = array();
+		if ( isset( $saved[ $order_id ] ) ) {
+			return;
+		}
 		if ( ! isset( $_POST['wps_rma_delivery_date_nonce'] ) ) {
 			return;
 		}
@@ -1502,6 +1511,7 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
 			return;
 		}
+		$saved[ $order_id ] = true;
 		if ( isset( $_POST['wps_rma_delivery_date_field'] ) && '' !== $_POST['wps_rma_delivery_date_field'] ) {
 			$date_str = sanitize_text_field( wp_unslash( $_POST['wps_rma_delivery_date_field'] ) );
 			$ts       = strtotime( $date_str );
@@ -1842,6 +1852,10 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 					if ( isset( $setting_value['row_policy'] ) && 'wps_rma_order_status' === $setting_value['row_policy'] && empty( $setting_value['row_statuses'] ) ) {
 						unset( $value[ $setting_index ] );
 					}
+				}
+				// #231: Default an unselected Refund/Exchange or InCase dropdown and drop incomplete rules.
+				if ( function_exists( 'wps_rma_normalize_policies_setting' ) ) {
+					$value = wps_rma_normalize_policies_setting( $value );
 				}
 				// Policies Setting Saving.
 				$value = apply_filters( 'wps_rma_policies_setting', $value );
@@ -2877,7 +2891,7 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 				'placeholder' => '',
 				'options'     => array(
 					'order_date'    => esc_html__( 'Order date', 'woo-refund-and-exchange-lite' ),
-					'delivery_date' => esc_html__( 'Delivery date (requires _wps_rma_delivery_date order meta)', 'woo-refund-and-exchange-lite' ),
+					'delivery_date' => esc_html__( 'Delivery date (date the order is marked Completed, or the date set on the order page)', 'woo-refund-and-exchange-lite' ),
 				),
 				'description' => esc_html__( 'Start the withdrawal window from the order date or delivery date.', 'woo-refund-and-exchange-lite' ),
 			),

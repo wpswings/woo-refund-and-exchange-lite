@@ -103,6 +103,13 @@ $wps_rma_condition2_visible_policies = array(
 		$count = 1;
 		if ( isset( $rma_policies_setting['wps_rma_setting'] ) ) {
 			foreach ( $rma_policies_setting['wps_rma_setting'] as $key => $value ) {
+				// #231: Guard against rules saved without the Refund/Exchange or InCase dropdown.
+				if ( ! is_array( $value ) ) {
+					continue;
+				}
+				$value['row_functionality']    = ! empty( $value['row_functionality'] ) ? $value['row_functionality'] : 'refund';
+				$value['incase_functionality'] = ! empty( $value['incase_functionality'] ) ? $value['incase_functionality'] : 'incase';
+				$value['row_policy']           = isset( $value['row_policy'] ) ? $value['row_policy'] : '';
 				if ( ! wps_rma_pro_active() ) {
 					if ( 'refund' !== $value['row_functionality'] ) {
 						continue;
