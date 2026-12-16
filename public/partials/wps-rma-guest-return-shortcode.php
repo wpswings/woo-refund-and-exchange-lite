@@ -57,7 +57,11 @@ if (
 			// #199: case-insensitive email comparison.
 			$wps_gr_error = esc_html__( 'The email address does not match the billing email for this order.', 'woo-refund-and-exchange-lite' );
 		} else {
-			$wps_gr_eligible = function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes';
+			// #214: The pending-request check must run BEFORE the policy / order-status rules,
+			// otherwise "Refund request can not make on this order." wins.
+			$wps_gr_eligible = ( function_exists( 'wps_rma_order_has_pending_refund_request' ) && wps_rma_order_has_pending_refund_request( $wps_gr_order ) )
+				? esc_html__( 'A return request for this order is already in progress.', 'woo-refund-and-exchange-lite' )
+				: ( function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes' );
 			if ( 'yes' !== $wps_gr_eligible ) {
 				$wps_gr_error = esc_html( $wps_gr_eligible );
 			} else {
@@ -105,7 +109,10 @@ if (
 			$wps_gr_error = esc_html__( 'Order not found.', 'woo-refund-and-exchange-lite' );
 			$wps_gr_step  = 1;
 		} else {
-			$wps_gr_eligible = function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes';
+			// #214: Block a second guest submission while a request is pending (runs before policy rules).
+			$wps_gr_eligible = ( function_exists( 'wps_rma_order_has_pending_refund_request' ) && wps_rma_order_has_pending_refund_request( $wps_gr_order ) )
+				? esc_html__( 'A return request for this order is already in progress.', 'woo-refund-and-exchange-lite' )
+				: ( function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes' );
 			if ( 'yes' !== $wps_gr_eligible ) {
 				$wps_gr_error = esc_html( $wps_gr_eligible );
 				$wps_gr_step  = 1;
@@ -120,7 +127,8 @@ if (
 				$coupon_discount     = get_option( 'wps_rma_refund_deduct_coupon', 'no' );
 
 				foreach ( $wps_gr_order->get_items() as $item_id => $item ) {
-					if ( ! isset( $wps_gr_raw_items[ $item_id ] ) ) {
+					// The qty field is always posted, so only the checkbox tells us the item was selected.
+					if ( empty( $wps_gr_raw_items[ $item_id ]['checked'] ) ) {
 						continue; // Item was unchecked by the customer.
 					}
 					$raw_qty = absint( $wps_gr_raw_items[ $item_id ]['qty'] ?? $item->get_quantity() );
@@ -163,16 +171,24 @@ if (
 						$wps_gr_step  = 3;
 					} else {
 
+					// #215: Guests can only be refunded manually (wallet needs an account), same key as the logged-in form.
+					$wps_gr_refund_method = 'manual_method';
+
 					$wps_gr_return_data = array(
-						'products' => $wps_gr_products,
-						'subject'  => $wps_gr_subject,
-						'reason'   => $wps_gr_reason,
+						'products'      => $wps_gr_products,
+						'subject'       => $wps_gr_subject,
+						'reason'        => $wps_gr_reason,
+						'refund_method' => $wps_gr_refund_method,
 					);
 
 					$wps_gr_return_data = apply_filters( 'wps_rma_guest_return_request_data', $wps_gr_return_data, $wps_gr_post_oid );
 
 					if ( function_exists( 'wps_rma_save_return_request_callback' ) ) {
-						$wps_gr_response = wps_rma_save_return_request_callback( $wps_gr_post_oid, '', $wps_gr_return_data );
+						// #215: Save bank details exactly like the logged-in AJAX handler (wps_rma_save_return_request()).
+						if ( 'on' === get_option( 'wps_rma_refund_manually_de', false ) && ! empty( $_POST['wps_rma_gr_bank_details'] ) ) {
+							wps_rma_update_meta_data( $wps_gr_post_oid, 'wps_rma_bank_details', sanitize_text_field( wp_unslash( $_POST['wps_rma_gr_bank_details'] ) ) );
+						}
+						$wps_gr_response = wps_rma_save_return_request_callback( $wps_gr_post_oid, $wps_gr_refund_method, $wps_gr_return_data );
 
 						if ( ! empty( $wps_gr_response['flag'] ) ) {
 							// Invalidate the one-time token.
@@ -215,7 +231,11 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 		$wps_gr_error = esc_html__( 'Your return link has expired or is invalid. Please request a new one below.', 'woo-refund-and-exchange-lite' );
 	} else {
 		$wps_gr_order = wc_get_order( $wps_gr_token_data['order_id'] );
-		if ( $wps_gr_order instanceof WC_Order ) {
+		if ( $wps_gr_order instanceof WC_Order && function_exists( 'wps_rma_order_has_pending_refund_request' ) && wps_rma_order_has_pending_refund_request( $wps_gr_order ) ) {
+			// #214: A request was already submitted for this order (e.g. link reused).
+			$wps_gr_error = esc_html__( 'A return request for this order is already in progress.', 'woo-refund-and-exchange-lite' );
+			$wps_gr_order = null;
+		} elseif ( $wps_gr_order instanceof WC_Order ) {
 			$wps_gr_step = 3;
 		} else {
 			$wps_gr_error = esc_html__( 'Order not found.', 'woo-refund-and-exchange-lite' );
@@ -226,6 +246,49 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 // phpcs:enable
 ?>
 
+<style>
+/* #216: Guest return form controls — match Storefront-style text inputs (flat grey field, inset shadow). */
+.wps-rma-guest-return-wrap .wps-rma-gr-input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.618em;
+	font: inherit;
+	font-weight: 400;
+	line-height: 1.618;
+	color: #43454b;
+	background-color: #f2f2f2;
+	border: 0;
+	border-radius: 0;
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.125);
+	outline: 0;
+}
+.wps-rma-guest-return-wrap .wps-rma-gr-input:focus {
+	background-color: #ededed;
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+.wps-rma-guest-return-wrap select.wps-rma-gr-select {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	height: auto;
+	padding-right: 2.5em;
+	cursor: pointer;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2343454b' d='M1.4 0 6 4.6 10.6 0 12 1.4l-6 6-6-6z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.9em center;
+	background-size: 12px 8px;
+}
+.wps-rma-guest-return-wrap select.wps-rma-gr-select::-ms-expand {
+	display: none;
+}
+.wps-rma-guest-return-wrap .wps-rma-gr-field {
+	margin-bottom: 1.2em;
+}
+.wps-rma-guest-return-wrap #wps_rma_gr_bank_details {
+	max-width: 600px;
+}
+</style>
 <div class="wps-rma-guest-return-wrap">
 	<?php /* #216: removed duplicate h2 heading — the page title already provides this */ ?>
 
@@ -299,6 +362,35 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 			</table>
 
 			<?php
+			// #215: Refund method — mirrors the logged-in form (Pro "Enable Refund Method Options For Users").
+			// Wallet refunds need a customer account, so a guest can only be refunded manually.
+			$wps_gr_choose_method = function_exists( 'wps_rma_pro_active' ) && wps_rma_pro_active()
+				&& function_exists( 'wps_rma_is_wallet_enable' ) && wps_rma_is_wallet_enable()
+				&& function_exists( 'wps_rma_is_choose_method_enable' ) && wps_rma_is_choose_method_enable();
+			if ( $wps_gr_choose_method ) :
+				?>
+			<div class="wps-rma-gr-field wps_wrma_refund_method_div">
+				<label><strong><?php esc_html_e( 'Select Amount Refund Method', 'woo-refund-and-exchange-lite' ); ?></strong> <span style="color:red;">*</span></label>
+				<div class="wps_wrma_refund_method-wrap">
+					<input type="radio" id="wps_rma_gr_refund_method_manual" name="wps_rma_gr_refund_method" value="manual_method" checked>
+					<label for="wps_rma_gr_refund_method_manual"><?php esc_html_e( 'Refund through Manual Method', 'woo-refund-and-exchange-lite' ); ?></label>
+				</div>
+				<small><?php esc_html_e( 'Refunds to a wallet are only available to customers with an account.', 'woo-refund-and-exchange-lite' ); ?></small>
+			</div>
+				<?php
+			endif;
+
+			// #215: Bank details for manual refund — same setting as the logged-in form.
+			if ( 'on' === get_option( 'wps_rma_refund_manually_de', false ) ) :
+				$wps_gr_bank_value = isset( $_POST['wps_rma_gr_bank_details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wps_rma_gr_bank_details'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				?>
+			<p class="wps-rma-gr-field" id="wps_rma_gr_bank_details_wrap">
+				<label for="wps_rma_gr_bank_details"><strong><?php esc_html_e( 'Bank Account Details', 'woo-refund-and-exchange-lite' ); ?></strong></label><br>
+				<textarea name="wps_rma_gr_bank_details" id="wps_rma_gr_bank_details" class="wps-rma-gr-input" rows="4" maxlength="1000" placeholder="<?php esc_attr_e( 'Please Enter the bank details for manual refund', 'woo-refund-and-exchange-lite' ); ?>"><?php echo esc_textarea( $wps_gr_bank_value ); ?></textarea>
+			</p>
+				<?php
+			endif;
+
 			$wps_gr_reasons = get_option( 'wps_rma_refund_reasons', '' );
 			$wps_gr_reasons = array_filter( array_map( 'trim', explode( ',', $wps_gr_reasons ) ) );
 			if ( ! empty( $wps_gr_reasons ) ) :
@@ -308,8 +400,8 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 					<strong><?php esc_html_e( 'Reason for Return', 'woo-refund-and-exchange-lite' ); ?></strong>
 					<span style="color:red;">*</span>
 				</label><br>
-				<?php /* #216: use woocommerce-select class so themes style the dropdown consistently */ ?>
-				<select name="wps_rma_gr_subject" id="wps_rma_gr_subject" class="woocommerce-select" style="width:100%;max-width:400px;">
+				<?php /* #216: styled by the .wps-rma-gr-select rule above so it matches the theme text inputs */ ?>
+				<select name="wps_rma_gr_subject" id="wps_rma_gr_subject" class="woocommerce-select wps-rma-gr-input wps-rma-gr-select" style="width:100%;max-width:400px;">
 					<?php foreach ( $wps_gr_reasons as $wps_gr_reason_opt ) : ?>
 						<option value="<?php echo esc_attr( $wps_gr_reason_opt ); ?>"><?php echo esc_html( $wps_gr_reason_opt ); ?></option>
 					<?php endforeach; ?>
@@ -324,7 +416,7 @@ if ( 1 === $wps_gr_step && isset( $_GET['wps_rma_guest_token'] ) ) {
 					<strong><?php esc_html_e( 'Description', 'woo-refund-and-exchange-lite' ); ?></strong>
 					<?php if ( empty( $wps_gr_reasons ) ) : ?><span style="color:red;">*</span><?php endif; ?>
 				</label><br>
-				<textarea name="wps_rma_gr_reason" id="wps_rma_gr_reason" rows="4" class="woocommerce-input-wrapper" style="width:100%;max-width:600px;" maxlength="10000"></textarea>
+				<textarea name="wps_rma_gr_reason" id="wps_rma_gr_reason" rows="4" class="woocommerce-input-wrapper wps-rma-gr-input" style="width:100%;max-width:600px;" maxlength="10000"></textarea>
 			</p>
 			<?php endif; ?>
 

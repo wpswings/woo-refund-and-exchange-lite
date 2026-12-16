@@ -98,7 +98,7 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 			$get_specific_setting = array_filter(
 				isset( $get_setting['wps_rma_setting'] ) ? $get_setting['wps_rma_setting'] : array(),
 				function ( $item ) use ( $func ) {
-					return $item['row_functionality'] == $func;
+					return ( isset( $item['row_functionality'] ) ? $item['row_functionality'] : 'refund' ) == $func; // #231.
 				}
 			);
 			$get_specific_setting = array_values( $get_specific_setting );
@@ -201,10 +201,11 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 			foreach ( $products as $date => $product ) {
 				if ( 'complete' === $product['status'] ) {
 					$show_button = esc_html__( 'Your refund request has already been accepted.', 'woo-refund-and-exchange-lite' );
-				} elseif ( 'pending' === $product['status'] ) {
-					// #214: Clearer message when a request is already pending.
-					$show_button = esc_html__( 'You already have a pending return request for this order. Please wait for the store to review it before submitting another.', 'woo-refund-and-exchange-lite' );
 				}
+				// #237: A pending request must NOT hide the Refund button / block the form —
+				// logged-in customers, shop managers and REST can view/update it (pre-filled).
+				// The guest-return lookup checks pending requests separately (#214), see
+				// wps_rma_order_has_pending_refund_request().
 			}
 		}
 		if ( 'on' === get_option( 'wps_rma_return_time_policy' ) ) {
@@ -215,6 +216,33 @@ if ( ! function_exists( 'wps_rma_show_buttons' ) ) {
 			}
 		}
 		return apply_filters( 'wps_rma_policies_functionality_extend', $show_button, $func, $order, $get_specific_setting );
+	}
+}
+
+if ( ! function_exists( 'wps_rma_order_has_pending_refund_request' ) ) {
+	/**
+	 * Whether the order already has a pending (not yet accepted/cancelled) return request.
+	 *
+	 * Used by the guest-return flow (#214) so that it can show a clear
+	 * "already in progress" message before any policy/order-status rule runs.
+	 *
+	 * @param WC_Order|int $order Order object or ID.
+	 * @return bool
+	 */
+	function wps_rma_order_has_pending_refund_request( $order ) {
+		$order_id = $order instanceof WC_Order ? $order->get_id() : absint( $order );
+		if ( ! $order_id ) {
+			return false;
+		}
+		$products = wps_rma_get_meta_data( $order_id, 'wps_rma_return_product', true );
+		if ( ! empty( $products ) && is_array( $products ) ) {
+			foreach ( $products as $product ) {
+				if ( is_array( $product ) && isset( $product['status'] ) && 'pending' === $product['status'] ) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 }
 
@@ -1145,6 +1173,15 @@ if ( ! function_exists( 'wps_rma_spam_form_fields_html' ) ) {
 		<?php
 		$ts_site_key = get_option( 'wps_rma_turnstile_site_key', '' );
 		if ( ! empty( $ts_site_key ) ) {
+			// #235: These forms live on pages outside the default asset list, so load the
+			// Turnstile API wherever the widget is printed (output in the footer).
+			wp_enqueue_script(
+				'wps-rma-turnstile',
+				'https://challenges.cloudflare.com/turnstile/v0/api.js',
+				array(),
+				null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+				true
+			);
 			echo '<div class="cf-turnstile wps-rma-turnstile" data-sitekey="' . esc_attr( $ts_site_key ) . '"></div>';
 		}
 	}
@@ -1213,4 +1250,39 @@ if ( ! function_exists( 'wps_rma_save_guest_form_attachments' ) ) {
 		wps_rma_update_meta_data( $order_id, 'wps_rma_return_attachment', $updated );
 		return true;
 	}
+}
+
+if ( ! function_exists( 'wps_rma_normalize_policies_setting' ) ) {
+	/**
+	 * Normalize the saved policy rules (#231).
+	 *
+	 * A rule saved without the "Refund / Exchange" or "InCase" dropdown value caused
+	 * "Undefined array key row_functionality" warnings on the Order Received / View Order
+	 * pages and on the admin Policies page. Missing values default to "refund" / "incase",
+	 * and incomplete rules (no policy chosen) are ignored.
+	 *
+	 * Hooked to `option_policies_setting_option` so every reader (Lite and Pro) gets clean data.
+	 *
+	 * @param mixed $setting Saved option value.
+	 * @return mixed
+	 */
+	function wps_rma_normalize_policies_setting( $setting ) {
+		if ( ! is_array( $setting ) || ! isset( $setting['wps_rma_setting'] ) || ! is_array( $setting['wps_rma_setting'] ) ) {
+			return $setting;
+		}
+		foreach ( $setting['wps_rma_setting'] as $index => $rule ) {
+			if ( ! is_array( $rule ) || empty( $rule['row_policy'] ) ) {
+				unset( $setting['wps_rma_setting'][ $index ] );
+				continue;
+			}
+			if ( empty( $rule['row_functionality'] ) ) {
+				$setting['wps_rma_setting'][ $index ]['row_functionality'] = 'refund';
+			}
+			if ( empty( $rule['incase_functionality'] ) ) {
+				$setting['wps_rma_setting'][ $index ]['incase_functionality'] = 'incase';
+			}
+		}
+		return $setting;
+	}
+	add_filter( 'option_policies_setting_option', 'wps_rma_normalize_policies_setting' );
 }

@@ -219,8 +219,9 @@ class Woo_Refund_And_Exchange_Lite {
 		$this->loader->add_action( 'add_meta_boxes', $wrael_plugin_admin, 'wps_wrma_add_metaboxes' );
 
 		// #204: Save EU withdrawal delivery date from meta box.
+		// #234: woocommerce_process_shop_order_meta fires for both HPOS and posts order screens; hooking
+		// woocommerce_update_order as well made the meta save re-trigger itself endlessly on HPOS.
 		$this->loader->add_action( 'woocommerce_process_shop_order_meta', $wrael_plugin_admin, 'wps_rma_save_delivery_date', 10, 1 );
-		$this->loader->add_action( 'woocommerce_update_order', $wrael_plugin_admin, 'wps_rma_save_delivery_date', 10, 1 );
 
 		// Bulk approve/reject on the RMA request list table.
 		$this->loader->add_filter( 'wps_rma_lite_request_bulk_option', $wrael_plugin_admin, 'wps_rma_lite_request_bulk_option' );
@@ -391,6 +392,8 @@ class Woo_Refund_And_Exchange_Lite {
 
 		// WPS-8379: Guest return magic-link email.
 		$this->loader->add_action( 'wps_rma_guest_return_send_link', $wrael_plugin_common, 'wps_rma_guest_return_send_link', 10, 2 );
+		// #204: Record the EU withdrawal delivery date when an order is marked Completed (a manual date is kept).
+		$this->loader->add_action( 'woocommerce_order_status_completed', $wrael_plugin_common, 'wps_rma_record_delivery_date_on_complete', 10, 2 );
 	}
 
 	/**

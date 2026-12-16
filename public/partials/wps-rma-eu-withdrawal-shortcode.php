@@ -54,6 +54,11 @@ if ( 2 === $step && isset( $_POST['wps_rma_ew_nonce'] ) && wp_verify_nonce( sani
 			$step = 1;
 			$order = null;
 		}
+	} elseif ( ! empty( wps_rma_get_meta_data( $order->get_id(), 'wps_rma_eu_withdrawal_log', true ) ) ) {
+		// #200: Block a second withdrawal for the same order with a clear message.
+		$error_message = esc_html__( 'A withdrawal has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
+		$step          = 1;
+		$order         = null;
 	} elseif ( empty( $selected_items ) && isset( $_POST['wps_rma_ew_items_shown'] ) ) {
 		// #198: only require items when the item table was shown in the previous render.
 		$error_message = esc_html__( 'Please select at least one item to withdraw.', 'woo-refund-and-exchange-lite' );
@@ -116,13 +121,11 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 
 	// #200: Prevent duplicate withdrawal submissions.
 	if ( $valid && ! empty( wps_rma_get_meta_data( $order_id, 'wps_rma_eu_withdrawal_log', true ) ) ) {
-		$error_message = esc_html__( 'A withdrawal request has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
+		$error_message = esc_html__( 'A withdrawal has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
 		$step = 1;
 		$order = null;
 		$valid = false;
-	}
-
-	if ( $valid && wps_rma_eu_withdrawal_in_window( $order ) && wps_rma_eu_withdrawal_eu_check( $order ) ) {
+	} elseif ( $valid && wps_rma_eu_withdrawal_in_window( $order ) && wps_rma_eu_withdrawal_eu_check( $order ) ) {
 		$log_entry = array(
 			'timestamp'     => current_time( 'timestamp' ), // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 			'items'         => $selected_items,

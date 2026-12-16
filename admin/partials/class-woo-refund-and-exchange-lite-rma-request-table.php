@@ -136,7 +136,10 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 	 * @return string One of: 'on_track','warning','overdue','approved','accepted','none'
 	 */
 	public function wps_rma_compute_sla_label( $item ) {
-		$request_status = strtolower( trim( $item['wps_rma_request_status'] ) );
+		// #236: Use the raw (untranslated) status key so non-English sites work.
+		$request_status = isset( $item['wps_rma_request_status_key'] )
+			? $item['wps_rma_request_status_key']
+			: self::wps_rma_status_key( isset( $item['wps_rma_request_status'] ) ? $item['wps_rma_request_status'] : '' );
 
 		if ( 'complete' === $request_status ) {
 			return 'approved';
@@ -231,6 +234,35 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" class="button button-small">'
 			. esc_html__( 'View Order', 'woo-refund-and-exchange-lite' )
 			. '</a>';
+	}
+
+	/**
+	 * Normalize a stored request status to a raw, untranslated key (#236).
+	 *
+	 * Refund and exchange requests store "cancel"; the filter uses "cancelled".
+	 *
+	 * @param string $status Stored status.
+	 * @return string
+	 */
+	public static function wps_rma_status_key( $status ) {
+		$status = strtolower( trim( (string) $status ) );
+		if ( 'cancel' === $status ) {
+			$status = 'cancelled';
+		}
+		return $status;
+	}
+
+	/**
+	 * Human-readable label for a raw status key (#236).
+	 *
+	 * @param string $status_key Raw status key from wps_rma_status_key().
+	 * @return string
+	 */
+	public static function wps_rma_status_label( $status_key ) {
+		if ( 'cancelled' === $status_key ) {
+			return esc_html__( 'Cancelled', 'woo-refund-and-exchange-lite' );
+		}
+		return ucfirst( $status_key );
 	}
 
 	// -------------------------------------------------------------------------
@@ -335,7 +367,9 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 				array_filter(
 					$rows,
 					function ( $row ) use ( $status_filter ) {
-						return strtolower( $row['wps_rma_request_status'] ) === $status_filter;
+						// #236: Compare raw status keys (refund + exchange + cancellation), never translated labels.
+						$row_key = isset( $row['wps_rma_request_status_key'] ) ? $row['wps_rma_request_status_key'] : self::wps_rma_status_key( $row['wps_rma_request_status'] );
+						return $row_key === self::wps_rma_status_key( $status_filter );
 					}
 				)
 			);
@@ -389,32 +423,6 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		if ( '' !== $search ) {
 			$is_pro = function_exists( 'wps_rma_pro_active' ) && wps_rma_pro_active();
 
-			// Email search: only when '@' is present and sanitize_email produces a non-empty result.
-			if ( false !== strpos( $search, '@' ) ) {
-				$sanitized_email = sanitize_email( $search );
-				if ( '' === $sanitized_email ) {
-					// Invalid/partial email (e.g. "@gmail.com") → no results.
-					return array();
-				}
-				$email_orders = wc_get_orders(
-					array(
-						'billing_email' => $sanitized_email,
-						'limit'         => -1,
-						'return'        => 'ids',
-					)
-				);
-				$result = array();
-				foreach ( $email_orders as $oid ) {
-					$ret_data    = wps_rma_get_meta_data( $oid, 'wps_rma_return_product', true );
-					$exch_data   = $is_pro ? wps_rma_get_meta_data( $oid, 'wps_wrma_exchange_product', true ) : array();
-					$cancel_data = $is_pro ? wps_rma_get_meta_data( $oid, 'wps_rma_cancel_req_date', true ) : '';
-					if ( ! empty( $ret_data ) || ! empty( $exch_data ) || ! empty( $cancel_data ) ) {
-						$result[] = (int) $oid;
-					}
-				}
-				return $result;
-			}
-
 			// Numeric: search by order ID.
 			if ( ctype_digit( $search ) ) {
 				$order_id    = absint( $search );
@@ -427,8 +435,10 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 					: array();
 			}
 
-			// Non-numeric, non-email (e.g. partial text like "john") → no results.
-			return array();
+			// #207: Anything else is matched against the billing email with LIKE, so a full
+			// address, part of it ("bulk5") or a domain ("example.test" / "@example.test")
+			// all work. Only orders that actually have a request are returned.
+			return $this->wps_rma_search_order_ids_by_email( $search, $is_pro );
 		}
 
 		// --- date / type filter ---
@@ -501,6 +511,66 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 	}
 
 	/**
+	 * Find order IDs with an RMA request whose billing email contains the search term (#207).
+	 *
+	 * Works for both HPOS (wc_orders.billing_email) and legacy post storage (_billing_email meta).
+	 *
+	 * @param string $search Search term (full or partial email, or domain).
+	 * @param bool   $is_pro Whether the Pro add-on is active.
+	 * @return array
+	 */
+	private function wps_rma_search_order_ids_by_email( $search, $is_pro ) {
+		global $wpdb;
+
+		$search = trim( $search );
+		if ( '' === $search ) {
+			return array();
+		}
+
+		$like = '%' . $wpdb->esc_like( $search ) . '%';
+
+		$meta_keys = $this->wps_get_query_keys( null );
+		if ( $is_pro ) {
+			$meta_keys[] = 'wps_wrma_exchange_product';
+		}
+		$meta_keys    = array_values( array_unique( $meta_keys ) );
+		$placeholders = implode( ', ', array_fill( 0, count( $meta_keys ), '%s' ) );
+
+		$hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' )
+			&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+
+		if ( $hpos ) {
+			// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT o.id FROM {$wpdb->prefix}wc_orders AS o
+					INNER JOIN {$wpdb->prefix}wc_orders_meta AS om ON o.id = om.order_id
+					WHERE o.billing_email LIKE %s
+					AND om.meta_key IN ( {$placeholders} )
+					ORDER BY o.id DESC",
+					array_merge( array( $like ), $meta_keys )
+				)
+			);
+		} else {
+			$ids = $wpdb->get_col(
+				$wpdb->prepare(
+					"SELECT DISTINCT p.ID FROM {$wpdb->posts} AS p
+					INNER JOIN {$wpdb->postmeta} AS em ON p.ID = em.post_id AND em.meta_key = '_billing_email'
+					INNER JOIN {$wpdb->postmeta} AS pm ON p.ID = pm.post_id
+					WHERE p.post_type = 'shop_order'
+					AND em.meta_value LIKE %s
+					AND pm.meta_key IN ( {$placeholders} )
+					ORDER BY p.ID DESC",
+					array_merge( array( $like ), $meta_keys )
+				)
+			);
+			// phpcs:enable
+		}
+
+		return array_map( 'absint', (array) $ids );
+	}
+
+	/**
 	 * Map filter type to the relevant meta key(s) for the SQL existence check.
 	 *
 	 * Return requests are queried by wps_rma_return_product in all cases (free and pro)
@@ -552,6 +622,8 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		if ( empty( $get_data ) || ! is_array( $get_data ) ) {
 			return $wps_rma_data;
 		}
+		// An order with several request meta keys is returned once per key by the SQL lookup.
+		$get_data = array_unique( array_map( 'absint', $get_data ) );
 
 		foreach ( $get_data as $id ) {
 			$order = wc_get_order( $id );
@@ -563,9 +635,11 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 
 			if ( is_array( $return_request_data ) && ! empty( $return_request_data ) ) {
 				foreach ( $return_request_data as $date => $return_data ) {
+					$status_key     = self::wps_rma_status_key( isset( $return_data['status'] ) ? $return_data['status'] : '' );
 					$wps_rma_data[] = array(
 						'wps_rma_order_id'          => $id,
-						'wps_rma_request_status'    => 'cancel' === strtolower( $return_data['status'] ) ? esc_html__( 'Cancelled', 'woo-refund-and-exchange-lite' ) : ucfirst( $return_data['status'] ),
+						'wps_rma_request_status'    => self::wps_rma_status_label( $status_key ),
+						'wps_rma_request_status_key' => $status_key,
 						'wps_rma_request_type'      => 'Return',
 						'wps_rma_request_date'      => date_i18n( wc_date_format(), $date ),
 						'wps_rma_request_timestamp' => (int) $date,
@@ -580,9 +654,11 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 
 				if ( is_array( $exchange_request_data ) && ! empty( $exchange_request_data ) ) {
 					foreach ( $exchange_request_data as $date => $exchange_data ) {
+						$status_key     = self::wps_rma_status_key( isset( $exchange_data['status'] ) ? $exchange_data['status'] : '' );
 						$wps_rma_data[] = array(
 							'wps_rma_order_id'          => $id,
-							'wps_rma_request_status'    => ucfirst( $exchange_data['status'] ),
+							'wps_rma_request_status'    => self::wps_rma_status_label( $status_key ),
+							'wps_rma_request_status_key' => $status_key,
 							'wps_rma_request_type'      => 'Exchange',
 							'wps_rma_request_date'      => date_i18n( wc_date_format(), $date ),
 							'wps_rma_request_timestamp' => (int) $date,
@@ -595,6 +671,7 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 					$wps_rma_data[] = array(
 						'wps_rma_order_id'          => $id,
 						'wps_rma_request_status'    => esc_html__( 'Cancelled', 'woo-refund-and-exchange-lite' ),
+						'wps_rma_request_status_key' => 'cancelled',
 						'wps_rma_request_type'      => ucwords( str_replace( '_', ' ', $order->get_meta( 'wps_rma_cancel_req_reason' ) ) ),
 						'wps_rma_request_date'      => date_i18n( wc_date_format(), strtotime( $cancel_request_date ) ),
 						'wps_rma_request_timestamp' => (int) strtotime( $cancel_request_date ),

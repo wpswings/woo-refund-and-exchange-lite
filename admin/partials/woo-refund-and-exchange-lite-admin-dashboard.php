@@ -71,7 +71,7 @@ $wrael_get_tab_presentation = static function( $tab_key, $tab_data ) use ( $wrae
 		case 'woo-refund-and-exchange-lite-rma-request':
 			$presentation['eyebrow']      = esc_html__( 'Request Log', 'woo-refund-and-exchange-lite' );
 			$presentation['title']        = esc_html__( 'RMA Request', 'woo-refund-and-exchange-lite' );
-			$presentation['description']  = esc_html__( 'Filter and review all return, exchange, and cancellation requests. Search by order ID or narrow results by type and date range.', 'woo-refund-and-exchange-lite' );
+			$presentation['description']  = esc_html__( 'Filter and review all return, exchange, and cancellation requests. Search by order ID or customer email, or narrow results by request type, request status, date range and deadline status.', 'woo-refund-and-exchange-lite' );
 			$presentation['action_label'] = esc_html__( 'Read Documentation', 'woo-refund-and-exchange-lite' );
 			$presentation['action_url']   = $wrael_wps_document_link;
 			break;

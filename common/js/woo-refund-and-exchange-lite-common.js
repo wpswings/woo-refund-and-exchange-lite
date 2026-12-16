@@ -150,6 +150,9 @@ jQuery(function($){
 			all_product_checked : $('.wps_wrma_return_product_all').is(":checked"),
 			wps_rma_customer_contact_refund : wps_rma_customer_contact_refund,
 			wps_rma_return_method : $( this ).find( 'input[name="wps_rma_return_method"]:checked' ).val(),
+			// Spam protection: honeypot value and Cloudflare Turnstile token (#195, #196).
+			wps_rma_hp : $( this ).find( 'input[name="wps_rma_hp"]' ).val(),
+			'cf-turnstile-response' : $( this ).find( 'input[name="cf-turnstile-response"]' ).val(),
 		}
 
 		var formData = new FormData(this);
@@ -184,6 +187,10 @@ jQuery(function($){
 							$('#wps_rma_return_alert').addClass('woocommerce-error');
 							$('#wps_rma_return_alert').show();
 							$('#wps_rma_return_alert').html( response.msg || '' );
+							// A Turnstile token is single-use, so get a fresh one for the next attempt.
+							if ( typeof window.turnstile !== 'undefined' && $( '#wps_rma_return_request_form .cf-turnstile' ).length ) {
+								window.turnstile.reset( $( '#wps_rma_return_request_form .cf-turnstile' )[0] );
+							}
 							return;
 						}
 
@@ -349,8 +356,12 @@ jQuery(function($){
 			type: 'POST',
 			data: data,
 			dataType :'json',	
-			success: function(response) 
+			success: function(response)
 			{
+				if ( response && false === response.flag && response.message ) {
+					alert( response.message );
+					return;
+				}
 				window.location.href = window.location.href;
 			}
 		});

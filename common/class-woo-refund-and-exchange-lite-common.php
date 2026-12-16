@@ -480,10 +480,11 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	 * Run all spam checks in sequence.
 	 * Returns a WP_Error on failure (with a human-readable message) or true on pass.
 	 *
-	 * @param string $rate_key Unique suffix for the rate-limit transient key.
+	 * @param string $rate_key         Unique suffix for the rate-limit transient key.
+	 * @param bool   $check_turnstile  Whether the form renders the Turnstile widget.
 	 * @return true|\WP_Error
 	 */
-	private function wps_rma_run_spam_checks( $rate_key = 'submit' ) {
+	private function wps_rma_run_spam_checks( $rate_key = 'submit', $check_turnstile = true ) {
 		if ( ! $this->wps_rma_spam_enabled() ) {
 			return true;
 		}
@@ -493,7 +494,7 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		if ( ! $this->wps_rma_spam_check_rate_limit( $rate_key ) ) {
 			return new \WP_Error( 'wps_rma_spam_rate_limit', esc_html__( 'Too many requests. Please wait before submitting again.', 'woo-refund-and-exchange-lite' ) );
 		}
-		if ( ! $this->wps_rma_spam_verify_turnstile() ) {
+		if ( $check_turnstile && ! $this->wps_rma_spam_verify_turnstile() ) {
 			return new \WP_Error( 'wps_rma_spam_turnstile', esc_html__( 'Security challenge failed. Please complete the CAPTCHA.', 'woo-refund-and-exchange-lite' ) );
 		}
 		return true;
@@ -502,6 +503,31 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	// =========================================================================
 	// End spam protection helpers
 	// =========================================================================
+
+	/**
+	 * Record the delivery date automatically when an order is marked Completed (#204).
+	 * A date already set manually in the order meta box is kept.
+	 *
+	 * @param int      $order_id Order ID.
+	 * @param WC_Order $order    Order object.
+	 */
+	public function wps_rma_record_delivery_date_on_complete( $order_id, $order = null ) {
+		if ( 'on' !== get_option( 'wps_rma_eu_withdrawal_enable' ) ) {
+			return;
+		}
+		if ( ! $order instanceof \WC_Order ) {
+			$order = wc_get_order( $order_id );
+		}
+		if ( ! $order instanceof \WC_Order ) {
+			return;
+		}
+		if ( (int) $order->get_meta( 'wps_rma_delivery_date', true ) > 0 ) {
+			return;
+		}
+		$order->update_meta_data( 'wps_rma_delivery_date', time() );
+		// Persist only the meta so no further order save hooks are triggered.
+		$order->save_meta_data();
+	}
 
 	/**
 	 * This function is to save return request.
@@ -921,7 +947,8 @@ class Woo_Refund_And_Exchange_Lite_Common {
 		check_ajax_referer( 'wps_rma_ajax_security', 'security_check' );
 
 		// WPS-8386: Spam protection on the withdrawal (cancel-request) form.
-		$spam_result = $this->wps_rma_run_spam_checks( 'cancel_request' );
+		// The cancel form has no Turnstile widget and is already authorised by user or order key.
+		$spam_result = $this->wps_rma_run_spam_checks( 'cancel_request', false );
 		if ( is_wp_error( $spam_result ) ) {
 			echo wp_json_encode( array( 'flag' => false, 'message' => $spam_result->get_error_message() ) );
 			wp_die();
