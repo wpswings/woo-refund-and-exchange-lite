@@ -18,69 +18,69 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Determine current step and collect data.
 // phpcs:disable WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
 
-$step          = isset( $_POST['wps_rma_ew_step'] ) ? (int) sanitize_key( $_POST['wps_rma_ew_step'] ) : 1;
-$order         = null;
-$billing_email = '';
+$step           = isset( $_POST['wps_rma_ew_step'] ) ? (int) sanitize_key( $_POST['wps_rma_ew_step'] ) : 1;
+$wps_ew_order   = null;
+$billing_email  = '';
 $selected_items = array();
-$error_message = '';
+$error_message  = '';
 
 // -------------------------------------------------------------------------
 // Step 1 POST: validate order and move to step 2 (confirmation)
 // -------------------------------------------------------------------------
 if ( 2 === $step && isset( $_POST['wps_rma_ew_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_rma_ew_nonce'] ) ), 'wps_rma_eu_withdrawal_step1' ) ) {
 
-	$order_id      = isset( $_POST['wps_rma_ew_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_ew_order_id'] ) ) : 0;
-	$billing_email = isset( $_POST['wps_rma_ew_billing_email'] ) ? sanitize_email( wp_unslash( $_POST['wps_rma_ew_billing_email'] ) ) : '';
+	$order_id       = isset( $_POST['wps_rma_ew_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_ew_order_id'] ) ) : 0;
+	$billing_email  = isset( $_POST['wps_rma_ew_billing_email'] ) ? sanitize_email( wp_unslash( $_POST['wps_rma_ew_billing_email'] ) ) : '';
 	$selected_items = isset( $_POST['wps_rma_ew_items'] ) && is_array( $_POST['wps_rma_ew_items'] ) ? array_map( 'absint', $_POST['wps_rma_ew_items'] ) : array();
 
 	if ( $order_id ) {
-		$order = wc_get_order( $order_id );
+		$wps_ew_order = wc_get_order( $order_id );
 	}
 
-	if ( empty( $order ) ) {
+	if ( empty( $wps_ew_order ) ) {
 		$error_message = esc_html__( 'Order not found. Please check the order number and try again.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
-		$order = null;
-	} elseif ( ! is_user_logged_in() && strtolower( $order->get_billing_email() ) !== strtolower( $billing_email ) ) {
+		$step          = 1;
+		$wps_ew_order  = null;
+	} elseif ( ! is_user_logged_in() && strtolower( $wps_ew_order->get_billing_email() ) !== strtolower( $billing_email ) ) {
 		// #199: case-insensitive email comparison.
 		$error_message = esc_html__( 'The email address does not match the billing email for this order.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
-		$order = null;
-	} elseif ( is_user_logged_in() && (int) $order->get_user_id() !== get_current_user_id() ) {
+		$step          = 1;
+		$wps_ew_order  = null;
+	} elseif ( is_user_logged_in() && (int) $wps_ew_order->get_user_id() !== get_current_user_id() ) {
 		$allowed_roles = array( 'editor', 'administrator', 'shop_manager' );
-		$user = wp_get_current_user();
+		$user          = wp_get_current_user();
 		if ( ! array_intersect( $allowed_roles, (array) $user->roles ) ) {
 			$error_message = esc_html__( 'This order does not belong to your account.', 'woo-refund-and-exchange-lite' );
-			$step = 1;
-			$order = null;
+			$step          = 1;
+			$wps_ew_order  = null;
 		}
-	} elseif ( ! empty( wps_rma_get_meta_data( $order->get_id(), 'wps_rma_eu_withdrawal_log', true ) ) ) {
+	} elseif ( ! empty( wps_rma_get_meta_data( $wps_ew_order->get_id(), 'wps_rma_eu_withdrawal_log', true ) ) ) {
 		// #200: Block a second withdrawal for the same order with a clear message.
 		$error_message = esc_html__( 'A withdrawal has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
 		$step          = 1;
-		$order         = null;
+		$wps_ew_order  = null;
 	} elseif ( empty( $selected_items ) && isset( $_POST['wps_rma_ew_items_shown'] ) ) {
 		// #198: only require items when the item table was shown in the previous render.
 		$error_message = esc_html__( 'Please select at least one item to withdraw.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
+		$step          = 1;
 		if ( $order_id ) {
-			$order = wc_get_order( $order_id );
+			$wps_ew_order = wc_get_order( $order_id );
 		}
 	} elseif ( empty( $selected_items ) ) {
 		// Items table not yet shown — keep order loaded so items render.
 		$step = 1;
-	} elseif ( ! wps_rma_eu_withdrawal_in_window( $order ) ) {
+	} elseif ( ! wps_rma_eu_withdrawal_in_window( $wps_ew_order ) ) {
 		$error_message = sprintf(
 			/* translators: %d: number of days */
 			esc_html__( 'The %d-day withdrawal window for this order has expired.', 'woo-refund-and-exchange-lite' ),
 			(int) get_option( 'wps_rma_eu_withdrawal_window_days', 14 )
 		);
-		$step = 1;
-		$order = null;
-	} elseif ( ! wps_rma_eu_withdrawal_eu_check( $order ) ) {
+		$step         = 1;
+		$wps_ew_order = null;
+	} elseif ( ! wps_rma_eu_withdrawal_eu_check( $wps_ew_order ) ) {
 		$error_message = esc_html__( 'EU withdrawal rights do not apply to your billing country.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
-		$order = null;
+		$step          = 1;
+		$wps_ew_order  = null;
 	}
 }
 
@@ -91,7 +91,7 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 
 	// #197: Spam protection for EU withdrawal confirmation.
 	if ( function_exists( 'wps_rma_check_spam_post_form' ) ) {
-		$wps_ew_spam = wps_rma_check_spam_post_form( 'eu_withdrawal' );
+		$wps_ew_spam = wps_rma_check_spam_post_form( 'eu_withdrawal', 'wps_rma_ew_confirm_nonce', 'wps_rma_eu_withdrawal_step2' );
 		if ( is_wp_error( $wps_ew_spam ) ) {
 			$error_message = $wps_ew_spam->get_error_message();
 			$step          = 1;
@@ -103,17 +103,17 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 	$order_id       = isset( $_POST['wps_rma_ew_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_ew_order_id'] ) ) : 0;
 	$billing_email  = isset( $_POST['wps_rma_ew_billing_email'] ) ? sanitize_email( wp_unslash( $_POST['wps_rma_ew_billing_email'] ) ) : '';
 	$selected_items = isset( $_POST['wps_rma_ew_items'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['wps_rma_ew_items'] ) ) : array();
-	$order          = $order_id ? wc_get_order( $order_id ) : null;
+	$wps_ew_order   = $order_id ? wc_get_order( $order_id ) : null;
 
 	$valid = false;
-	if ( $order && ! empty( $selected_items ) ) {
+	if ( $wps_ew_order && ! empty( $selected_items ) ) {
 		if ( is_user_logged_in() ) {
 			$allowed_roles = array( 'editor', 'administrator', 'shop_manager' );
-			$user = wp_get_current_user();
-			if ( (int) $order->get_user_id() === get_current_user_id() || array_intersect( $allowed_roles, (array) $user->roles ) ) {
+			$user          = wp_get_current_user();
+			if ( (int) $wps_ew_order->get_user_id() === get_current_user_id() || array_intersect( $allowed_roles, (array) $user->roles ) ) {
 				$valid = true;
 			}
-		} elseif ( strtolower( $order->get_billing_email() ) === strtolower( $billing_email ) ) {
+		} elseif ( strtolower( $wps_ew_order->get_billing_email() ) === strtolower( $billing_email ) ) {
 			// #199: case-insensitive email comparison.
 			$valid = true;
 		}
@@ -122,16 +122,16 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 	// #200: Prevent duplicate withdrawal submissions.
 	if ( $valid && ! empty( wps_rma_get_meta_data( $order_id, 'wps_rma_eu_withdrawal_log', true ) ) ) {
 		$error_message = esc_html__( 'A withdrawal has already been submitted for this order.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
-		$order = null;
-		$valid = false;
-	} elseif ( $valid && wps_rma_eu_withdrawal_in_window( $order ) && wps_rma_eu_withdrawal_eu_check( $order ) ) {
-		$log_entry = array(
+		$step          = 1;
+		$wps_ew_order  = null;
+		$valid         = false;
+	} elseif ( $valid && wps_rma_eu_withdrawal_in_window( $wps_ew_order ) && wps_rma_eu_withdrawal_eu_check( $wps_ew_order ) ) {
+		$log_entry      = array(
 			'timestamp'     => current_time( 'timestamp' ), // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 			'items'         => $selected_items,
 			'ip'            => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 			'status'        => 'submitted',
-			'billing_email' => $billing_email ? $billing_email : $order->get_billing_email(),
+			'billing_email' => $billing_email ? $billing_email : $wps_ew_order->get_billing_email(),
 		);
 		$existing_log   = wps_rma_get_meta_data( $order_id, 'wps_rma_eu_withdrawal_log', true );
 		$existing_log   = is_array( $existing_log ) ? $existing_log : array();
@@ -143,18 +143,18 @@ if ( 3 === $step && isset( $_POST['wps_rma_ew_confirm_nonce'] ) && wp_verify_non
 		$step = 4;
 	} else {
 		$error_message = esc_html__( 'Unable to process withdrawal. Please check your order details and try again.', 'woo-refund-and-exchange-lite' );
-		$step = 1;
-		$order = null;
+		$step          = 1;
+		$wps_ew_order  = null;
 	}
 
-	endif; // spam check passed
+	endif; // Spam check passed.
 }
 
 // Pre-fill order from URL for logged-in users.
 if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_rma_ew_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['wps_rma_ew_nonce'] ) ), 'wps_rma_eu_withdrawal_btn_' . absint( $_GET['order_id'] ) ) ) {
 	$prefill_order = wc_get_order( absint( $_GET['order_id'] ) );
 	if ( $prefill_order && (int) $prefill_order->get_user_id() === get_current_user_id() ) {
-		$order = $prefill_order;
+		$wps_ew_order = $prefill_order;
 	}
 }
 // phpcs:enable
@@ -173,7 +173,7 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 			<?php esc_html_e( 'An acknowledgement has been sent to your email in accordance with the EU Consumer Rights Directive.', 'woo-refund-and-exchange-lite' ); ?>
 		</div>
 
-	<?php elseif ( 2 === $step && $order instanceof WC_Order ) : ?>
+	<?php elseif ( 2 === $step && $wps_ew_order instanceof WC_Order ) : ?>
 		<p><?php esc_html_e( 'Please review your withdrawal request before submitting.', 'woo-refund-and-exchange-lite' ); ?></p>
 		<table class="shop_table wps-rma-ew-table" style="width:100%;margin-bottom:20px;">
 			<thead>
@@ -184,14 +184,14 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 				</tr>
 			</thead>
 			<tbody>
-				<?php foreach ( $order->get_items() as $item_id => $item ) :
+				<?php foreach ( $wps_ew_order->get_items() as $item_id => $item ) :
 					if ( ! in_array( $item_id, $selected_items, true ) ) { continue; }
 					$product = $item->get_product();
 					?>
 					<tr>
 						<td><?php echo $product ? esc_html( $product->get_name() ) : esc_html( $item->get_name() ); ?></td>
 						<td><?php echo esc_html( $item->get_quantity() ); ?></td>
-						<td><?php echo wp_kses_post( $order->get_formatted_line_subtotal( $item ) ); ?></td>
+						<td><?php echo wp_kses_post( $wps_ew_order->get_formatted_line_subtotal( $item ) ); ?></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -199,7 +199,7 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 		<form method="POST">
 			<?php wp_nonce_field( 'wps_rma_eu_withdrawal_step2', 'wps_rma_ew_confirm_nonce' ); ?>
 			<input type="hidden" name="wps_rma_ew_step" value="3">
-			<input type="hidden" name="wps_rma_ew_order_id" value="<?php echo esc_attr( $order->get_id() ); ?>">
+			<input type="hidden" name="wps_rma_ew_order_id" value="<?php echo esc_attr( $wps_ew_order->get_id() ); ?>">
 			<input type="hidden" name="wps_rma_ew_billing_email" value="<?php echo esc_attr( $billing_email ); ?>">
 			<?php foreach ( $selected_items as $item_id ) : ?>
 				<input type="hidden" name="wps_rma_ew_items[]" value="<?php echo esc_attr( $item_id ); ?>">
@@ -231,9 +231,9 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 				</p>
 			<?php else : ?>
 				<input type="hidden" name="wps_rma_ew_billing_email" value="">
-				<?php if ( $order instanceof WC_Order ) : ?>
-					<input type="hidden" name="wps_rma_ew_order_id" value="<?php echo esc_attr( $order->get_id() ); ?>">
-					<p><?php echo esc_html__( 'Order', 'woo-refund-and-exchange-lite' ) . ': #' . esc_html( $order->get_order_number() ); ?></p>
+				<?php if ( $wps_ew_order instanceof WC_Order ) : ?>
+					<input type="hidden" name="wps_rma_ew_order_id" value="<?php echo esc_attr( $wps_ew_order->get_id() ); ?>">
+					<p><?php echo esc_html__( 'Order', 'woo-refund-and-exchange-lite' ) . ': #' . esc_html( $wps_ew_order->get_order_number() ); ?></p>
 				<?php else : ?>
 					<p>
 						<label for="wps_rma_ew_order_id"><strong><?php esc_html_e( 'Order Number', 'woo-refund-and-exchange-lite' ); ?></strong></label><br>
@@ -244,8 +244,8 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 				<?php endif; ?>
 			<?php endif; ?>
 
-			<?php if ( $order instanceof WC_Order ) :
-				$items = $order->get_items();
+			<?php if ( $wps_ew_order instanceof WC_Order ) :
+				$items = $wps_ew_order->get_items();
 				if ( ! empty( $items ) ) :
 			?>
 				<?php /* #198: track that items were shown so the next submit can require selection */ ?>
@@ -290,7 +290,8 @@ if ( 1 === $step && is_user_logged_in() && isset( $_GET['order_id'], $_GET['wps_
 					} );
 				})();
 				</script>
-			<?php endif; endif; ?>
+			<?php endif; ?>
+			<?php endif; ?>
 
 			<button type="submit" class="button alt">
 				<?php esc_html_e( 'Continue', 'woo-refund-and-exchange-lite' ); ?>

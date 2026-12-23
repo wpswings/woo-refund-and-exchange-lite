@@ -363,13 +363,14 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		$status_filter = isset( $saved_data['request_status'] ) ? strtolower( sanitize_text_field( wp_unslash( $saved_data['request_status'] ) ) ) : '';
 
 		if ( $status_filter ) {
-			$rows = array_values(
+			$filter_key = self::wps_rma_status_key( $status_filter );
+			$rows       = array_values(
 				array_filter(
 					$rows,
-					function ( $row ) use ( $status_filter ) {
+					function ( $row ) use ( $filter_key ) {
 						// #236: Compare raw status keys (refund + exchange + cancellation), never translated labels.
 						$row_key = isset( $row['wps_rma_request_status_key'] ) ? $row['wps_rma_request_status_key'] : self::wps_rma_status_key( $row['wps_rma_request_status'] );
-						return $row_key === self::wps_rma_status_key( $status_filter );
+						return $filter_key === $row_key;
 					}
 				)
 			);
@@ -533,22 +534,23 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 		if ( $is_pro ) {
 			$meta_keys[] = 'wps_wrma_exchange_product';
 		}
-		$meta_keys    = array_values( array_unique( $meta_keys ) );
-		$placeholders = implode( ', ', array_fill( 0, count( $meta_keys ), '%s' ) );
+		// Meta keys are passed as one comma-separated value and matched with FIND_IN_SET (keys never contain commas).
+		$meta_keys = implode( ',', array_unique( $meta_keys ) );
 
 		$hpos = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' )
 			&& \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 
 		if ( $hpos ) {
-			// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery
+			// phpcs:disable WordPress.DB.DirectDatabaseQuery
 			$ids = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT DISTINCT o.id FROM {$wpdb->prefix}wc_orders AS o
 					INNER JOIN {$wpdb->prefix}wc_orders_meta AS om ON o.id = om.order_id
 					WHERE o.billing_email LIKE %s
-					AND om.meta_key IN ( {$placeholders} )
+					AND FIND_IN_SET( om.meta_key, %s )
 					ORDER BY o.id DESC",
-					array_merge( array( $like ), $meta_keys )
+					$like,
+					$meta_keys
 				)
 			);
 		} else {
@@ -559,9 +561,10 @@ class Woo_Refund_And_Exchange_Lite_Rma_Request_Table extends WP_List_Table {
 					INNER JOIN {$wpdb->postmeta} AS pm ON p.ID = pm.post_id
 					WHERE p.post_type = 'shop_order'
 					AND em.meta_value LIKE %s
-					AND pm.meta_key IN ( {$placeholders} )
+					AND FIND_IN_SET( pm.meta_key, %s )
 					ORDER BY p.ID DESC",
-					array_merge( array( $like ), $meta_keys )
+					$like,
+					$meta_keys
 				)
 			);
 			// phpcs:enable

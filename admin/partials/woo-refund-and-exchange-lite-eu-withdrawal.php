@@ -28,15 +28,15 @@ if ( 'on' === get_option( 'wps_rma_eu_withdrawal_enable' ) && empty( get_option(
 	<div class="wrael-secion-wrap">
 		<?php
 		$wps_rma_eu_withdrawal_html = $wrael_wps_rma_obj->wps_rma_plug_generate_html( $wps_rma_eu_withdrawal_settings );
-		echo $wps_rma_eu_withdrawal_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already escaped field-by-field inside wps_rma_plug_generate_html
+		echo esc_html( $wps_rma_eu_withdrawal_html );
 		wp_nonce_field( 'admin_save_data', 'wps_tabs_nonce' );
 		?>
 	</div>
 </form>
 <h6>
 <?php
-/* translators: %s: link */
 printf(
+	/* translators: %s: link */
 	esc_html__( 'Configure EU Withdrawal acknowledgement email %s.', 'woo-refund-and-exchange-lite' ),
 	'<a href="' . esc_url( $woo_eu_withdrawal_email_url ) . '">' . esc_html__( 'Click Here', 'woo-refund-and-exchange-lite' ) . '</a>'
 );
@@ -89,7 +89,7 @@ if ( ! empty( $wps_rma_withdrawal_orders ) ) :
 				}
 				?>
 				<tr>
-					<td><a href="<?php echo esc_url( get_edit_post_link( $wps_rma_oid ) ?: admin_url( 'post.php?post=' . $wps_rma_oid . '&action=edit' ) ); ?>">#<?php echo esc_html( $wps_rma_order->get_order_number() ); ?></a></td>
+					<td><a href="<?php echo esc_url( get_edit_post_link( $wps_rma_oid ) ? get_edit_post_link( $wps_rma_oid ) : admin_url( 'post.php?post=' . $wps_rma_oid . '&action=edit' ) ); ?>">#<?php echo esc_html( $wps_rma_order->get_order_number() ); ?></a></td>
 					<td><?php echo esc_html( isset( $wps_rma_log['billing_email'] ) ? $wps_rma_log['billing_email'] : $wps_rma_order->get_billing_email() ); ?></td>
 					<td><?php echo $wps_rma_ts ? esc_html( date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $wps_rma_ts ) ) : '—'; ?></td>
 					<td><?php echo esc_html( ucfirst( isset( $wps_rma_log['status'] ) ? $wps_rma_log['status'] : '' ) ); ?></td>

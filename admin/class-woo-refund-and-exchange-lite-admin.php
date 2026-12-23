@@ -1475,7 +1475,7 @@ class Woo_Refund_And_Exchange_Lite_Admin {
 	 */
 	private function wps_rma_render_delivery_date_metabox( $order_id ) {
 		$ts    = (int) wps_rma_get_meta_data( $order_id, 'wps_rma_delivery_date', true );
-		$value = $ts > 0 ? date( 'Y-m-d', $ts ) : '';
+		$value = $ts > 0 ? gmdate( 'Y-m-d', $ts ) : '';
 		wp_nonce_field( 'wps_rma_delivery_date_save_' . $order_id, 'wps_rma_delivery_date_nonce' );
 		?>
 		<p>

@@ -250,9 +250,9 @@ class Woo_Refund_And_Exchange_Lite_Talk_To_Expert_Form {
 			);
 		}
 
-		// JSON payload: each field is sanitized after decoding, in wrael_sanitize_submission().
-		$form_data = isset( $_POST['form_data'] ) ? wp_unslash( $_POST['form_data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$form_data = is_string( $form_data ) ? json_decode( $form_data, true ) : array();
+		// JSON payload: tags are stripped before decoding, and each field is sanitized again in wrael_sanitize_submission().
+		$form_data = isset( $_POST['form_data'] ) ? sanitize_textarea_field( wp_unslash( $_POST['form_data'] ) ) : '';
+		$form_data = '' !== $form_data ? json_decode( $form_data, true ) : array();
 
 		if ( ! is_array( $form_data ) ) {
 			wp_send_json_error(

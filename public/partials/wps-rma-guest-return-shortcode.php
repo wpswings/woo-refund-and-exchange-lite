@@ -23,11 +23,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
 
-$wps_gr_step          = 1;
-$wps_gr_error         = '';
-$wps_gr_order         = null;
-$wps_gr_token         = '';
-$wps_gr_token_data    = false;
+$wps_gr_step       = 1;
+$wps_gr_error      = '';
+$wps_gr_order      = null;
+$wps_gr_token      = '';
+$wps_gr_token_data = false;
 
 // -------------------------------------------------------------------------
 // Step 1 POST: lookup form submitted — rate-limit, verify, send link
@@ -41,7 +41,7 @@ if (
 	$wps_gr_page_id  = isset( $_POST['wps_rma_gr_page_id'] ) ? absint( wp_unslash( $_POST['wps_rma_gr_page_id'] ) ) : 0;
 
 	// #197: Unified spam check (honeypot, rate-limit, Turnstile) for guest return lookup.
-	$wps_gr_spam = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_lookup' ) : true;
+	$wps_gr_spam = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_lookup', 'wps_rma_gr_lookup_nonce', 'wps_rma_guest_return_lookup' ) : true;
 	if ( is_wp_error( $wps_gr_spam ) ) {
 		$wps_gr_error = $wps_gr_spam->get_error_message();
 	} elseif ( ! function_exists( 'wps_rma_guest_return_check_rate_limit' ) || ! wps_rma_guest_return_check_rate_limit() ) {
@@ -64,20 +64,18 @@ if (
 				: ( function_exists( 'wps_rma_show_buttons' ) ? wps_rma_show_buttons( 'refund', $wps_gr_order ) : 'yes' );
 			if ( 'yes' !== $wps_gr_eligible ) {
 				$wps_gr_error = esc_html( $wps_gr_eligible );
-			} else {
+			} elseif ( function_exists( 'wps_rma_guest_return_create_token' ) ) {
 				// All checks passed — generate token and send the link.
-				if ( function_exists( 'wps_rma_guest_return_create_token' ) ) {
-					$wps_gr_new_token = wps_rma_guest_return_create_token( $wps_gr_order_id, $wps_gr_email );
-					$wps_gr_base_url  = $wps_gr_page_id ? get_permalink( $wps_gr_page_id ) : home_url();
-					$wps_gr_link      = add_query_arg( 'wps_rma_guest_token', rawurlencode( $wps_gr_new_token ), $wps_gr_base_url );
+				$wps_gr_new_token = wps_rma_guest_return_create_token( $wps_gr_order_id, $wps_gr_email );
+				$wps_gr_base_url  = $wps_gr_page_id ? get_permalink( $wps_gr_page_id ) : home_url();
+				$wps_gr_link      = add_query_arg( 'wps_rma_guest_token', rawurlencode( $wps_gr_new_token ), $wps_gr_base_url );
 
-					do_action( 'wps_rma_guest_return_send_link', $wps_gr_order_id, $wps_gr_link );
+				do_action( 'wps_rma_guest_return_send_link', $wps_gr_order_id, $wps_gr_link );
 
-					$wps_gr_step = 2;
-					$wps_gr_order = null; // Clear object; step 2 shows no order details.
-				} else {
-					$wps_gr_error = esc_html__( 'An error occurred. Please try again.', 'woo-refund-and-exchange-lite' );
-				}
+				$wps_gr_step  = 2;
+				$wps_gr_order = null; // Clear object; step 2 shows no order details.
+			} else {
+				$wps_gr_error = esc_html__( 'An error occurred. Please try again.', 'woo-refund-and-exchange-lite' );
 			}
 		}
 	}
@@ -91,14 +89,14 @@ if (
 	wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wps_rma_gr_submit_nonce'] ) ), 'wps_rma_guest_return_submit' )
 ) {
 	// #197: Spam protection for guest return form submission.
-	$wps_gr_spam_submit = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_submit' ) : true;
+	$wps_gr_spam_submit = function_exists( 'wps_rma_check_spam_post_form' ) ? wps_rma_check_spam_post_form( 'guest_return_submit', 'wps_rma_gr_submit_nonce', 'wps_rma_guest_return_submit' ) : true;
 	if ( is_wp_error( $wps_gr_spam_submit ) ) {
 		$wps_gr_error = $wps_gr_spam_submit->get_error_message();
 		$wps_gr_step  = 1;
 	} else {
-	$wps_gr_token       = isset( $_POST['wps_rma_guest_token'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_guest_token'] ) ) : '';
-	$wps_gr_post_oid    = isset( $_POST['wps_rma_gr_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_gr_order_id'] ) ) : 0;
-	$wps_gr_token_data  = function_exists( 'wps_rma_guest_return_verify_token' ) ? wps_rma_guest_return_verify_token( $wps_gr_token ) : false;
+	$wps_gr_token      = isset( $_POST['wps_rma_guest_token'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_guest_token'] ) ) : '';
+	$wps_gr_post_oid   = isset( $_POST['wps_rma_gr_order_id'] ) ? absint( wp_unslash( $_POST['wps_rma_gr_order_id'] ) ) : 0;
+	$wps_gr_token_data = function_exists( 'wps_rma_guest_return_verify_token' ) ? wps_rma_guest_return_verify_token( $wps_gr_token ) : false;
 
 	if ( ! $wps_gr_token_data || (int) $wps_gr_token_data['order_id'] !== $wps_gr_post_oid ) {
 		$wps_gr_error = esc_html__( 'Your return link has expired or is invalid. Please request a new one.', 'woo-refund-and-exchange-lite' );
@@ -119,12 +117,12 @@ if (
 			} else {
 				// Build the return_data array expected by wps_rma_save_return_request_callback().
 				$wps_gr_raw_items = isset( $_POST['wps_rma_gr_items'] ) && is_array( $_POST['wps_rma_gr_items'] )
-					? $_POST['wps_rma_gr_items']   // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+					? map_deep( wp_unslash( $_POST['wps_rma_gr_items'] ), 'sanitize_text_field' )
 					: array();
 
-				$wps_gr_products    = array();
-				$wps_gr_check_tax   = get_option( 'refund_wps_rma_tax_handling' );
-				$coupon_discount     = get_option( 'wps_rma_refund_deduct_coupon', 'no' );
+				$wps_gr_products  = array();
+				$wps_gr_check_tax = get_option( 'refund_wps_rma_tax_handling' );
+				$coupon_discount  = get_option( 'wps_rma_refund_deduct_coupon', 'no' );
 
 				foreach ( $wps_gr_order->get_items() as $item_id => $item ) {
 					// The qty field is always posted, so only the checkbox tells us the item was selected.
@@ -197,7 +195,7 @@ if (
 							}
 							// #215: Save attachments if the admin has enabled file uploads.
 							if ( 'on' === get_option( 'wps_rma_refund_attachment', false ) && function_exists( 'wps_rma_save_guest_form_attachments' ) ) {
-								wps_rma_save_guest_form_attachments( $wps_gr_post_oid, 'wps_rma_gr_files' );
+								wps_rma_save_guest_form_attachments( $wps_gr_post_oid, 'wps_rma_gr_files', 'wps_rma_gr_submit_nonce', 'wps_rma_guest_return_submit' );
 							}
 							do_action( 'wps_rma_guest_return_submitted', $wps_gr_post_oid, $wps_gr_return_data );
 							$wps_gr_step  = 4;

@@ -11,13 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 do_action( 'woocommerce_email_header', $email_heading, $email );
 
-$order = wc_get_order( $order_id );
+$wps_rma_order = wc_get_order( $order_id );
 ?>
 
 <p>
 <?php
 /* translators: %s: order number */
-printf( esc_html__( 'You requested a return for order #%s. Click the button below to access your return request form.', 'woo-refund-and-exchange-lite' ), esc_html( $order ? $order->get_order_number() : $order_id ) );
+printf( esc_html__( 'You requested a return for order #%s. Click the button below to access your return request form.', 'woo-refund-and-exchange-lite' ), esc_html( $wps_rma_order ? $wps_rma_order->get_order_number() : $order_id ) );
 ?>
 </p>
 

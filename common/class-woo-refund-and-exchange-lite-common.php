@@ -416,11 +416,11 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	/**
 	 * Check the honeypot field.  Returns false (spam) when the field is non-empty.
 	 *
+	 * @param string $hp Posted honeypot value ('' when the field was not posted).
 	 * @return bool True = clean, false = spam.
 	 */
-	private function wps_rma_spam_check_honeypot() {
-		$hp = isset( $_POST['wps_rma_hp'] ) ? $_POST['wps_rma_hp'] : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		return null === $hp || '' === $hp;
+	private function wps_rma_spam_check_honeypot( $hp ) {
+		return '' === (string) $hp;
 	}
 
 	/**
@@ -446,14 +446,14 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	 * Verify a Cloudflare Turnstile token.
 	 * Returns true when Turnstile is not configured (opt-in).
 	 *
+	 * @param string $token Posted cf-turnstile-response value.
 	 * @return bool
 	 */
-	private function wps_rma_spam_verify_turnstile() {
+	private function wps_rma_spam_verify_turnstile( $token ) {
 		$secret = get_option( 'wps_rma_turnstile_secret_key', '' );
 		if ( empty( $secret ) ) {
 			return true; // Turnstile not configured — skip.
 		}
-		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
 		if ( '' === $token ) {
 			return false;
 		}
@@ -485,16 +485,22 @@ class Woo_Refund_And_Exchange_Lite_Common {
 	 * @return true|\WP_Error
 	 */
 	private function wps_rma_run_spam_checks( $rate_key = 'submit', $check_turnstile = true ) {
+		// Callers already verified this nonce; checking it here keeps the posted spam fields behind it.
+		if ( ! check_ajax_referer( 'wps_rma_ajax_security', 'security_check', false ) ) {
+			return new \WP_Error( 'wps_rma_spam_nonce', esc_html__( 'Your session has expired. Please reload the page and try again.', 'woo-refund-and-exchange-lite' ) );
+		}
 		if ( ! $this->wps_rma_spam_enabled() ) {
 			return true;
 		}
-		if ( ! $this->wps_rma_spam_check_honeypot() ) {
+		$hp    = isset( $_POST['wps_rma_hp'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_hp'] ) ) : '';
+		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
+		if ( ! $this->wps_rma_spam_check_honeypot( $hp ) ) {
 			return new \WP_Error( 'wps_rma_spam_honeypot', esc_html__( 'Spam detected. Please try again.', 'woo-refund-and-exchange-lite' ) );
 		}
 		if ( ! $this->wps_rma_spam_check_rate_limit( $rate_key ) ) {
 			return new \WP_Error( 'wps_rma_spam_rate_limit', esc_html__( 'Too many requests. Please wait before submitting again.', 'woo-refund-and-exchange-lite' ) );
 		}
-		if ( $check_turnstile && ! $this->wps_rma_spam_verify_turnstile() ) {
+		if ( $check_turnstile && ! $this->wps_rma_spam_verify_turnstile( $token ) ) {
 			return new \WP_Error( 'wps_rma_spam_turnstile', esc_html__( 'Security challenge failed. Please complete the CAPTCHA.', 'woo-refund-and-exchange-lite' ) );
 		}
 		return true;

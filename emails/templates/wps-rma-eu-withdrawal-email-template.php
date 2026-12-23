@@ -11,13 +11,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 do_action( 'woocommerce_email_header', $email_heading, $email );
 
-$order = wc_get_order( $order_id );
+$wps_rma_order = wc_get_order( $order_id );
 ?>
 
 <p>
 <?php
 /* translators: %s: order number */
-printf( esc_html__( 'We confirm receipt of your withdrawal request for order #%s.', 'woo-refund-and-exchange-lite' ), esc_html( $order ? $order->get_order_number() : $order_id ) );
+printf( esc_html__( 'We confirm receipt of your withdrawal request for order #%s.', 'woo-refund-and-exchange-lite' ), esc_html( $wps_rma_order ? $wps_rma_order->get_order_number() : $order_id ) );
 ?>
 </p>
 <p><?php esc_html_e( 'Your right to withdraw from this contract is acknowledged in accordance with the EU Consumer Rights Directive (Directive 2023/2673). This email serves as confirmation on a durable medium.', 'woo-refund-and-exchange-lite' ); ?></p>
@@ -29,11 +29,11 @@ printf( esc_html__( 'We confirm receipt of your withdrawal request for order #%s
 </p>
 <?php endif; ?>
 
-<?php if ( $order && ! empty( $log_entry['items'] ) ) : ?>
+<?php if ( $wps_rma_order && ! empty( $log_entry['items'] ) ) : ?>
 <p><strong><?php esc_html_e( 'Items withdrawn:', 'woo-refund-and-exchange-lite' ); ?></strong></p>
 <ul>
 	<?php
-	foreach ( $order->get_items() as $item_id => $item ) {
+	foreach ( $wps_rma_order->get_items() as $item_id => $item ) {
 		if ( ! in_array( $item_id, (array) $log_entry['items'], true ) ) {
 			continue;
 		}

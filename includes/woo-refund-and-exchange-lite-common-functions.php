@@ -586,6 +586,7 @@ if ( ! function_exists( 'wps_rma_return_req_cancel_callback' ) ) {
 	 */
 	function wps_rma_return_req_cancel_callback( $orderid, $products, $is_customer_cancelled ) {
 		// Fetch the return request product.
+		$cancelled = false;
 		if ( isset( $products ) && ! empty( $products ) ) {
 			foreach ( $products as $date => $product ) {
 				if ( 'pending' === $product['status'] ) {
@@ -593,9 +594,20 @@ if ( ! function_exists( 'wps_rma_return_req_cancel_callback' ) ) {
 					$products[ $date ]['status']      = 'cancel';
 					$canceldate                       = time();
 					$products[ $date ]['cancel_date'] = $canceldate;
+					$cancelled                        = true;
 					break;
 				}
 			}
+		}
+
+		// Only a pending request can be cancelled. Without this, a stale page or a direct request
+		// could mark an already approved (or refunded) order as "Refund Cancelled" and email the customer.
+		if ( ! $cancelled ) {
+			return array(
+				'response' => 'error',
+				'flag'     => false,
+				'message'  => esc_html__( 'This return request is no longer pending, so it cannot be cancelled. Please reload the page.', 'woo-refund-and-exchange-lite' ),
+			);
 		}
 		// Update the status.
 		wps_rma_update_meta_data( $orderid, 'wps_rma_return_product', $products );
@@ -1083,10 +1095,11 @@ if ( ! function_exists( 'wps_rma_post_form_honeypot_ok' ) ) {
 	/**
 	 * Returns true when the honeypot field is absent or empty (not filled by a bot).
 	 *
+	 * @param string $value Posted honeypot value ('' when the field was not posted).
 	 * @return bool
 	 */
-	function wps_rma_post_form_honeypot_ok() {
-		return ! isset( $_POST['wps_rma_hp'] ) || '' === $_POST['wps_rma_hp']; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	function wps_rma_post_form_honeypot_ok( $value = '' ) {
+		return '' === (string) $value;
 	}
 }
 
@@ -1095,14 +1108,15 @@ if ( ! function_exists( 'wps_rma_post_form_verify_turnstile' ) ) {
 	 * Verifies the Cloudflare Turnstile token when configured.
 	 * Returns true when Turnstile is not configured (opt-in).
 	 *
+	 * @param string $token Posted cf-turnstile-response value.
 	 * @return bool
 	 */
-	function wps_rma_post_form_verify_turnstile() {
+	function wps_rma_post_form_verify_turnstile( $token = '' ) {
 		$secret = get_option( 'wps_rma_turnstile_secret_key', '' );
 		if ( empty( $secret ) ) {
 			return true;
 		}
-		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$token = sanitize_text_field( (string) $token );
 		if ( '' === $token ) {
 			return false;
 		}
@@ -1129,16 +1143,23 @@ if ( ! function_exists( 'wps_rma_post_form_verify_turnstile' ) ) {
 if ( ! function_exists( 'wps_rma_check_spam_post_form' ) ) {
 	/**
 	 * Run spam checks for a standard (non-AJAX) form POST.
-	 * Checks: spam protection enabled, honeypot, rate-limit, Turnstile.
+	 * Checks: form nonce, spam protection enabled, honeypot, rate-limit, Turnstile.
 	 *
-	 * @param string $rate_key Unique suffix for the rate-limit transient key.
+	 * @param string $rate_key     Unique suffix for the rate-limit transient key.
+	 * @param string $nonce_field  Name of the form's nonce field.
+	 * @param string $nonce_action Nonce action of the form.
 	 * @return true|\WP_Error True on pass; WP_Error with human-readable message on failure.
 	 */
-	function wps_rma_check_spam_post_form( $rate_key = 'form' ) {
+	function wps_rma_check_spam_post_form( $rate_key, $nonce_field, $nonce_action ) {
+		// The spam fields are only read from a form whose nonce is valid.
+		if ( ! isset( $_POST[ $nonce_field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $nonce_field ] ) ), $nonce_action ) ) {
+			return new WP_Error( 'nonce', esc_html__( 'Your session has expired. Please reload the page and try again.', 'woo-refund-and-exchange-lite' ) );
+		}
 		if ( 'on' !== get_option( 'wps_rma_spam_protection_enable', 'on' ) ) {
 			return true;
 		}
-		if ( ! wps_rma_post_form_honeypot_ok() ) {
+		$honeypot = isset( $_POST['wps_rma_hp'] ) ? sanitize_text_field( wp_unslash( $_POST['wps_rma_hp'] ) ) : '';
+		if ( ! wps_rma_post_form_honeypot_ok( $honeypot ) ) {
 			return new WP_Error( 'honeypot', esc_html__( 'Spam detected. Please try again.', 'woo-refund-and-exchange-lite' ) );
 		}
 		$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
@@ -1149,7 +1170,8 @@ if ( ! function_exists( 'wps_rma_check_spam_post_form' ) ) {
 			return new WP_Error( 'rate_limit', esc_html__( 'Too many requests. Please wait before submitting again.', 'woo-refund-and-exchange-lite' ) );
 		}
 		set_transient( $key, $count + 1, HOUR_IN_SECONDS );
-		if ( ! wps_rma_post_form_verify_turnstile() ) {
+		$token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( wp_unslash( $_POST['cf-turnstile-response'] ) ) : '';
+		if ( ! wps_rma_post_form_verify_turnstile( $token ) ) {
 			return new WP_Error( 'turnstile', esc_html__( 'Security challenge failed. Please complete the CAPTCHA.', 'woo-refund-and-exchange-lite' ) );
 		}
 		return true;
@@ -1191,11 +1213,16 @@ if ( ! function_exists( 'wps_rma_save_guest_form_attachments' ) ) {
 	/**
 	 * Process uploaded files from a guest form and save them to order attachment meta.
 	 *
-	 * @param int    $order_id   WooCommerce order ID.
-	 * @param string $field_name The file input name attribute.
+	 * @param int    $order_id     WooCommerce order ID.
+	 * @param string $field_name   The file input name attribute.
+	 * @param string $nonce_field  Name of the form's nonce field.
+	 * @param string $nonce_action Nonce action of the form.
 	 * @return bool True if at least one file was saved.
 	 */
-	function wps_rma_save_guest_form_attachments( $order_id, $field_name = 'wps_rma_gr_files' ) {
+	function wps_rma_save_guest_form_attachments( $order_id, $field_name, $nonce_field, $nonce_action ) {
+		if ( ! isset( $_POST[ $nonce_field ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ $nonce_field ] ) ), $nonce_action ) ) {
+			return false;
+		}
 		if ( empty( $_FILES[ $field_name ]['tmp_name'] ) ) {
 			return false;
 		}
